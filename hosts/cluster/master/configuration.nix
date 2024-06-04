@@ -43,9 +43,10 @@
   time.timeZone = "Europe/Amsterdam";
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.genei180= {
+  users.users.root = {
     isNormalUser = true;
-    home = "/home/genei180";
+    home = "/home/root";
+    hashedPassword = "$y$j9T$45Mm09wEhFkEr8n1PVJg3/$TAAurKztkbC.3LXlIjgeBOjjQKMAtJ/0rRbXNVqENM4";
     extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
     openssh.authorizedKeys.keys = [ "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQD2yrel8gijZQG2aCk33YHjCbPJBds2elxvH2s+QP1vUoz4oVd4F130J+3AB2QgPCT0Md98dC4gHu8dgVcNA3EJWLs46f1RAzBcVZXhCRBz+6kTpKg6aCV0Rk/xEfqQJMAgD3j7gv8LIXbKfoziqJxPrpvZpken89ttT418RN7BQfK5SBF/v32r5iATiUIdB9vQZc3RFsEwKMpDxndB4kjaJTCJ8VAScbhtLhHMYju8BdM0k6cNtDtJZcT9wcajR9LtY7rJh3/HbQ09WtXTrDsNgIeNrrP+cr12g6S5H6nftphstql79vcv/1Yi4+7B/mc0gfz5EIxaVvukTFgbU+NvzZ/teAG6RSlBdXVKciF0rnklLzyBcGoLBySYB2cIllOVnLaxzhRfP+Yu3tgPjLtiCv1GnMRiHG+I5UdvaMQSW2uUk99SzEwe4ciBR/kkJeUyp+3hCrYZ/In04fw+/B9jLFz0DbyKxMzyLaO16UOYVHs1X8A0Aq3bBsG2ymwXRjc= drop tec@Vales-Desktop" ];
   };
