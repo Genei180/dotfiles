@@ -75,8 +75,9 @@
   users.users.genei180= {
     isNormalUser = true;
     home = "/home/genei180";
+    hashedPassword = "$y$j9T$9L5UcIc5M9nKB8KDPFOTa.$KtaN5eqBjRC7j.ZF96Z.yoAjEAj/JptB4GE0MtMORJB";
     extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
-    openssh.authorizedKeys.keys = [ "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQD2yrel8gijZQG2aCk33YHjCbPJBds2elxvH2s+QP1vUoz4oVd4F130J+3AB2QgPCT0Md98dC4gHu8dgVcNA3EJWLs46f1RAzBcVZXhCRBz+6kTpKg6aCV0Rk/xEfqQJMAgD3j7gv8LIXbKfoziqJxPrpvZpken89ttT418RN7BQfK5SBF/v32r5iATiUIdB9vQZc3RFsEwKMpDxndB4kjaJTCJ8VAScbhtLhHMYju8BdM0k6cNtDtJZcT9wcajR9LtY7rJh3/HbQ09WtXTrDsNgIeNrrP+cr12g6S5H6nftphstql79vcv/1Yi4+7B/mc0gfz5EIxaVvukTFgbU+NvzZ/teAG6RSlBdXVKciF0rnklLzyBcGoLBySYB2cIllOVnLaxzhRfP+Yu3tgPjLtiCv1GnMRiHG+I5UdvaMQSW2uUk99SzEwe4ciBR/kkJeUyp+3hCrYZ/In04fw+/B9jLFz0DbyKxMzyLaO16UOYVHs1X8A0Aq3bBsG2ymwXRjc= drop tec@Vales-Desktop" ];
+    openssh.authorizedKeys.keys = [ "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDLHZIxccz43Y0DuLgwk4ztcpUt+tM8onkEd9y1iXZEfDIRR+twpuf5t1PmhPbHQkZYmIu5yYbHhW6u2wnfsS6c7MekxiDGZKk63EZ7i3DtehuriY2ZlBnsvpnYxoThLSed816bTe9zlux5xOB4Y2IGMU633SUWJbMyjntz7oUcB3Ed7D9iTxsj1553A92PdNfQrWTIrOxgR7qc1iTAxe8r2pjvKL0nmb5CjzRIWWDuxKGXqd6u2YFCAnx4Xgz7wgpP/lx3lQB/43xHRZ44Ig42zanVngc1J825KHs7+FI4/SFzEKranLJ1qzNRlS6ZD6jF6e02P/csqNOrzvt/HKwX7/MY4BLUsZOJ/nYV3gApiA0MQF8NsgALIr4dG0blRYNwenZo6xo7M/aulEDqR+Jqg0SA6is/SW7w//2Aq9eCj8aC3TXYAb4AMX8O8W8wYAmrSny6z/G8bzjsjQCNxgqhTk4Ar3meQKMnzFzlNq9fh2FMG4FNkKDmeIYbD9aCMTk= Drop Tec@Vales-Desktop" ];
   };
 
   # List packages installed in system profile. To search, run:
