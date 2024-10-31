@@ -13,10 +13,24 @@
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
 
+  # Software RAID
+  boot.swraid = {
+    enable = true;
+    mdadmConf = ''
+      ARRAY /dev/md0 level=raid1 num-devices=2 metadata=1.2 UUID=a434dd74:b208165d:d6b81f60:daafe0ea devices=/dev/sda,/dev/sdb
+    '';
+  };
+
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/44444444-4444-4444-8888-888888888888";
       fsType = "ext4";
     };
+
+  # Define the RAID array mount point
+  fileSystems."/mnt/raid" = {
+    device = "/dev/md0";
+    fsType = "ext4";
+  };
 
   swapDevices = [ ];
 

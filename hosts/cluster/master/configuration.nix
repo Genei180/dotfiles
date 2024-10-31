@@ -82,15 +82,6 @@
     settings.PasswordAuthentication = false;
   };
 
-  # Ensure the mdadm service is enabled to handle RAID arrays
-  services.mdadm.enable = true;
-  # Define the RAID array mount point
-  fileSystems."/mnt/raid" = {
-    device = "/dev/md0";
-    fsType = "ext4";
-    options = [ "defaults" ];
-  };
-
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
