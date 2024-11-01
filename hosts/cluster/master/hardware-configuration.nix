@@ -17,6 +17,7 @@
   boot.swraid = {
     enable = true;
     mdadmConf = ''
+      MAILADDR valentin.springer99@gmail.com
       ARRAY /dev/md0 level=raid1 num-devices=2 metadata=1.2 UUID=a434dd74:b208165d:d6b81f60:daafe0ea devices=/dev/sda,/dev/sdb
     '';
   };
