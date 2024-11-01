@@ -28,10 +28,10 @@
     };
 
   # Define the RAID array mount point
-  fileSystems."/mnt/raid" = {
-    device = "/dev/md0";
-    fsType = "ext4";
-  };
+  fileSystems."/mnt/raid-drive" =
+    { device = "/dev/disk/by-uuid/2c26594f-a763-4703-a89d-ee26121b3348";
+      fsType = "ext4";
+    };
 
   swapDevices = [ ];
 
