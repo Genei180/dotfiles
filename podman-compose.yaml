@@ -1,0 +1,29 @@
+services:
+  mc:
+    image: docker.io/itzg/minecraft-server
+    name: minecraft_server
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    environment:
+      EULA: "TRUE"
+      # Hardware Config
+      MAX_MEMORY: 4G
+      ENABLE_ROLLING_LOGS: true
+      # Minecraft Settings
+      DIFFICULTY: normal
+      MAX_PLAYERS: 4
+      SNOOPER_ENABLED: false
+      SPAWN_PROTECTION: 0 # 0 for Disable
+      SERVER_NAME: Vales_Server
+      ENABLE_WHITELIST: true
+      WHITELIST: |
+        Genei180
+      OPS: |
+        Genei180
+      RCON_PASSWORD: "HoL4CHick4!"
+    volumes:
+      # attach the relative directory 'data' to the container's /data path
+      - /mnt/raid-drive/minecraft-server:/data
+    restart: always

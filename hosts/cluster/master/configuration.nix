@@ -23,12 +23,14 @@
     address = "192.168.0.180";
     prefixLength = 24;
   } ];
-
+  networking.nameservers = [ "1.1.1.1" "8.8.8.8" ];
+  networking.defaultGateway = "192.168.0.1";
+ 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  networking.firewall.allowedTCPPorts = [
-    6443
-  ];
+  # networking.firewall.allowedTCPPorts = [
+  #  6443
+  #];
   # networking.firewall.allowedUDPPorts = [
   #   8472 # k3s, flannel: required if usning multi-node for inter-node networking
   # ];
@@ -62,6 +64,23 @@
     openssh.authorizedKeys.keys = [ "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDLHZIxccz43Y0DuLgwk4ztcpUt+tM8onkEd9y1iXZEfDIRR+twpuf5t1PmhPbHQkZYmIu5yYbHhW6u2wnfsS6c7MekxiDGZKk63EZ7i3DtehuriY2ZlBnsvpnYxoThLSed816bTe9zlux5xOB4Y2IGMU633SUWJbMyjntz7oUcB3Ed7D9iTxsj1553A92PdNfQrWTIrOxgR7qc1iTAxe8r2pjvKL0nmb5CjzRIWWDuxKGXqd6u2YFCAnx4Xgz7wgpP/lx3lQB/43xHRZ44Ig42zanVngc1J825KHs7+FI4/SFzEKranLJ1qzNRlS6ZD6jF6e02P/csqNOrzvt/HKwX7/MY4BLUsZOJ/nYV3gApiA0MQF8NsgALIr4dG0blRYNwenZo6xo7M/aulEDqR+Jqg0SA6is/SW7w//2Aq9eCj8aC3TXYAb4AMX8O8W8wYAmrSny6z/G8bzjsjQCNxgqhTk4Ar3meQKMnzFzlNq9fh2FMG4FNkKDmeIYbD9aCMTk= Drop Tec@Vales-Desktop" ];
   };
 
+  # Enable common container config files in /etc/containers
+  #virtualisation.podman.enable = true
+  virtualisation = {
+    podman = {
+      enable = true;
+      # Create a `docker` alias for podman, to use it as a drop-in replacement
+      dockerCompat = true;
+      # Required for containers under podman-compose to be able to talk to each other.
+      defaultNetwork.settings.dns_enabled = true;      
+    };
+  };
+
+  # Enable container name DNS for non-default Podman networks.
+  # https://github.com/NixOS/nixpkgs/issues/226365
+  # networking.firewall.interfaces."podman+".allowedUDPPorts = [ 53 25565 ];  
+
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
@@ -70,6 +89,7 @@
     git
     k3s
     podman
+    podman-compose
     mdadm
   ];
 
@@ -83,10 +103,10 @@
   };
 
   # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
+  #networking.firewall.allowedTCPPorts = [ 25565 ];
+  #networking.firewall.allowedUDPPorts = [ 53 ];
   # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
+  #networking.firewall.enable = false;
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
