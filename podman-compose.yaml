@@ -11,18 +11,23 @@ services:
       # Hardware Config
       MAX_MEMORY: 4G
       ENABLE_ROLLING_LOGS: true
-      # Minecraft Settings
-      DIFFICULTY: normal
-      MAX_PLAYERS: 4
+      # Minecraft Server Settings
       SNOOPER_ENABLED: false
-      SPAWN_PROTECTION: 0 # 0 for Disable
       SERVER_NAME: Vales_Server
       ENABLE_WHITELIST: true
       WHITELIST: |
-        Genei180
+        Genei180 
+        Djinack # Dani
       OPS: |
         Genei180
       RCON_PASSWORD: "HoL4CHick4!"
+      MOTD: "Welcome too Vales Server, I'm looking forward too Build with you, have fun!"
+      # Minecraft Settings
+      DIFFICULTY: normal
+      MAX_PLAYERS: 4
+      SPAWN_PROTECTION: 0 # 0 for Disable
+      SEED: 4504535438041489910 # Plateu
+      VIEW_DISTANCE: 10
     volumes:
       # attach the relative directory 'data' to the container's /data path
       - /mnt/raid-drive/minecraft-server:/data
