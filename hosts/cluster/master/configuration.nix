@@ -41,6 +41,17 @@
     # "--kubelet-arg=v=4" # Optionally add additional args to k3s
   ];
 
+  programs.git = {
+    enable = true;
+    userName  = "Genei180";
+    userEmail = "valentin.springer99@gmail.com";
+     aliases = {
+      gc = "commit";
+      co = "checkout";
+      s = "status";
+    };
+  };
+
 
   # Set your time zone.
   time.timeZone = "Europe/Amsterdam";
@@ -86,8 +97,6 @@
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
-    git
-    k3s
     podman
     podman-compose
     mdadm
