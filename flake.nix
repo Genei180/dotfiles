@@ -19,7 +19,7 @@
           inputs.home-manager.nixosModules.default
         ];
       };
-      master = nixpkgs.lib.nixosSystem {
+      NixOs-Master = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
           ./hosts/cluster/master/configuration.nix

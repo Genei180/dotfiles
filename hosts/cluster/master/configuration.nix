@@ -28,33 +28,27 @@
  
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  # networking.firewall.allowedTCPPorts = [
-  #  6443
-  #];
-  # networking.firewall.allowedUDPPorts = [
-  #   8472 # k3s, flannel: required if usning multi-node for inter-node networking
-  # ];
-
-  services.k3s.enable = true;
-  services.k3s.role = "server";
-  services.k3s.extraFlags = toString [
-    # "--kubelet-arg=v=4" # Optionally add additional args to k3s
+  networking.firewall.allowedTCPPorts = [
+    53
+    6443 # k3s Api Server
+    10250 # kublet Metrics
+  ];
+  networking.firewall.allowedUDPPorts = [
+    53
+    8472 # k3s, flannel: required if usning multi-node for inter-node networking
   ];
 
-  programs.git = {
+  services.k3s = {
     enable = true;
-    userName  = "Genei180";
-    userEmail = "valentin.springer99@gmail.com";
-     aliases = {
-      gc = "commit";
-      co = "checkout";
-      s = "status";
-    };
+    role = "server";
+    token = "***REMOVED***"
+    #extraFlags = toString [
+      # "--kubelet-arg=v=4" # Optionally add additional args to k3s
+    #];
   };
 
-
   # Set your time zone.
-  time.timeZone = "Europe/Amsterdam";
+  time.timeZone = "Europe/Berlin";
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.root = {
@@ -97,6 +91,8 @@
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
+    git
+    k3s
     podman
     podman-compose
     mdadm
@@ -111,9 +107,6 @@
     settings.PasswordAuthentication = false;
   };
 
-  # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 53 ];
-  networking.firewall.allowedUDPPorts = [ 53 ];
   # Or disable the firewall altogether.
   #networking.firewall.enable = false;
 
