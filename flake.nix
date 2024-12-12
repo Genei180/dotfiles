@@ -26,6 +26,13 @@
           inputs.home-manager.nixosModules.default
         ];
       };
+      NixOs-Node1 = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs;};
+        modules = [
+	  ./hosts/cluster/node01/configuration.nix
+	  inputs.home-manager.nixosModules.default
+	];
+      };
     };
   };
 }
