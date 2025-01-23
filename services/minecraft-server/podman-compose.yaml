@@ -17,8 +17,6 @@ services:
         lithium
         fabric-api
         convenient-mobgriefing
-      #  bluemap
-      # Dynmap? Instead of Blue Map?   
       SNOOPER_ENABLED: false 
       RCON_PASSWORD: "HoL4CHick4!" 
       ENABLE_WHITELIST: true 
@@ -41,8 +39,6 @@ services:
       SPAWN_PROTECTION: 0 # 0 for Disable
     volumes:
       # attach the relative directory 'data' to the container's /data path
-      - /mnt/raid-drive/minecraft-server:/data
+      - /mnt/raid-drive/minecraft-server/server:/data
+      - /mnt/raid-drive/minecraft-server/downloads:/downloads
     restart: always
-    dns:
-      - 8.8.8.8
-      - 1.1.1.1

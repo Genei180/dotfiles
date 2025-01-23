@@ -1,0 +1,36 @@
+host: 0.0.0.0
+port: 9091
+
+jwt_secret: "your-very-long-jwt-secret"
+
+authentication_backend:
+  file:
+    path: /config/users.yml
+
+access_control:
+  default_policy: deny
+  rules:
+    - domain: "*.local.de"
+      policy: one_factor
+    # Rules applied to everyone
+    - domain: unsecure.mydomain.com
+      policy: bypass
+
+
+session:
+  #name: authelia_session
+  #secret: "***REMOVED***=" # TODO: Dont Expose in Git
+  #expiration: 3600
+  domain: ".local.de"
+#  cookie:
+#   secure: false
+
+storage:
+  local:
+    path: /config/db.sqlite3
+  encryption_key: "***REMOVED***=" # TODO: Dont Expose in Git
+
+notifier:
+  filesystem:
+    filename: /config/notification.txt
+

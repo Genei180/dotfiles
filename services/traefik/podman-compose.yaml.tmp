@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  traefik:
+    image: traefik:v3.1
+    container_name: traefik
+    restart: always
+    command:
+      - --api.dashboard=true
+      - --api.insecure=true
+      - --providers.docker
+      #- --entryPoints.web.address=:80
+      #- --entryPoints.websecure.address=:443
+      - --accesslog=true
+      - --log.level=debug
+    ports:
+      - 80:80
+      - 8080:8080 # Dashboard
+      - 443:443
+    volumes:
+      - /var/run/podman/podman.sock:/var/run/docker.sock
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.traefik.rule=Host(`traefik.localhost`)
+      #- traefik.http.routers.traefik.entrypoints=web
+      #- traefik.http.routers.traefik.service=api@internal
+
+networks:
+  traefik-network:
+    name: traefik-network

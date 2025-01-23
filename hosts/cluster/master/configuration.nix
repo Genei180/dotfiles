@@ -29,23 +29,22 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   networking.firewall.allowedTCPPorts = [
-    53
+    25565 # Minecraft Server
     6443 # k3s Api Server
     10250 # kublet Metrics
   ];
   networking.firewall.allowedUDPPorts = [
-    53
     8472 # k3s, flannel: required if usning multi-node for inter-node networking
   ];
 
-  services.k3s = {
-    enable = true;
-    role = "server";
-    token = "***REMOVED***"
+  #services.k3s = {
+  #  enable = true;
+  #  role = "server";
+  #  token = "***REMOVED***";
     #extraFlags = toString [
       # "--kubelet-arg=v=4" # Optionally add additional args to k3s
     #];
-  };
+  #};
 
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
@@ -83,8 +82,7 @@
 
   # Enable container name DNS for non-default Podman networks.
   # https://github.com/NixOS/nixpkgs/issues/226365
-  # networking.firewall.interfaces."podman+".allowedUDPPorts = [ 53 25565 ];  
-
+  networking.firewall.interfaces."podman+".allowedUDPPorts = [ 53 25565 ];  
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -92,7 +90,7 @@
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
     git
-    k3s
+    # k3s # Disable because of Port 80 Clash with Traefik
     podman
     podman-compose
     mdadm
