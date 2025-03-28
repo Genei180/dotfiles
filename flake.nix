@@ -22,16 +22,23 @@
       NixOs-Master = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
-          ./hosts/cluster/master/configuration.nix
+          ./hosts/cluster/rpi-master/configuration.nix
           inputs.home-manager.nixosModules.default
         ];
       };
       NixOs-Node1 = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
-	  ./hosts/cluster/node01/configuration.nix
+	  ./hosts/cluster/rpi-node-01/configuration.nix
 	  inputs.home-manager.nixosModules.default
 	];
+      };
+      chongus = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs;};
+        modules = [
+	  ./hosts/cluster/chongus/configuration.nix
+          inputs.home-manager.nixosModules.default
+        ];
       };
     };
   };
