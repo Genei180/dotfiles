@@ -10,8 +10,13 @@
 
   boot.initrd.availableKernelModules = [ "ahci" "xhci_pci" "usbhid" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
+
   boot.kernelModules = [ "kvm-amd" "amdgpu" ];
   boot.extraModulePackages = [ ];
+
+  hardware.opengl.extraPackages = with pkgs; [
+    rocmPackages.clr.icd
+  ];
 
   services.xserver.enable = true;
   services.xserver.videoDrivers = [ "amdgpu" ];
@@ -45,15 +50,4 @@
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-  hardware = {
-    graphics = {
-        enable = true;
-        enable32Bit = true;
-    };
-
-    amdgpu.amdvlk = {
-        enable = true;
-        support32Bit.enable = true;
-    };
-  };
 }

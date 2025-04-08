@@ -32,8 +32,7 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
-
-  networking.interfaces.enp13s0.wakeOnLan.enable = true;
+  networking.interfaces.eth0.wakeOnLan.enable = true;
 
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
@@ -81,6 +80,7 @@
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
+    audio.enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
@@ -120,9 +120,13 @@
     };
   };
 
+  # Enable container name DNS for non-default Podman networks.
+  # https://github.com/NixOS/nixpkgs/issues/226365
+  networking.firewall.interfaces."podman+".allowedUDPPorts = [ 53 25565 ];
+
   # Enable automatic login for the user.
-  services.xserver.displayManager.autoLogin.enable = true;
-  services.xserver.displayManager.autoLogin.user = "vale";
+  services.displayManager.autoLogin.enable = true;
+  services.displayManager.autoLogin.user = "vale";
 
   # Install firefox.
   programs.firefox.enable = true;
@@ -133,14 +137,26 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #  wget
+    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    wget
     xdg-desktop-portal-gtk
+    git
+    # k3s # Disable because of Port 80 Clash with Traefik
+    rocmPackages.rocm-runtime
+    rocmPackages.rocm-smi
+    rocmPackages.clr
+    podman
+    podman-compose
   ];
 
-  xdg.portal = {
-    enable = true;
-    extraPortals = with pkgs; [ xdg-desktop-portal-gtk ];
+  xdg = {
+    portal = {
+      enable = true;
+      extraPortals = with pkgs; [xdg-desktop-portal-gtk];
+      config = {
+        common.default = ["gtk"];
+      };
+    };
   };
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -151,16 +167,6 @@
   #   enableSSHSupport = true;
   # };
   
-  environment.systemPackages = with pkgs; [
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    wget
-    git
-    # k3s # Disable because of Port 80 Clash with Traefik
-    podman
-    podman-compose
-  ];
-
-
   programs.steam = {
     enable = true; 
     #remotePlay.openFirewall = true; # Optional: Allows Steam Remote Play
@@ -183,11 +189,32 @@
     autoStart = true;
     capSysAdmin = true;
     openFirewall = true;
-    
+    settings = {
+      sunshine_name = "Chongus Maximus";
+    };
+    applications = {
+      env= {
+        PATH= "$(PATH):$(HOME)/.local/bin";
+      };
+      apps= [
+        {
+          name= "Desktop";
+          image-path= "desktop.png";
+        }
+        {
+          name= "Steam Big Picture";
+          image-path= "steam.png";
+          output= "~\/SteamBigPicture.log";
+          detached= [
+            "sudo -u vale setsid steam steam://open/bigpicture"
+          ];
+        }
+      ];
+    };
   };
 
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 22 47984 47989 47990 48010 ];
+  networking.firewall.allowedTCPPorts = [ 22 3000 11434 47984 47989 47990 48010 ];
   networking.firewall.allowedUDPPortRanges = [ 
     { from = 47998; to = 48000; }
     { from = 8000; to = 8010; }	
@@ -202,5 +229,4 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "24.11"; # Did you read the comment?
-
 }
