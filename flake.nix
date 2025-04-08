@@ -40,6 +40,13 @@
           inputs.home-manager.nixosModules.default
         ];
       };
+      ripper = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs;};
+        modules = [
+          ./hosts/cluster/ripper/configuration.nix
+          inputs.home-manager.nixosModules.default
+        ];
+      };
     };
   };
 }
