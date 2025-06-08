@@ -1,0 +1,47 @@
+format = '''
+┌─ $all$username$hostname$directory$git_branch$fill$cmd_duration$time
+└$character
+'''
+
+[line_break]
+disabled = true
+
+# Customize Character at the end of the prompt
+[character]
+success_symbol = '[⮞](bold green)'
+error_symbol = '[✘](bold red)'
+
+# User Module
+[username]
+style_root = 'bold red'
+style_user = 'bold green'
+
+# Host Module
+[hostname]
+ssh_only = false
+style = 'bold dimmed'
+
+# Directory Module
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+home_symbol = '🏠'
+
+# Git Module
+[git_branch]
+style = 'bold blue'
+
+# Fill Module
+[fill]
+symbol = ' '
+
+# Time Module
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+style = 'bold white'
+format = '$time'
+
+# Duration Module
+[cmd_duration]
+format = '\(prev cmd took: $duration\) '

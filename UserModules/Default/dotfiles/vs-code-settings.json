@@ -1,0 +1,33 @@
+{
+    "workbench.colorTheme" "Default Dark Modern",
+    "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "files.autoSave": "onFocusChange",
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "editor.renderWhitespace": "boundary",
+    "editor.cursorBlinking": "expand",
+    "workbench.tree.enableStickyScroll": true,
+    "editor.stickyScroll.enable": true,
+    "editor.minimap.size": "fill",
+    "editor.minimap.renderCharacters": false,
+    "editor.smoothSCrolling": true,
+    "editor.cursorSmoothCaretAnimation": "explicit",
+    "workbench.editor.pinnedTabsOnSperateRow": true,
+    "workbench.editor.pinnedTabSizing": "shrink",
+    "editor.guides.bracketPairs": "active",
+    "editor.fontLigatures": true,
+
+    "workbench.tree.indent": 16,
+    "workbench.tree.renderIndentGuides": "always",
+    "workbench.colorCustomizations": {
+      "tree.indentGuidesStroke": "#e9e2e2"
+    },
+
+    "explorer.compactFolders": false,
+    "debug.toolBarLocation": "commandCenter",
+    "workbench.activityBar.location": "top",
+    "markdown.editor.pasteUrlAsFormattedLink.enable": "smart",
+    "markdown.validate.enabled": true,
+
+    // Inspired from: https://blog.danskindom.com/Visual-Studio-Code-default-settings-to-change/
+}

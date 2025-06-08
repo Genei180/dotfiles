@@ -1,0 +1,128 @@
+#!/bin/bash
+# Made by Genei180
+
+##########################
+# Import from other Tools
+##########################
+
+# Load Starship Prompt
+eval "$(starship init bash)"
+
+# Source Color Scheme
+(cat ~/.cache/wallust/sequences &)
+
+# Init Zoxide
+eval "$(zoxide init bash)"
+alias cd='z'
+
+##########################
+# Settings
+##########################
+
+# Enable Bash programmable completion features in interactive shells
+if [ -f /usr/share/bash-completion/bash_completion ]; then
+	. /usr/share/bash-completion/bash_completion
+elif [ -f /etc/bash_completion ]; then
+	. /etc/bash_completion
+fi
+
+# Ignore Case on auto-completion
+# Check if Shell is Interactive with [[ $- == *i* ]] (See man bash, set subsection) 
+# Note: bind used instead of sticking these in .inputrc
+if [[ $- == *i* ]]; then bind "set completion-ignore-case on"; fi
+
+# Show automcompletion list automatically, without double tab
+if [[ $- == *i* ]]; then bind "set show-all-if-ambiguous on"; fi
+
+# Expand the history size
+export HSTFILESIZE=10000
+export HISTIZE=500
+
+# Dont put duplicate line in the history and do not add lines that start with a space
+export HISTCONTROL=erasedups:ignoredups:ignorespace
+
+# Set current Working Directory Depth
+PROMPT_DIRTRIM=3
+
+# Set Color
+# See all Available Colors "for c in {0..255}; do tput setad $c; tput setaf $c | cat -v; echo =$c; done"
+RED='\[\e[01;31m\]'
+GREEN='\[\e[01;32m\]'
+YELLOW='\[\e[01;33m]'
+BLUE='\[\e[01;36m]'
+EndColor='\[\e[00m\]'
+
+# Use red color for root user and green for Normal
+HOST_COLOR=$GREEN
+if [ "$EUID" -eq 0 ]; then
+	HOST_COLOR=$RED
+fi
+
+###########################
+# Custom Commands
+###########################
+
+# Move 'up' so many directories instead of using several cd ../../, etc.
+up() { cd $(eval printf '..'%0.s {1..$1}) && pwd; }
+
+# Variant of the one Above
+alias ..="cd .."
+alias ...="cd ../.."
+alias ....="cd ../../.."
+alias .....="cd ../../../.."
+
+# Git Related
+alias gs='git status'
+alias gd='git diff'
+alias ga='git add'
+alias gc='git commit'
+alias gcm='git commit -m'
+alias gf='git fetch'
+alias gp='git push'
+alias gpl='git pull'
+alias gb='git branch'
+alias gl='git log'
+alias gsb='git show-branch'
+alias gco='git checkout'
+alias gg='git grep'
+alias gk='gitk --all'
+alias gr='git rebase'
+alias gri='git rebase --interactive'
+alias gcp='git cherry-pick'
+alias grm='git rm'
+
+# Open Zellij
+alias zdev='zellij --layout dev'
+
+# Better ls
+alias ls='ls --color=auto'
+alias ll='ls -la'
+alias l.='ls -d .* --color=auto'
+
+# Faster Shutdown
+alias bye='shutdown -r now'
+
+# for when you spent too much time in DOS
+alias cls='clear'
+
+# Remove a directory and all files
+alias rmd='/bin/rm --recursive --force --verbose'
+
+
+###########################
+# Machine Specific Aliases
+###########################
+
+# Alias for Wakeonlan
+# alias wakeupnas03='/usr/bin/wakeonlan 00:11:32:11:15:FE'
+
+# Alias for SSH
+# alias SERVERNAME='ssh -i ~/.ssh/key user@host
+
+# Alias's to change the Directory (Simplified by Zoxide)
+# alias web='cd /var/www/html
+
+###########################
+# Greeting
+###########################
+echo -e "Everything configured for you Master! \e[5mLets Hack!\e[0m."
