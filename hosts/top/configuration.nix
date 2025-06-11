@@ -138,6 +138,10 @@
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     zellij
     helix
+    home-manager
+    gnumake
+    hyprlock # Lockscreen for Hyperland
+    fprintd # fingerprint detector
     alacritty # Terminal required for Hyperland
     waybar # for Hyperland
     dunst # notifcation Daemon
@@ -146,6 +150,7 @@
     git
     firefox
     moonlight-qt
+    spotify
     # k3s # Disable because of Port 80 Clash with Traefik
     podman
     podman-compose
