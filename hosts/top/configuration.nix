@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 {
   imports =
@@ -14,7 +14,7 @@
   system.autoUpgrade.allowReboot  = true;
   system.autoUpgrade = {
     enable = true;
-    # flake = inputs.self.outPath;
+    flake = inputs.self.outPath;
     flags = [
       "--update-input"
       "nixpkgs"
@@ -24,6 +24,11 @@
     dates = "02:00";
     randomizedDelaySec = "45min";
   };
+
+  # Clean System
+  nix.gc.automatic = true;
+  nix.gc.dates = "02:00";
+  nix.gc.options = "--delete-older-than 7d";
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -70,7 +75,6 @@
 
   xdg.portal.enable = true;
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-
 
   # Configure console keymap
   console.keyMap = "de";
@@ -156,6 +160,8 @@
     podman-compose
   ];
 
+  home-manager.backupFileExtension = "backup";
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
@@ -167,13 +173,13 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  services.openssh = {
-    enable = true;
-    settings = {
-      PermitRootLogin = "no";
-      PasswordAuthentication = true; # Use Password instead of Keys for now
-    };
-  };
+  # services.openssh = {
+    # enable = true;
+    # settings = {
+      # PermitRootLogin = "no";
+      # PasswordAuthentication = true; # Use Password instead of Keys for now
+    # };
+  # };
 
   # Open ports in the firewall.
   networking.firewall.allowedTCPPorts = [ 22 ];

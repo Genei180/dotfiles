@@ -21,7 +21,7 @@ update:
 
 ## Remove old generations and garbage
 clean:
-	sudo nix-collect-garbage -d
+	sudo nix-collect-garbage --delete-older-than 3d
 	sudo nix store optimise
 
 ## Show current system and flake input versions
