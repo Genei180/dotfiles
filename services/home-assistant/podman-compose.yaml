@@ -1,0 +1,22 @@
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: "ghcr.io/home-assistant/raspberrypi4-64-homeassistant:stable"
+    volumes:
+      - ./config:/config 
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
+    environment:
+      - PUID=1000
+      - PGID=1000
+    restart: unless-stopped
+    privileged: true
+#    network_mode: host
+    ports:
+      - 8123:8123
+#    devices:
+#      - /dev/hci0:/dev/hci0
+#      - /dev/bus/usb:/dev/bus/usb
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
