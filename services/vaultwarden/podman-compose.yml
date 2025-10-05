@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      # Change this to your domain
+      DOMAIN: "https://bitwarden.example.com"
+      # Generate a secure random admin token: `openssl rand -base64 48`
+      ADMIN_TOKEN: "***REMOVED***"
+      # Optional email setup (for password resets, invites, etc.)
+      # SMTP_HOST: "smtp.example.com"
+      # SMTP_FROM: "bitwarden@example.com"
+      # SMTP_PORT: 587
+      # SMTP_SECURITY: "starttls"
+      # SMTP_USERNAME: "bitwarden@example.com"
+      # SMTP_PASSWORD: "yourpassword"
+      # LOG_LEVEL: "info"
+    volumes:
+      - /mnt/raid-drive/vaultwarden:/data
+    ports:
+      - "8082:80"
+    # Uncomment if you’re using Podman Compose
+    # network_mode: bridge
