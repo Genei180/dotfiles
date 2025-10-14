@@ -11,8 +11,10 @@ services:
     ports:
       - 8081:80
     volumes:
+      # Same as Config Folder
       - ./html:/var/www/html
       - ./custom_apps:/var/www/html/custom_apps
+      # Config should be Backed up aswell!
       - ./config:/var/www/html/config
       - /mnt/raid-drive/nextcloud:/var/www/html/data
     environment:
