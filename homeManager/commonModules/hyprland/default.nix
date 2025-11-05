@@ -11,6 +11,7 @@ in {
     ./workspaces.nix
     ./windowrules.nix
     ./monitor.nix
+    ./hyprcursor-theme.nix
   ];
 }
 
