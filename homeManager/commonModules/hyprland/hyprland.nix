@@ -11,6 +11,7 @@
     # ;
 in {
   home.packages = with pkgs; [
+    swww # Wallpaper Manager
     brightnessctl # For Controlling Brightness
     playerctl # For Controlling Audio
   ];
@@ -23,7 +24,7 @@ in {
   # home.file = {
     # Test
     # "Pictures/Wallpapers" = {
-      # source = ../../../wallpapers;
+      # source = ../../userModules/Default/Wallpapers;
       # recursive = true;
     # };
     # ".face.icon".source = ./face.jpg;
@@ -42,19 +43,19 @@ in {
     };
     settings = {
       
-      # exec-once = [
+      exec-once = [
       #   "wl-paste --type text --watch cliphist store # Stores only text data"
       #   "wl-paste --type image --watch cliphist store # Stores only image data"
       #   "dbus-update-activation-environment --all --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
       #   "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
       #   "systemctl --user start hyprpolkitagent"
-      #   "killall -q swww;sleep .5 && swww init"
+        "killall -q swww;sleep .5 && swww-daemon"
       #   "killall -q waybar;sleep .5 && waybar"
       #   "killall -q swaync;sleep .5 && swaync"
       #   "nm-applet --indicator"
       #   "pypr &"
       #   # "sleep 1.5 && swww img ${stylixImage}"
-      # ];
+      ];
 
       input = {
         kb_layout = "de"; #"${keyboardLayout}";
@@ -89,11 +90,11 @@ in {
         "$modifier" = "SUPER";
         layout = "dwindle";
         gaps_in = 5;
-        gaps_out = 20;
+        gaps_out = 5;
         border_size = 2;
         resize_on_border = true;
-        "col.active_border" = "rgb(${config.lib.stylix.colors.base08}) rgb(${config.lib.stylix.colors.base0C}) 45deg";
-        "col.inactive_border" = "rgb(${config.lib.stylix.colors.base01})";
+        # "col.active_border" = "rgb(${config.lib.stylix.colors.base08}) rgb(${config.lib.stylix.colors.base0C}) 45deg";
+        # "col.inactive_border" = "rgb(${config.lib.stylix.colors.base01})";
       };
 
       misc = {
@@ -162,8 +163,6 @@ in {
         mfact = 0.5;
       };
     };
-    
-    extraConfig = "monitor=,prefered,auto,1";
   };
 }
 

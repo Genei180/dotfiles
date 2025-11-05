@@ -5,16 +5,16 @@
       general = {
         disable_loading_bar = true;
         grace = 10;
-        hide_cursor = true;
+        # hide_cursor = true;
         no_fade_in = false;
       };
-      # background = [
-      #   {
-      #     path = "/home/vale/Pictures/Wallpapers/beautifulmountainscape.jpg";
-      #     blur_passes = 3;
-      #     blur_size = 8;
-      #   }
-      # ];
+      background = [
+        {
+          path = "/home/vale/Pictures/Wallpapers/a_tower_with_a_building_and_trees.jpg";
+          blur_passes = 2;
+          blur_size = 3;
+        }
+      ];
       # image = [
       #   {
       #     path = "/home/${username}/.config/face.jpg";

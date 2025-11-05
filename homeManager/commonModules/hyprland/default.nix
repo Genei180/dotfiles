@@ -8,8 +8,9 @@ in {
     ./hypridle.nix
     ./hyprland.nix
     ./hyprlock.nix
-    # ./pyprland.nix
+    ./workspaces.nix
     ./windowrules.nix
+    ./monitor.nix
   ];
 }
 
