@@ -29,7 +29,7 @@ in {
     # ./swappy.nix
     # ./swaync.nix
     # ./virtmanager.nix
-    ./waybar/waybar.nix
+      ./quickshell
     # ./wezterm.nix
     # ./wlogout
     # ./xdg.nix

@@ -26,17 +26,18 @@
     zellij # Terminal Multiplexer
     gitui # Ui for Git
     yazi # File Explorer
-    (buildEnv { name = "set_random_wallpaper"; paths = [ ./dotfiles ];})
+    (buildEnv { name = "set_random_wallpaper"; paths = [ ./dotfiles ];})    
   ];
 
   # Home Manager is pretty good at managing dotgiles. The primary way to manage plain files is through 'home.file'.
   home.file = {
+    "Pictures/Wallpapers".source = ./Wallpapers;
     ".bashrc".source = ./dotfiles/bashrc;
-    "~/.vscode-root/User/settings.json".source = ./dotfiles/vs-code-settings.json;
+    ".vscode-root/User/settings.json".source = ./dotfiles/vs-code-settings.json;
+    ".config/VSCodium/User/settings.json".source = ./dotfiles/vs-code-settings.json;
     ".config/yazi/yazi.toml".source = ./dotfiles/yazi.toml;
-    "Backgrounds".source = ./Backgrounds;
     ".config/zellij/".source = ./dotfiles/zellij;
-    ".config/helix/config.toml".source = ./dotfiles/helix.toml;
+    ".config/helix/".source = ./dotfiles/helix;
     ".config/wallust/".source = ./dotfiles/wallust;
     ".config/starship.toml".source = ./dotfiles/starship.toml;
   };
@@ -46,22 +47,22 @@
   };
 
   # Wallpaper Changer
-  systemd.user.timers."wallpaper" = {
-    Install.WantedBy = [ "timers.target"];
-    Unit.Description = "Timer for Changin Wallpaper & Theme every Hour";
-    Timer = {
-      OnBootSec = "10min";
-      OnUnitActivateSec = "30min";
-      Unit = "wallpaper.service";
-    };
-  };
+  # systemd.user.timers."wallpaper" = {
+  #   Install.WantedBy = [ "timers.target"];
+  #   Unit.Description = "Timer for Changin Wallpaper & Theme every Hour";
+  #   Timer = {
+  #     OnBootSec = "10min";
+  #     OnUnitActivateSec = "30min";
+  #     Unit = "wallpaper.service";
+  #   };
+  # };
 
-  systemd.user.services."wallpaper" = {
-    Unit.Description = "Set a Random Wallpaper & Color Scheme";
-    Service = {
-      ExecStart = "/home/vale/.nix-profile/bin/set_random_wallpaper.sh";
-      Type = "oneshot";
-    };
-    Install.WantedBY = [ "default.target" ];
-  };
+  # systemd.user.services."wallpaper" = {
+  #   Unit.Description = "Set a Random Wallpaper & Color Scheme";
+  #   Service = {
+  #     ExecStart = "/home/vale/.nix-profile/bin/set_random_wallpaper.sh";
+  #     Type = "oneshot";
+  #   };
+  #   Install.WantedBY = [ "default.target" ];
+  # };
 }

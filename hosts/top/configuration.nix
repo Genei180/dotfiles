@@ -35,7 +35,7 @@
   services.printing.enable = true;
 
   # Enable sound with pipewire.
-  hardware.pulseaudio.enable = false;
+  services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
@@ -68,6 +68,7 @@
   # Enable automatic login for the user.
   services.displayManager.autoLogin.enable = true;
   services.displayManager.autoLogin.user = "vale";
+  # services.displayManager.sddm.wayland.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -78,6 +79,7 @@
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     zellij
     helix
+    vscodium
     home-manager
     gnumake
     hyprlock # Lockscreen for Hyperland
@@ -94,6 +96,24 @@
     # k3s # Disable because of Port 80 Clash with Traefik
   ];
 
+  
+  # Enable UPower daemon
+  services.upower.enable = true;
+
+  # Optional: enable power-profiles-daemon if you also want performance modes
+  services.power-profiles-daemon.enable = true;
+
+  # (Optional) make sure D-Bus is running for Quickshell to talk to UPower
+  services.dbus.enable = true;
+
+  hardware.bluetooth.enable = true;
+
+  # Install all Nerdfonts
+  fonts.packages = with pkgs; [
+    nerd-fonts.fira-code
+    font-awesome
+    material-symbols # Temporary move to Home Manager Config for Quickshell
+  ];
   home-manager.backupFileExtension = "backup";
 
   programs.firefox = {

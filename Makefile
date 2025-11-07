@@ -16,7 +16,7 @@ boot:
 
 ## Update flake inputs and switch system
 update:
-	nix flake update $(FLAKE)
+	nix flake update --flake $(FLAKE)
 	make switch
 
 ## Remove old generations and garbage
