@@ -11,21 +11,31 @@ services:
     ports:
       - 8081:80
     volumes:
-      # Same as Config Folder
-      - ./html:/var/www/html
-      - ./custom_apps:/var/www/html/custom_apps
-      # Config should be Backed up aswell!
-      - ./config:/var/www/html/config
-      - /mnt/raid-drive/nextcloud:/var/www/html/data
+      - /mnt/raid-drive/nextcloud/html:/var/www/html # HTML, Config , Custom Apps Folder etc...
+      #- /mnt/raid-drive/nextcloud/data:/var/www/html/data # User Data
     environment:
       - PUID=1000
       - PGID=1000
       - TZ=Europe/Berlin
+      - SIDECAR_CRON=1
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
       - MYSQL_PASSWORD=dbpassword
       - MYSQL_HOST=nextclouddb
       - REDIS_HOST=redis
+
+  nextcloud-cron:
+    image: nextcloud:latest
+    container_name: nextcloud-cron
+    networks:
+      - cloud
+    restart: unless-stopped
+    entrypoint: /cron.sh
+    depends_on:
+      - nextclouddb
+      - redis
+    volumes:
+      - /mnt/raid-drive/nextcloud/html:/var/www/html
 
   nextclouddb:
     image: mariadb
@@ -35,7 +45,7 @@ services:
     networks: 
       - cloud
     volumes:
-      - ./nextclouddb:/var/lib/mysql
+      - /mnt/raid-drive/nextcloud/nextclouddb:/var/lib/mysql
     environment:
       - PUID=1000
       - PGID=1000
@@ -66,7 +76,7 @@ services:
     image: redis:alpine
     container_name: redis
     volumes:
-      - ./redis:/data  
+      - /mnt/raid-drive/nextcloud/redis:/data  
     networks: 
       - cloud
 
