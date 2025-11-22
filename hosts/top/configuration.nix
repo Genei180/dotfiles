@@ -8,62 +8,17 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+
+      ./../../modules/home-network.nix
+      ./../../modules/locales.nix
+      ./../../modules/podman.nix
+      ./../../modules/auto-maintainance.nix
     ];
 
-  # Auto Update System
-  system.autoUpgrade.allowReboot  = true;
-  system.autoUpgrade = {
-    enable = true;
-    flake = inputs.self.outPath;
-    flags = [
-      "--update-input"
-      "nixpkgs"
-      "--no-write-lock-file"
-      "-L" # print build logs
-    ];
-    dates = "02:00";
-    randomizedDelaySec = "45min";
-  };
-
-  # Clean System
-  nix.gc.automatic = true;
-  nix.gc.dates = "02:00";
-  nix.gc.options = "--delete-older-than 7d";
-
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  networking.hostName = "top"; # Define your hostname.
-  networking.nameservers = [ "1.1.1.1" "8.8.8.8" ];
-  networking.defaultGateway = "192.168.0.1";
- 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  networking.hostName = "top"; # Define your hostname.
   networking.networkmanager.enable = true;
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Set your time zone.
-  time.timeZone = "Europe/Berlin";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "de_DE.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "de_DE.UTF-8";
-    LC_IDENTIFICATION = "de_DE.UTF-8";
-    LC_MEASUREMENT = "de_DE.UTF-8";
-    LC_MONETARY = "de_DE.UTF-8";
-    LC_NAME = "de_DE.UTF-8";
-    LC_NUMERIC = "de_DE.UTF-8";
-    LC_PAPER = "de_DE.UTF-8";
-    LC_TELEPHONE = "de_DE.UTF-8";
-    LC_TIME = "de_DE.UTF-8";
-  };
 
   programs.hyprland = {
     enable = true;
@@ -75,9 +30,6 @@
 
   xdg.portal.enable = true;
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-
-  # Configure console keymap
-  console.keyMap = "de";
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -113,22 +65,6 @@
     ];
   };
 
-  # Enable common container config files in /etc/containers
-  #virtualisation.podman.enable = true
-  virtualisation = {
-    podman = {
-      enable = true;
-      # Create a `docker` alias for podman, to use it as a drop-in replacement
-      dockerCompat = true;
-      # Required for containers under podman-compose to be able to talk to each other.
-      defaultNetwork.settings.dns_enabled = true;      
-    };
-  };
-
-  # Enable container name DNS for non-default Podman networks.
-  # https://github.com/NixOS/nixpkgs/issues/226365
-  networking.firewall.interfaces."podman+".allowedUDPPorts = [ 53 25565 ];
-
   # Enable automatic login for the user.
   services.displayManager.autoLogin.enable = true;
   services.displayManager.autoLogin.user = "vale";
@@ -156,19 +92,17 @@
     moonlight-qt
     spotify
     # k3s # Disable because of Port 80 Clash with Traefik
-    podman
-    podman-compose
   ];
 
   home-manager.backupFileExtension = "backup";
 
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
+  programs.firefox = {
+    enable = true;
+    package = pkgs.firefox;
+    profiles."default" = {
+        isDefault = true;
+    };
+  };
 
   # List services that you want to enable:
 
