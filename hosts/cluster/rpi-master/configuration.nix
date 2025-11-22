@@ -28,13 +28,70 @@
  
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  # Syncthing Setup
+  users.users.syncthing = {
+    # existing user config
+    extraGroups = [ "www-data" ];
+  };
+
+  services.syncthing = {
+    user = "syncthing";
+    enable = true;
+    openDefaultPorts = true;
+    guiAddress = "0.0.0.0:8384";
+    # Optional: GUI credentials (can be set in the browser instead)
+    settings = {
+      gui = {
+        enable = true;
+        user = "syncthing";
+        password = "0815";
+      };
+      
+      devices = {
+        "Supernote" = {
+          # Device ID
+          id = "N524QTX-F6PVDDT-240P6VY-JACCXNM-G5GZ0W3-ICEGUCF-XS2KIKP-JIIJ3AB";
+        };
+      };
+
+      # Define the Shared Folders
+      folders = {
+        "Supernotes Notes" = { # This is the folder Label (can be anything)
+          # This is the unique Folder ID, MUST be the same on BOTH devices!
+          id = "kzuio-ioywm"; 
+        
+          # Local path to the folder
+          path = "/mnt/raid-drive/nextcloud/html/data/Vale/files/Documents/Obsidian\\ Vault/Supernotes/Notes"; 
+
+          # 3. Link the Folder and Device
+          devices = [ "Supernote" ];
+          ignorePerms = true;
+        };
+
+        "Supernote Inbox" = { # This is the folder Label (can be anything)
+          # This is the unique Folder ID, MUST be the same on BOTH devices!
+          id = "sbvkv-hxlvm";
+
+          # Local path to the folder
+          path = "/mnt/raid-drive/nextcloud/html/data/Vale/files/Documents/Obsidian\\ Vault/Supernotes/Inbox";
+
+          # 3. Link the Folder and Device
+          devices = [ "Supernote" ];
+          ignorePerms = true;
+        };
+      };
+    };
+  };
+
   networking.firewall.allowedTCPPorts = [
     25565 # Minecraft Server
     6443 # k3s Api Server
     10250 # kublet Metrics
+    8384 # Syncthing
   ];
+
   networking.firewall.allowedUDPPorts = [
-    8472 # k3s, flannel: required if usning multi-node for inter-node networking
+    8472 # k3s, flannel: required if usning multi-node for inter-node networking 
   ];
 
   #services.k3s = {
@@ -88,8 +145,10 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    helix
     wget
     git
+    gnumake
     # k3s # Disable because of Port 80 Clash with Traefik
     podman
     podman-compose
