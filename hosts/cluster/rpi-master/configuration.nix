@@ -19,6 +19,7 @@
       ./../../../modules/default-users.nix
       ./../../../modules/locales.nix
       ./../../../modules/podman.nix
+      ./../../../modules/autostart-container-services.nix
     ];
 
   # Use the extlinux boot loader. (NixOS wants to enable GRUB by default)
