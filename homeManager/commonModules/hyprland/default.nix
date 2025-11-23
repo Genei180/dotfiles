@@ -12,6 +12,7 @@ in {
     ./windowrules.nix
     ./monitor.nix
     ./hyprcursor-theme.nix
+    ./hyprsunset.nix
   ];
 }
 
