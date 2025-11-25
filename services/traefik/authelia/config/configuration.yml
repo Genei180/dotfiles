@@ -10,20 +10,18 @@ authentication_backend:
 access_control:
   default_policy: deny
   rules:
-    - domain: "*.local.de"
+    - domain: "*.genei180.de"
       policy: one_factor
     # Rules applied to everyone
-    - domain: unsecure.mydomain.com
-      policy: bypass
+    #- domain: unsecure.mydomain.com
+    #  policy: bypass
 
 
 session:
-  #name: authelia_session
-  #secret: "***REMOVED***=" # TODO: Dont Expose in Git
-  #expiration: 3600
-  domain: ".local.de"
-#  cookie:
-#   secure: false
+  name: authelia_session
+  secret: "***REMOVED***=" # TODO: Dont Expose in Git
+  expiration: 3600
+  domain: "genei180.de"
 
 storage:
   local:

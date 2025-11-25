@@ -6,21 +6,47 @@ services:
     image: traefik:v3.1
     container_name: traefik
     ports:
-      # The HTTP port
-      - 80:80
-      - 443:443 # https
+      # Internal Traffik
+      - "80:80" # HTTP
+      - "443:443" # HTTPS
+      # External TRaffik
+      - "81:80" # HTTP
+      - "444:443" # HTTPS 
       # The Web UI (enabled by --api.insecure=true)
       - 8080:8080
+    environment:
+      - ACME_DNS_API_BASE=https://acme.genei180.de
+      - ACME_DNS_STORAGE_PATH=/etc/traefik/letsencrypt/acme-dns
+    command:
+      # Enable Web UI
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=proxy"
+      - "--entryPoints.web.address=:80"
+      - "--entryPoints.websecure.address=:443"
+      - "--entryPoints.websecure.http.tls=true"
+
+      # Force Https:
+      - "--entryPoints.web.http.redirections.entryPoint.to=websecure"
+      - "--entryPoints.web.http.redirections.entryPoint.scheme=https"
+
+      # Let's Encrypt configuration
+      - "--certificatesresolvers.le.acme.email=info@genei180.de"
+      - "--certificatesresolvers.le.acme.storage=/etc/traefik/letsencrypt/acme.json"
+      - "--certificatesresolvers.le.acme.httpchallenge.entrypoint=web"
     labels:
       # Define Authelia middleware directly in labels
-      - "traefik.http.middlewares.authelia.forwardauth.address=http://authelia:9091/api/verify?rd=https://auth.local.de"
+      - "traefik.http.middlewares.authelia.forwardauth.address=http://authelia:9091/api/verify?rd=https://auth.genei180.de"
       - "traefik.http.middlewares.authelia.forwardauth.trustForwardHeader=true"
       - "traefik.http.middlewares.authelia.forwardauth.authResponseHeaders=Remote-User,Remote-Groups"
     volumes:
       # So that Traefik can listen to the Docker events
       - /var/run/podman/podman.sock:/var/run/docker.sock
-      - ./config:/etc/traefik
-      - ./certs:/certs
+      - ./traefik-config:/etc/traefik
+    networks:
+      - proxy
 
   authelia:
     image: authelia/authelia:latest
@@ -28,19 +54,37 @@ services:
     environment:
       TZ: "UTC"
     labels:
-      - traefik.http.routers.authelia.rule=Host(`auth.local.de`)
-      - traefik.http.routers.authelia.entrypoints=web-secure
-      - traefik.http.routers.authelia.tls=true
+      - "traefik.enable=true"
+      #  Router for Authelia UI
+      - "traefik.http.routers.authelia.rule=Host(`auth.genei180.de`)"
+      - "traefik.http.routers.authelia.entrypoints=websecure"
+      - "traefik.http.routers.authelia.tls=true"
+      - "traefik.http.routers.authelia.tls.certresolver=le"
+      # Middleware for other services
+      - "traefik.http.middlewares.authelia.forwardauth.address=http://authelia:9091/api/verify?rd=https://auth.genei180.de"
+      - "traefik.http.middlewares.authelia.forwardauth.trustForwardHeader=true"
+      - "traefik.http.middlewares.authelia.forwardauth.authResponseHeaders=Remote-User,Remote-Groups"
     volumes:
       - ./authelia/config:/config # Place your Authelia configuration here
     ports:
       - 9091:9091
+    networks:
+      - proxy
 
   whoami:
     # A container that exposes an API to show its IP address
     image: traefik/whoami
+    networks:
+      # Connect to the 'traefik_proxy' overlay network for inter-container communication across nodes
+      - proxy
     labels:
-      - traefik.http.routers.whoami.rule=Host(`whoami.local.de`)
-      - traefik.http.routers.whoami.entrypoints=web-secure
-      - traefik.http.routers.whoami.tls=true
-      - traefik.http.routers.whoami.middlewares=authelia@docker
+      - "traefik.enable=true"
+      - "traefik.http.routers.whoami.rule=Host(`www.genei180.de`)"
+      - "traefik.http.routers.whoami.entrypoints=websecure"
+      - "traefik.http.routers.whoami.tls=true"
+      - "traefik.http.routers.whoami.tls.certresolver=le"
+      - "traefik.http.routers.whoami.middlewares=authelia@docker"
+
+networks:
+    proxy: 
+      driver: bridge
