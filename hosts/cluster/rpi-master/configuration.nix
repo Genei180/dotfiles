@@ -22,11 +22,8 @@
       ./../../../modules/autostart-container-services.nix
     ];
 
-  # Use the extlinux boot loader. (NixOS wants to enable GRUB by default)
-  boot.loader.grub.enable = false;
-  # Enables the generation of /boot/extlinux/extlinux.conf
-  boot.loader.generic-extlinux-compatible.enable = true;
-
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  
   # Network config
   networking.hostName = "NixOs-Master"; # Define your hostname.
   networking.interfaces.eth0.ipv4.addresses = [ {
@@ -34,9 +31,6 @@
     prefixLength = 24;
   } ];
   
- 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
   # Syncthing Setup
   users.users.syncthing = {
     # existing user config

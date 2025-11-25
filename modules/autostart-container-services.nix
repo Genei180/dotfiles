@@ -14,7 +14,7 @@
           WorkingDirectory = "/root/dotfiles/services";
           ExecStart = pkgs.writeShellScript "start-podman-compose" ''
             set -e
-            for service in nextcloud vaultwarden mealie home-assistant; do
+            for service in traefik nextcloud mealie home-assistant; do
               echo "Starting $service..."
               cd "$service"
               ${pkgs.podman-compose}/bin/podman-compose up --detach || true
@@ -24,7 +24,7 @@
             echo "All Podman Compose services started successfully."
          '';
          ExecStop = pkgs.writeShellScript "stop-podman-compose" ''
-            for service in nextcloud vaultwarden mealie home-assistant; do
+            for service in traefik nextcloud mealie home-assistant; do
               echo "Stopping $service..."
               cd "$service"
               ${pkgs.podman-compose}/bin/podman-compose down || true

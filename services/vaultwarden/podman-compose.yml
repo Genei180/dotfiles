@@ -7,7 +7,7 @@ services:
     restart: unless-stopped
     environment:
       # Change this to your domain
-      DOMAIN: "https://bitwarden.example.com"
+      DOMAIN: "https://vault.genei180.de"
       # Generate a secure random admin token: `openssl rand -base64 48`
       ADMIN_TOKEN: "***REMOVED***"
       # Optional email setup (for password resets, invites, etc.)
@@ -20,7 +20,9 @@ services:
       # LOG_LEVEL: "info"
     volumes:
       - /mnt/raid-drive/vaultwarden:/data
-    ports:
-      - "8082:80"
-    # Uncomment if you’re using Podman Compose
-    # network_mode: bridge
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.vault.rule=Host(`vault.genei180.de`)"
+      - "traefik.http.routers.vault.entrypoints=websecure"
+      - "traefik.http.routers.vault.tls=true"
+      - "traefik.http.routers.vault.tls.certresolver=le"

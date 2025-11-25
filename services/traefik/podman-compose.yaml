@@ -66,6 +66,7 @@ services:
       - "traefik.http.middlewares.authelia.forwardauth.authResponseHeaders=Remote-User,Remote-Groups"
     volumes:
       - ./authelia/config:/config # Place your Authelia configuration here
+      - ./authelia/theme:/config/themes
     ports:
       - 9091:9091
     networks:
@@ -86,5 +87,5 @@ services:
       - "traefik.http.routers.whoami.middlewares=authelia@docker"
 
 networks:
-    proxy: 
-      driver: bridge
+  proxy:
+    external: true

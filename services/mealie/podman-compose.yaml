@@ -3,14 +3,15 @@ services:
     container_name: mealie
     image: ghcr.io/mealie-recipes/mealie:latest
     restart: unless-stopped
-    ports:
-      - 9091:9000
     deploy:
       resources:
         limits:
           memory: 1000M
     volumes:
-      - mealie-data:/app/data
+      - /mnt/raid-drive/mealie/data:/app/data
+    networks: 
+      - mealie
+      - proxy
     environment:
       ALLOW_SIGNUP: "false"
       LOG_LEVEL: "INFO"
@@ -25,7 +26,7 @@ services:
       RECIPE_DISABLE_COMMENTS: 'false'
       RECIPE_DISABLE_AMOUNT: 'false'
 
-      #BASE_URL: https://mealie.yourdomain.com
+      BASE_URL: https://mealie.genei180.de
       # Database Settings
       DB_ENGINE: postgres
       POSTGRES_USER: mealie
@@ -33,37 +34,33 @@ services:
       POSTGRES_SERVER: postgres
       POSTGRES_PORT: 5432
       POSTGRES_DB: mealie
-    # depends_on:
-    #   postgres:
-    #     condition: service_healthy
-    # labels:
-    #   - "traefik.http.routers.mealie.rule=Host(`mealie.local`)"
-    #   - "traefik.http.services.mealie.loadbalancer.server.port=9000"
-    #   #- "traefik.http.routers.mealie.entrypoints=web"
-    # networks:
-    #   - traefik-network
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.mealie.loadbalancer.server.port=9000"
+      - "traefik.http.routers.mealie.rule=Host(`mealie.genei180.de`)"
+      - "traefik.http.routers.mealie.entrypoints=websecure"
+      - "traefik.http.routers.mealie.tls=true"
+      - "traefik.http.routers.mealie.tls.certresolver=le"
 
   postgres:
     container_name: postgres
     image: postgres:15
     restart: always
+    networks: 
+      - mealie
     volumes:
-      - mealie-pgdata:/var/lib/postgresql/data
+      - /mnt/raid-drive/mealie/database:/var/lib/postgresql/data
     environment:
       POSTGRES_PASSWORD: mealie
       POSTGRES_USER: mealie
-    # healthcheck:
-    #   test: [ "CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}" ]
-    #   interval: 30s
-    #   timeout: 20s
-    #   retries: 3
-    # networks:
-    #   - traefik-network
 
 volumes:
   mealie-data:
   mealie-pgdata:
 
-# networks:
-#   traefik-network:
-#     external: true
+networks:
+  mealie:
+    name: mealie
+  proxy:
+    external: true

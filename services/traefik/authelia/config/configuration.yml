@@ -1,7 +1,10 @@
 host: 0.0.0.0
 port: 9091
 
-jwt_secret: "your-very-long-jwt-secret"
+theme: 'dark'
+
+# This needs to be Keept Secret
+jwt_secret: "***REMOVED***=="
 
 authentication_backend:
   file:

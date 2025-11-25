@@ -4,15 +4,13 @@ services:
     container_name: nextcloud
     restart: unless-stopped
     networks:
+      - proxy
       - cloud
     depends_on:
       - nextclouddb
       - redis
-    ports:
-      - 8081:80
     volumes:
       - /mnt/raid-drive/nextcloud/html:/var/www/html # HTML, Config , Custom Apps Folder etc...
-      #- /mnt/raid-drive/nextcloud/data:/var/www/html/data # User Data
     environment:
       - PUID=1000
       - PGID=1000
@@ -23,6 +21,12 @@ services:
       - MYSQL_PASSWORD=dbpassword
       - MYSQL_HOST=nextclouddb
       - REDIS_HOST=redis
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.cloud.rule=Host(`cloud.genei180.de`)"
+      - "traefik.http.routers.cloud.entrypoints=websecure"
+      - "traefik.http.routers.cloud.tls=true"
+      - "traefik.http.routers.cloud.tls.certresolver=le"
 
   nextcloud-cron:
     image: nextcloud:latest
@@ -83,4 +87,5 @@ services:
 networks:
   cloud:
     name: cloud
-    driver: bridge
+  proxy:
+    external: true
