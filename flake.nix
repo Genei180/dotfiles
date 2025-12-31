@@ -17,9 +17,13 @@
       # Mismatched system dependencies will lead to crashes and other issues.
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # For Jetson
+    jetpack.url = "github:anduril/jetpack-nixos/master"; # Add this line
+    jetpack.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, ... }@inputs: {
+  outputs = { self, nixpkgs, jetpack, ... }@inputs: {
     nixosConfigurations= { 
       default = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
@@ -66,6 +70,12 @@
 	  ./hosts/cluster/chongus/configuration.nix
           inputs.home-manager.nixosModules.default
         ];
+      };
+      Brain = nixpkgs.lib.nixosSystem {
+        modules = [
+          ./hosts/brain/configuration.nix 
+          jetpack.nixosModules.default
+        ]; # Add jetpack.nixosModules.default
       };
       ripper = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
