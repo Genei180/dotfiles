@@ -11,7 +11,7 @@
       ./hardware-configuration.nix
       ./../../modules/locales.nix
       ./../../modules/home-network.nix
-      ./../../modules/podman.nix
+      # ./../../modules/podman.nix
       ./../../modules/default-users.nix
     ];
 
@@ -32,8 +32,8 @@
     wget
     git
     gnumake
-    podman
-    podman-compose
+    docker
+    docker-compose
   ];
 
   # List services that you want to enable:
@@ -52,6 +52,16 @@
 
   # Enable OCI Container Support
   hardware.nvidia-container-toolkit.enable = true;
+  # Enable common container config files in /etc/containers
+  #virtualisation.podman.enable = true
+  virtualisation = {
+    docker = {
+      enable = true;
+    };
+  };
+  systemd.services.docker.environment = {
+    MOBY_DISABLE_PIGZ = "1"; # Needed as else Docker Pull will Fail with "failed to register layer: archive/tar: invalid tar header"
+  };
 
   # Enable GPU support - needed even for CUDA and containers
   hardware.graphics.enable = true;
