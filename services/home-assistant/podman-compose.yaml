@@ -1,9 +1,11 @@
+version: "3.9"
+
 services:
   homeassistant:
     container_name: homeassistant
     image: "ghcr.io/home-assistant/raspberrypi4-64-homeassistant:stable"
     volumes:
-      - /mnt/raid-drive/home-assistant/config:/config 
+      - /mnt/raid-drive/home-assistant/config:/config
       - /etc/localtime:/etc/localtime:ro
       - /run/dbus:/run/dbus:ro
     environment:
@@ -11,12 +13,84 @@ services:
       - PGID=1000
     restart: unless-stopped
     privileged: true
-#    network_mode: host
-    ports:
-      - 8123:8123
-#    devices:
-#      - /dev/hci0:/dev/hci0
-#      - /dev/bus/usb:/dev/bus/usb
+    # network_mode: host
     cap_add:
+      #- SYS_ADMIN
       - NET_ADMIN
       - NET_RAW
+    ports:
+     - 8123:8123
+    networks:
+     - home
+
+  mosquitto:
+    container_name: mosquitto
+    image: eclipse-mosquitto:latest
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+    # network_mode: host
+    networks:
+     - home
+    ports:
+     - 1883:1883
+
+  zigbee2mqtt:
+    container_name: zigbee2mqtt
+    image: ghcr.io/koenkk/zigbee2mqtt:latest
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    volumes:
+      - ./zigbee2mqtt:/app/data
+    devices:
+      - /dev/serial/by-id/usb-Itead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_V2_74d28225dfc2ef118c7fe6b08048b910-if00-port0:/dev/zigbee
+    environment:
+      - TZ=Europe/Berlin
+    # network_mode: host
+    networks:
+      - home
+    ports:
+      - 8081:8080
+
+  # openthread:
+  #   image: openthread/border-router:latest
+  #   container_name: open_thread_border_router
+  #   restart: unless-stopped
+  #   privileged: true
+  #   network_mode: host
+  #   environment:
+  #     FIREWALL: "0"
+  #     OT_RCP_DEVICE: "spinel+hdlc+uart:///dev/thread?uart-baudrate=460800"
+  #     OT_INFRA_IF: "eth0"
+  #     OT_THREAD_IF: "wpan0"
+  #     OT_REST_LISTEN_ADDR: "0.0.0.0"
+  #     OT_REST_LISTEN_PORT: "8082"
+  #     OT_WEB_LISTEN_ADDR: "0.0.0.0"
+  #     OT_WEB_LISTEN_PORT: "8083"
+  #     OT_LOG_LEVEL: 7
+  #   devices:
+  #     - /dev/serial/by-id/usb-SONOFF_SONOFF_Dongle_Plus_MG24_740d311d88a2ef1197bd8c6661ce3355-if00-port0:/dev/thread
+  #     - /dev/net/tun:/dev/net/tun
+  #   cap_add:
+  #     - NET_ADMIN
+  #   volumes:
+  #     - ./Thread:/data
+
+  # matter-server:
+  #   container_name: matter-server
+  #   image: ghcr.io/matter-js/python-matter-server:stable
+  #   depends_on:
+  #     - openthread
+  #   restart: unless-stopped
+  #   network_mode: host
+  #   security_opt:
+  #     - apparmor:unconfined
+  #   volumes:
+  #     - ./matter:/data
+  #     - /run/dbus:/run/dbus:ro
+
+networks:
+  home:
+    driver: bridge
