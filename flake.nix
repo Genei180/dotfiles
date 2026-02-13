@@ -18,12 +18,22 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # For Jetson
     jetpack.url = "github:anduril/jetpack-nixos/master"; # Add this line
     jetpack.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, jetpack, ... }@inputs: {
+  outputs = { 
+    self, 
+    nixpkgs, 
+    jetpack, 
+    sops-nix,
+    ... }@inputs: {
     nixosConfigurations= { 
       default = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
@@ -53,6 +63,7 @@
       dev = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
+          sops-nix.nixosModules.sops
           ./hosts/dev/configuration.nix
           # make home-manager as a module of nixos
           # so that home-manager configuration will be deployed automatically when executing `nixos-rebuild switch`
@@ -78,9 +89,9 @@
       NixOs-Node1 = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
-	  ./hosts/cluster/rpi-node-01/configuration.nix
-	  inputs.home-manager.nixosModules.default
-	];
+          ./hosts/cluster/rpi-node-01/configuration.nix
+          inputs.home-manager.nixosModules.default
+        ];
       };
       chongus = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};

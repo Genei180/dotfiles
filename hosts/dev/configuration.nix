@@ -8,11 +8,14 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-
+      ./../../modules/sops.nix
       ./../../modules/locales.nix
       ./../../modules/podman.nix
       #./../../modules/auto-maintainance.nix
     ];
+
+  # secrets
+  sops.secrets."my-password" = { };
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
