@@ -10,6 +10,12 @@
     enable = true;
     userName = "Vale";
     userEmail = "valentin.springer99@gmail.com";
+    extraConfig = {
+      pull.rebase = true;
+      rebase = {
+        autoStash = true;
+      }
+    };
   };
 
   # This value determines the Home Manager release that your configuration is compatible with.
