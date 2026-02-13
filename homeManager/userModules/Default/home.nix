@@ -6,6 +6,11 @@
   home.username ="vale";
   home.homeDirectory = "/home/vale";
 
+  programs.git = {
+    enable = true;
+    userName = "Vale";
+    userEmail = "valentin.springer99@gmail.com";
+  };
 
   # This value determines the Home Manager release that your configuration is compatible with.
   # This helps avoid breakage when a new Home Manager release introduces backwards incompatible changes.
@@ -29,7 +34,7 @@
     (buildEnv { name = "set_random_wallpaper"; paths = [ ./dotfiles ];})    
   ];
 
-  # Home Manager is pretty good at managing dotgiles. The primary way to manage plain files is through 'home.file'.
+  # Home Manager is pretty good at managing dotfiles. The primary way to manage plain files is through 'home.file'.
   home.file = {
     "Pictures/Wallpapers".source = ./Wallpapers;
     ".bashrc".source = ./dotfiles/bashrc;

@@ -50,6 +50,24 @@
           }
         ];
       };
+      dev = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs;};
+        modules = [
+          ./hosts/dev/configuration.nix
+          # make home-manager as a module of nixos
+          # so that home-manager configuration will be deployed automatically when executing `nixos-rebuild switch`
+          inputs.home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+  
+            home-manager.users.vale = import ./homeManager/userModules/Default/home.nix;
+
+            # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
+            home-manager.extraSpecialArgs = {inherit inputs;};
+          }
+        ];
+      };
       NixOs-Master = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [

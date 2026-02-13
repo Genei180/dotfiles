@@ -108,7 +108,6 @@ alias cls='clear'
 # Remove a directory and all files
 alias rmd='/bin/rm --recursive --force --verbose'
 
-
 ###########################
 # Machine Specific Aliases
 ###########################
@@ -121,6 +120,11 @@ alias rmd='/bin/rm --recursive --force --verbose'
 
 # Alias's to change the Directory (Simplified by Zoxide)
 # alias web='cd /var/www/html
+
+# Quick Access for Machine Config
+export DOTS="$HOME/dotfiles/hosts/$(hostname)/"
+alias cdot='cd $DOTS'
+alias edot='$EDITOR $DOTS/configuration.nix'
 
 ###########################
 # Greeting

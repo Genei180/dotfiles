@@ -9,7 +9,6 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
 
-      #./../../modules/home-network.nix
       ./../../modules/locales.nix
       ./../../modules/podman.nix
       #./../../modules/auto-maintainance.nix
@@ -19,6 +18,23 @@
 
   networking.hostName = "dev"; # Define your hostname.
   networking.networkmanager.enable = true;
+
+  # Display Manager Config
+  # Enable automatic login for the user.
+  services.xserver.enable = true;
+  services.displayManager.autoLogin.enable = true;
+  services.displayManager.autoLogin.user = "vale";
+  # services.displayManager.defaultSession = "hyprland";
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+    extraPackages = with pkgs; [
+      sddm-astronaut
+    ];
+    theme = "sddm-astronaut-theme";
+  };
+
+  services.desktopManager.plasma6.enable = true;
 
   programs.hyprland = {
     enable = true;
@@ -30,6 +46,8 @@
 
   xdg.portal.enable = true;
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+
+  # ------------
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -51,20 +69,12 @@
     #media-session.enable = true;
   };
 
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;  
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.vale = {
     isNormalUser = true;
     description = "Vale";
     extraGroups = [ "networkmanager" "wheel" ];
   };
-
-  # Enable automatic login for the user.
-  services.displayManager.autoLogin.enable = true;
-  services.displayManager.autoLogin.user = "vale";
-  # services.displayManager.sddm.wayland.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -88,6 +98,12 @@
     git
     firefox
     moonlight-qt
+
+    nextcloud-client
+
+    sddm-astronaut
+    kdePackages.qtmultimedia # Bug with SDDM Packages
+
     #spotify
     # k3s # Disable because of Port 80 Clash with Traefik
   ];
@@ -132,7 +148,7 @@
   };
 
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 22 ];
+  networking.firewall.allowedTCPPorts = [ 22 5173 ];
   #networking.firewall.allowedUDPPortRanges = [ 
   #  { from = 47998; to = 48000; }
   #  { from = 8000; to = 8010; }	

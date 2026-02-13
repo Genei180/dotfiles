@@ -1,5 +1,5 @@
   # Auto Update System
-  system.autoUpgrade.allowReboot  = true;
+  system.autoUpgrade.allowReboot = true;
   system.autoUpgrade = {
     enable = true;
     flake = inputs.self.outPath;
