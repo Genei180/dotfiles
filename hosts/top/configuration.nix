@@ -12,6 +12,7 @@
       ./../../modules/home-network.nix
       ./../../modules/locales.nix
       ./../../modules/podman.nix
+      ./../../modules/display-manager.nix
       ./../../modules/auto-maintainance.nix
     ];
 
@@ -19,17 +20,6 @@
 
   networking.hostName = "top"; # Define your hostname.
   networking.networkmanager.enable = true;
-
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true; # Enable X Applications
-  };
-
-  # Optional, hint Electron apps to use Wayland:
-  # environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
-  xdg.portal.enable = true;
-  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -116,23 +106,15 @@
   ];
   home-manager.backupFileExtension = "backup";
 
-  programs.firefox = {
-    enable = true;
-    package = pkgs.firefox;
-    profiles."default" = {
-        isDefault = true;
-    };
-  };
-
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
   # services.openssh = {
-    # enable = true;
-    # settings = {
-      # PermitRootLogin = "no";
-      # PasswordAuthentication = true; # Use Password instead of Keys for now
-    # };
+  #   enable = true;
+  #   settings = {
+  #     PermitRootLogin = "no";
+  #     PasswordAuthentication = true; # Use Password instead of Keys for now
+  #   };
   # };
 
   # Open ports in the firewall.

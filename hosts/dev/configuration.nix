@@ -11,6 +11,7 @@
       ./../../modules/sops.nix
       ./../../modules/locales.nix
       ./../../modules/podman.nix
+      ./../../modules/display-manager.nix
       #./../../modules/auto-maintainance.nix
     ];
 
@@ -21,36 +22,6 @@
 
   networking.hostName = "dev"; # Define your hostname.
   networking.networkmanager.enable = true;
-
-  # Display Manager Config
-  # Enable automatic login for the user.
-  services.xserver.enable = true;
-  services.displayManager.autoLogin.enable = true;
-  services.displayManager.autoLogin.user = "vale";
-  # services.displayManager.defaultSession = "hyprland";
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
-    extraPackages = with pkgs; [
-      sddm-astronaut
-    ];
-    theme = "sddm-astronaut-theme";
-  };
-
-  services.desktopManager.plasma6.enable = true;
-
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true; # Enable X Applications
-  };
-
-  # Optional, hint Electron apps to use Wayland:
-  # environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
-  xdg.portal.enable = true;
-  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-
-  # ------------
 
   # Enable CUPS to print documents.
   services.printing.enable = true;

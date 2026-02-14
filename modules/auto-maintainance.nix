@@ -1,5 +1,7 @@
+{ config, lib, pkgs, inputs, ... }:
+{
   # Auto Update System
-  system.autoUpgrade.allowReboot = true;
+  # system.autoUpgrade.allowReboot = true;
   system.autoUpgrade = {
     enable = true;
     flake = inputs.self.outPath;
@@ -17,3 +19,4 @@
   nix.gc.automatic = true;
   nix.gc.dates = "02:00";
   nix.gc.options = "--delete-older-than 7d";
+}

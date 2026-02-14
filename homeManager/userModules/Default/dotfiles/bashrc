@@ -5,15 +5,20 @@
 # Import from other Tools
 ##########################
 
-# Load Starship Prompt
-eval "$(starship init bash)"
+if [[ $- == *i* ]]; then # if shell is Interactive
+	# Load Starship Prompt
+	eval "$(starship init bash)"
 
-# Source Color Scheme
-(cat ~/.cache/wallust/sequences &)
+	# Source Color Scheme
+	(cat ~/.cache/wallust/sequences &)
 
-# Init Zoxide
-eval "$(zoxide init bash)"
-alias cd='z'
+	# Init Zoxide
+	eval "$(zoxide init bash)"
+	alias cd='z'
+
+	# Init SSH
+	eval $(ssh-agent)
+fi
 
 ##########################
 # Settings
@@ -129,4 +134,6 @@ alias edot='$EDITOR $DOTS/configuration.nix'
 ###########################
 # Greeting
 ###########################
-echo -e "Everything configured for you Master! \e[5mLets Hack!\e[0m."
+if [[ $- == *i* ]]; then # if shell is Interactive
+	echo -e "Everything configured for you Master! \e[5mLets Hack!\e[0m."
+fi
