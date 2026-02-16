@@ -1,10 +1,10 @@
 { config, lib, pkgs, ... }:
 {
   # Enable automatic login for the user.
-  services.xserver.enable = true;
-  services.displayManager.autoLogin.enable = true;
-  services.displayManager.autoLogin.user = "vale";
-  # services.displayManager.defaultSession = "hyprland";
+  # services.xserver.enable = true;
+  # services.displayManager.autoLogin.enable = true;
+  # services.displayManager.autoLogin.user = "vale";
+  services.displayManager.defaultSession = "hyprland";
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;

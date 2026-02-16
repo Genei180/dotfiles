@@ -1,6 +1,7 @@
 {
     "workbench.colorTheme" "Default Dark Modern",
-    "terminal.integrated.defaultProfile.windows": "Git Bash",
+    // "workbench.colorTheme": "Wallust Bordered",
+    "terminal.integrated.defaultProfile.windows": "bash",
     "files.autoSave": "onFocusChange",
     "files.insertFinalNewline": true,
     "files.trimFinalNewlines": true,

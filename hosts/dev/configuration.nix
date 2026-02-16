@@ -73,15 +73,10 @@
     firefox
     moonlight-qt
 
-    nextcloud-client
-
-    sddm-astronaut
-    kdePackages.qtmultimedia # Bug with SDDM Packages
-
+    obsidian
     #spotify
     # k3s # Disable because of Port 80 Clash with Traefik
   ];
-
   
   # Enable UPower daemon
   services.upower.enable = true;
@@ -100,8 +95,7 @@
     font-awesome
     material-symbols # Temporary move to Home Manager Config for Quickshell
   ];
-  home-manager.backupFileExtension = "backup";
-
+  
   programs.firefox = {
     enable = true;
     package = pkgs.firefox;

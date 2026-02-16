@@ -53,7 +53,8 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
   
-            home-manager.users.vale = import ./homeManager/userModules/Default/home.nix;
+            home-manager.users.vale = import ./homeManager/users/Vale/home.nix;
+            home-manager.backupFileExtension = "backup";
 
             # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
             home-manager.extraSpecialArgs = {inherit inputs;};
@@ -72,7 +73,8 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
   
-            home-manager.users.vale = import ./homeManager/userModules/Default/home.nix;
+            home-manager.users.vale = import ./homeManager/users/Vale/home.nix;
+            home-manager.backupFileExtension = "backup";
 
             # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
             home-manager.extraSpecialArgs = {inherit inputs;};

@@ -1,11 +1,14 @@
 { config, pkgs, ... }:
 {
-  imports = [ ./../../commonModules/default.nix ];
+  imports = [ 
+    ./../../modules/default.nix 
+    
+  ];
 
   # Home Manager needs a bit of information about you and the paths it should manage
   home.username ="vale";
   home.homeDirectory = "/home/vale";
-
+  
   programs.git = {
     enable = true;
     settings = {
@@ -44,7 +47,6 @@
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage plain files is through 'home.file'.
   home.file = {
-    "Pictures/Wallpapers".source = ./Wallpapers;
     ".bashrc".source = ./dotfiles/bashrc;
     ".vscode-root/User/settings.json".source = ./dotfiles/vs-code-settings.json;
     ".config/VSCodium/User/settings.json".source = ./dotfiles/vs-code-settings.json;

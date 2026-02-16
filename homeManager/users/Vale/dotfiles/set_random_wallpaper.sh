@@ -3,7 +3,7 @@
 # and applies the corresponding Wallust theme
 
 # Directory
-WALLPAPER_DIR="$HOME/Pictures/Wallpapers/"
+WALLPAPER_DIR="$HOME/Nextcloud/ValesCloud/Wallpapers/"
 
 # Pick a Random Wallpaper
 WALLPAPER=$(find "$WALLPAPER_DIR" -type f \( -iname "*.jpg" -o -iname "*.png" \) | shuf -n 1)
