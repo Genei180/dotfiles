@@ -15,11 +15,11 @@
         sha256 = "1rdn70jrg5mxmkkrpy2xk8lydmlc707sk0zb35426v1yxxka10by";
       })
 
-      ./../../../modules/home-network.nix
-      ./../../../modules/default-users.nix
-      ./../../../modules/locales.nix
-      ./../../../modules/podman.nix
-      ./../../../modules/autostart-container-services.nix
+      ./../../modules/home-network.nix
+      ./../../modules/default-users.nix
+      ./../../modules/locales.nix
+      ./../../modules/podman.nix
+      ./../../modules/autostart-container-services.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -148,4 +148,3 @@
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "24.05"; # Did you read the comment?
 }
-
