@@ -78,6 +78,9 @@
     # k3s # Disable because of Port 80 Clash with Traefik
   ];
   
+  # Secret Provider (for Nextcloud)
+  services.gnome.gnome-keyring.enable = true;
+
   # Enable UPower daemon
   services.upower.enable = true;
 
