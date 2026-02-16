@@ -10,18 +10,18 @@
   services.hyprsunset = {
     enable = true;
     package = pkgs.hyprsunset;
-    transitions = {
+    settings = {
       sunrise = {
         calendar = "*-*-* 05:00:00";
         requests = [
-          [ "temperature" "6500" ]
+          "temperature 6500"
           # [ "gamma 100" ]
         ];
       };
       sunset = {
         calendar = "*-*-* 20:00:00";
         requests = [
-          [ "temperature" "3000" ]
+          "temperature 3000"
           # [ "gamma 50" ]
         ];
       };

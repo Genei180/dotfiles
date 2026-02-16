@@ -8,9 +8,11 @@
 
   programs.git = {
     enable = true;
-    userName = "Vale";
-    userEmail = "valentin.springer99@gmail.com";
-    extraConfig = {
+    settings = {
+      user = {
+        name = "Vale";
+        email = "valentin.springer99@gmail.com";
+      };
       pull.rebase = true;
       rebase = {
         autoStash = true;
@@ -29,7 +31,7 @@
     coreutils # Core utils in Rust
     zoxide # smarter cd command
     starship # better prompt
-    du-dust
+    dust
     wallust # Theme Manager? Replace?
     git
     delta # Better Diff
