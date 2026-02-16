@@ -60,21 +60,13 @@
     zellij
     helix
     vscodium
-    home-manager
     gnumake
-    hyprlock # Lockscreen for Hyperland
-    fprintd # fingerprint detector
-    alacritty # Terminal required for Hyperland
-    waybar # for Hyperland
-    dunst # notifcation Daemon
-    libnotify # Dependency o Dunst
     wget
     git
     firefox
-    moonlight-qt
 
     obsidian
-    #spotify
+    spotify
     # k3s # Disable because of Port 80 Clash with Traefik
   ];
   

@@ -70,14 +70,7 @@
     zellij
     helix
     vscodium
-    home-manager
     gnumake
-    hyprlock # Lockscreen for Hyperland
-    fprintd # fingerprint detector
-    alacritty # Terminal required for Hyperland
-    waybar # for Hyperland
-    dunst # notifcation Daemon
-    libnotify # Dependency o Dunst
     wget
     git
     firefox

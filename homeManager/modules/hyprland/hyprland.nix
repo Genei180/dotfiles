@@ -14,6 +14,12 @@ in {
     swww # Wallpaper Manager
     brightnessctl # For Controlling Brightness
     playerctl # For Controlling Audio
+    hyprlock # Lockscreen for Hyperland
+    fprintd # fingerprint detector
+    alacritty # Terminal required for Hyperland
+    waybar # for Hyperland
+    dunst # notifcation Daemon
+    libnotify # Dependency of Dunst
   ];
   systemd.user.targets.hyprland-session.Unit.Wants = [
     "xdg-desktop-autostart.target"
