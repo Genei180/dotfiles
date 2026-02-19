@@ -10,6 +10,7 @@ in {
       "$modifier,Q,exec,alacritty"
       "$modifier,Return,exec,rofi-launcher"
       "$modifier,W,exec,firefox"
+      "$modifier,E,exec,dolphin"
       "$modifier,L,exec,hyprlock"
       "$modifier,S,exec,screenshootin"
       "$modifier,C,killactive,"

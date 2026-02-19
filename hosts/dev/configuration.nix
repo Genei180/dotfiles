@@ -22,6 +22,9 @@
 
   networking.hostName = "dev"; # Define your hostname.
   networking.networkmanager.enable = true;
+  # Fix Network not starting (See https://github.com/NixOS/nixpkgs/issues/227591)
+  networking.interfaces.wlo1.useDHCP = true;
+  networking.wireless.interfaces = ["wlo1"];
 
   # Enable CUPS to print documents.
   services.printing.enable = true;

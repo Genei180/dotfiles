@@ -105,13 +105,14 @@ alias ll='ls -la'
 alias l.='ls -d .* --color=auto'
 
 # Faster Shutdown
-alias bye='shutdown -r now'
+alias bye='poweroff'
+alias brb='reboot'
 
 # for when you spent too much time in DOS
 alias cls='clear'
 
 # Remove a directory and all files
-alias rmd='/bin/rm --recursive --force --verbose'
+alias rmd='rm --recursive --force --verbose'
 
 ###########################
 # Machine Specific Aliases
