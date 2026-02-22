@@ -1,8 +1,9 @@
 homeassistant:
   enabled: true
+  legacy_action_sensor: false
 mqtt:
   base_topic: zigbee2mqtt
-  server: mqtt://mosquito:1883
+  server: mqtt://mosquitto:1883
   user: homeassistant
   password: '0815'
 serial:
@@ -14,7 +15,7 @@ frontend:
   host: 0.0.0.0
 advanced:
   log_level: info
-version: 4
+version: 5
 devices:
   '0xd44867fffe01ba4b':
     friendly_name: Air Quality Monitor
@@ -30,8 +31,6 @@ devices:
     friendly_name: Light TV
   '0xc02cedfffe00bb90':
     friendly_name: Controll Bed
-  '0x04e3e5fffeca5edf':
-    friendly_name: Controll TV
   '0x20a716fffe334b37':
     friendly_name: Türsensor Eingang
   '0x54dce9fffefae8c8':
@@ -60,6 +59,7 @@ devices:
     friendly_name: Light Kitchen 1
   '0x00be44fffe69f617':
     friendly_name: Switch Bad
+    state_action: false
   '0x04e3e5fffe7d0fe7':
     friendly_name: Switch Kitchen
   '0x94a081fffe5428fe':
@@ -70,5 +70,7 @@ devices:
     friendly_name: Rollo Middle Window
   '0x54ef44100139b514':
     friendly_name: Rollo Left Window
+  '0x04e3e5fffeca5edf':
+    friendly_name: Controll TV
 availability:
   enabled: false

@@ -84,7 +84,7 @@
       NixOs-Master = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
-          ./hosts/cluster/rpi-master/configuration.nix
+          ./hosts/NixOs-Master/configuration.nix
           inputs.home-manager.nixosModules.default
         ];
       };
@@ -98,7 +98,7 @@
       chongus = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
-	  ./hosts/cluster/chongus/configuration.nix
+	  ./hosts/chongus/configuration.nix
           inputs.home-manager.nixosModules.default
         ];
       };
@@ -111,7 +111,7 @@
       ripper = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
-          ./hosts/cluster/ripper/configuration.nix
+          ./hosts/ripper/configuration.nix
           inputs.home-manager.nixosModules.default
         ];
       };

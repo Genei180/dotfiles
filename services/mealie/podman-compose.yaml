@@ -8,7 +8,7 @@ services:
         limits:
           memory: 1000M
     volumes:
-      - /mnt/raid-drive/mealie/data:/app/data
+      - /mnt/disk/mealie/data:/app/data
     networks: 
       - mealie
       - proxy
@@ -50,7 +50,7 @@ services:
     networks: 
       - mealie
     volumes:
-      - /mnt/raid-drive/mealie/database:/var/lib/postgresql/data
+      - /mnt/disk/mealie/database:/var/lib/postgresql/data
     environment:
       POSTGRES_PASSWORD: mealie
       POSTGRES_USER: mealie

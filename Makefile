@@ -2,7 +2,7 @@
 FLAKE ?= .
 
 # Set hostname explicitly if needed (optional, helpful for multiple systems)
-HOSTNAME := $(shell hostname)
+HOSTNAME := NixOs-Master
 
 .PHONY: switch boot update clean status
 

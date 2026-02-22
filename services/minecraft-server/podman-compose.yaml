@@ -39,6 +39,6 @@ services:
       SPAWN_PROTECTION: 0 # 0 for Disable
     volumes:
       # attach the relative directory 'data' to the container's /data path
-      - /mnt/raid-drive/minecraft-server/server:/data
-      - /mnt/raid-drive/minecraft-server/downloads:/downloads
+      - /mnt/disk/minecraft-server/server:/data
+      - /mnt/disk/minecraft-server/downloads:/downloads
     restart: always

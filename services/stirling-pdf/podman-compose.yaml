@@ -6,10 +6,10 @@ services:
       - '8084:8080'
     volumes:
       #- ./StirlingPDF/trainingData:/usr/share/tessdata # Required for extra OCR languages
-      - /mnt/raid-drive/stirlingPDF/extraConfigs:/configs
-      - /mnt/raid-drive/stirlingPDF/customFiles:/customFiles/
-      - /mnt/raid-drive/stirlingPDF/logs:/logs/
-      - /mnt/raid-drive/stirlingPDF/pipeline:/pipeline/
+      - /mnt/disk/stirlingPDF/extraConfigs:/configs
+      - /mnt/disk/stirlingPDF/customFiles:/customFiles/
+      - /mnt/disk/stirlingPDF/logs:/logs/
+      - /mnt/disk/stirlingPDF/pipeline:/pipeline/
     environment:
       - DISABLE_ADDITIONAL_FEATURES=false
       - LANGS=en_GB

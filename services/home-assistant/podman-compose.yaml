@@ -5,7 +5,7 @@ services:
     container_name: homeassistant
     image: "ghcr.io/home-assistant/raspberrypi4-64-homeassistant:stable"
     volumes:
-      - /mnt/raid-drive/home-assistant/config:/config
+      - /mnt/disk/home-assistant/config:/config
       - /etc/localtime:/etc/localtime:ro
       - /run/dbus:/run/dbus:ro
     environment:
@@ -52,7 +52,7 @@ services:
     networks:
       - home
     ports:
-      - 8081:8080
+      - 8081:8081
 
   # openthread:
   #   image: openthread/border-router:latest

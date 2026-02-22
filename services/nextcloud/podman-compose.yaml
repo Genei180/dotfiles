@@ -1,6 +1,6 @@
 services:
   nextcloud:
-    image: nextcloud:latest
+    image: nextcloud:31
     container_name: nextcloud
     restart: unless-stopped
     networks:
@@ -10,7 +10,7 @@ services:
       - nextclouddb
       - redis
     volumes:
-      - /mnt/raid-drive/nextcloud/html:/var/www/html # HTML, Config , Custom Apps Folder etc...
+      - /mnt/disk/nextcloud/html:/var/www/html # HTML, Config , Custom Apps Folder etc...
     environment:
       - PUID=1000
       - PGID=1000
@@ -39,7 +39,7 @@ services:
       - nextclouddb
       - redis
     volumes:
-      - /mnt/raid-drive/nextcloud/html:/var/www/html
+      - /mnt/disk/nextcloud/html:/var/www/html
 
   nextclouddb:
     image: mariadb
@@ -49,7 +49,7 @@ services:
     networks: 
       - cloud
     volumes:
-      - /mnt/raid-drive/nextcloud/nextclouddb:/var/lib/mysql
+      - /mnt/disk/nextcloud/nextclouddb:/var/lib/mysql
     environment:
       - PUID=1000
       - PGID=1000
@@ -89,7 +89,7 @@ services:
     image: redis:alpine
     container_name: redis
     volumes:
-      - /mnt/raid-drive/nextcloud/redis:/data  
+      - /mnt/disk/nextcloud/redis:/data  
     networks: 
       - cloud
 
