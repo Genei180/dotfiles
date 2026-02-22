@@ -91,7 +91,7 @@
       NixOs-Node1 = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
-          ./hosts/cluster/rpi-node-01/configuration.nix
+          ./hosts/NixOs-Node1/configuration.nix
           inputs.home-manager.nixosModules.default
         ];
       };

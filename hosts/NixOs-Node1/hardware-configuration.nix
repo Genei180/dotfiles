@@ -13,25 +13,25 @@
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
 
-  # Software RAID
-  #boot.swraid = {
-  #  enable = true;
-  #  mdadmConf = ''
-  #    MAILADDR valentin.springer99@gmail.com
-  #    ARRAY /dev/md0 level=raid1 num-devices=2 metadata=1.2 UUID=a434dd74:b208165d:d6b81f60:daafe0ea devices=/dev/sda,/dev/sdb
-  #  '';
-  #};
+  fileSystems."/" = {
+    device = "/dev/disk/by-label/NIXOS_SD";
+    fsType = "ext4";
+  };
 
-  fileSystems."/" =
-    { device = "/dev/disk/by-uuid/44444444-4444-4444-8888-888888888888";
-      fsType = "ext4";
-    };
+  fileSystems."/boot/firmware" = {
+      device = "/dev/disk/by-label/FIRMWARE";
+      fsType = "vfat";
+      options = [
+        "nofail"
+   ];
+  };
 
-  # Define the RAID array mount point
-  #fileSystems."/mnt/raid-drive" =
-  #  { device = "/dev/disk/by-uuid/2c26594f-a763-4703-a89d-ee26121b3348";
-  #    fsType = "ext4";
-  #  };
+  fileSystems."/mnt/raid1_backup" = {
+    device = "/dev/disk/by-uuid/3284-E8C7";
+    fsType = "ext4";
+    neededForBoot = false;
+    options = [ "nofail" ];
+  };
 
   swapDevices = [ ];
 
