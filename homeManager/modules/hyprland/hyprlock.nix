@@ -10,7 +10,7 @@
       };
       background = [
         {
-          path = "/home/vale/Pictures/Wallpapers/a_tower_with_a_building_and_trees.jpg";
+          path = "~/Nextcloud/ValesCloud/Wallpapers/wallhaven-e76pew.png";
           blur_passes = 2;
           blur_size = 3;
         }

@@ -68,6 +68,8 @@
     git
     firefox
 
+    wireguard-tools
+    
     obsidian
     spotify
     # k3s # Disable because of Port 80 Clash with Traefik
@@ -114,7 +116,10 @@
   };
 
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 22 5173 ];
+  networking.firewall.allowedTCPPorts = [ 
+    22
+    5173
+  ];
   #networking.firewall.allowedUDPPortRanges = [ 
   #  { from = 47998; to = 48000; }
   #  { from = 8000; to = 8010; }	

@@ -29,6 +29,8 @@
     "workbench.activityBar.location": "top",
     "markdown.editor.pasteUrlAsFormattedLink.enable": "smart",
     "markdown.validate.enabled": true,
+    "window.restoreWindows": "none", // Dont Auto Open Windows on Startup
+
 
     // Inspired from: https://blog.danskindom.com/Visual-Studio-Code-default-settings-to-change/
 }
