@@ -8,20 +8,20 @@ in {
     settings = {
       # Workspace rules
       workspace = [
-        "1, monitor:eDP-1"
-        "2, monitor:eDP-1"
-        "3, monitor:eDP-1"
-        "4, monitor:eDP-1"
-        "5, monitor:eDP-1"
-        "6, monitor:eDP-1"
-        "7, monitor:eDP-1"
-        "8, monitor:eDP-1"
-        "9, monitor:eDP-1"
+        "1, persistent, monitor:eDP-1"
+        "2, persistent, monitor:eDP-1"
+        "3, persistent, monitor:eDP-1"
+        "4, persistent, monitor:eDP-1"
+        "5, persistent, monitor:eDP-1"
+        "6, persistent, monitor:eDP-1"
+        "7, persistent, monitor:eDP-1"
+        "8, persistent, monitor:eDP-1"
+        "9, persistent, monitor:eDP-1"
+        "10, persistent, monitor:eDP-1"
 
-        "10, monitor:DP-2"
-        "20, monitor:DP-3"
+        "20, persistent, monitor:HDMI-A-1"
+        "30, monitor:DP-2"
       ];
     };
   };
 }
-

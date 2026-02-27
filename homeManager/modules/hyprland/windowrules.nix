@@ -7,8 +7,8 @@ in {
   wayland.windowManager.hyprland = {
     settings = {
       windowrulev2 = [
+        # I Dislike this Rule...
         "workspace 2, class:^(codium)$"
-        "workspace 5, class:^(.*dotfiles.*)$"
         
         "tag +file-manager, class:^(org.kde.dolphin|org.gnome.Nautilus|[Pp]cmanfm-qt)$"
 

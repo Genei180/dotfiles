@@ -3,12 +3,6 @@
   pkgs,
   ...
 }: let
-  # inherit
-    # (import ../../../hosts/${host}/variables.nix)
-    # extraMonitorSettings
-    # keyboardLayout
-    # stylixImage
-    # ;
 in {
   home.packages = with pkgs; [
     swww # Wallpaper Manager
@@ -48,14 +42,9 @@ in {
       enable = true;
     };
     settings = {
-      
+
       exec-once = [
         "killall -q swww;sleep .5 && swww-daemon"
-        # Auto Start my Dev Applications
-        "[workspace 1 silent] alacritty"
-        "[workspace 2 silent] codium"
-        "[workspace 3 silent] firefox"
-        "[workspace special silent] obsidian"
       ];
 
       input = {
@@ -100,16 +89,16 @@ in {
 
       misc = {
         layers_hog_keyboard_focus = true;
-        initial_workspace_tracking = 0;
+        initial_workspace_tracking = 2;
         mouse_move_enables_dpms = true;
         key_press_enables_dpms = false;
         disable_hyprland_logo = true;
         disable_splash_rendering = true;
         enable_swallow = false;
         vfr = true; # Variable Frame Rate
-        vrr = 2; #Variable Refresh Rate  Might need to set to 0 for NVIDIA/AQ_DRM_DEVICES
+        vrr = 0; #Variable Refresh Rate  Might need to set to 0 for NVIDIA/AQ_DRM_DEVICES
         # Screen flashing to black momentarily or going black when app is fullscreen
-        # Try setting vrr to 0
+        # Try setting vrr to 0 (Was 2)
 
         #  Application not responding (ANR) settings
         enable_anr_dialog = true;

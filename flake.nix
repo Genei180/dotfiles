@@ -10,7 +10,6 @@
     };
 
     quickshell = {
-      # remove ?ref=v0.1.0 to track the master branch
       url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
 
       # THIS IS IMPORTANT
@@ -33,15 +32,17 @@
     nixpkgs, 
     jetpack, 
     sops-nix,
-    ... }@inputs: {
+    ... 
+  }@inputs: {
     nixosConfigurations= { 
-      default = nixpkgs.lib.nixosSystem {
+      mvp = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
-          ./hosts/default/configuration.nix
-          inputs.home-manager.nixosModules.default
+          ./hosts/mvp/configuration.nix
+          inputs.home-manager.nixosModules.mvp
         ];
       };
+
       top = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
@@ -50,17 +51,20 @@
           # so that home-manager configuration will be deployed automatically when executing `nixos-rebuild switch`
           inputs.home-manager.nixosModules.home-manager
           {
+            # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
+            home-manager.extraSpecialArgs = {
+              inherit inputs;
+            };
+
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
   
             home-manager.users.vale = import ./homeManager/users/Vale/home.nix;
             home-manager.backupFileExtension = "backup";
-
-            # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
-            home-manager.extraSpecialArgs = {inherit inputs;};
           }
         ];
       };
+
       dev = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
@@ -70,17 +74,20 @@
           # so that home-manager configuration will be deployed automatically when executing `nixos-rebuild switch`
           inputs.home-manager.nixosModules.home-manager
           {
+            # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
+            home-manager.extraSpecialArgs = {
+              inherit inputs;
+            };
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
   
             home-manager.users.vale = import ./homeManager/users/Vale/home.nix;
             home-manager.backupFileExtension = "backup";
 
-            # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
-            home-manager.extraSpecialArgs = {inherit inputs;};
           }
         ];
       };
+
       NixOs-Master = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
@@ -88,6 +95,7 @@
           inputs.home-manager.nixosModules.default
         ];
       };
+
       NixOs-Node1 = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
@@ -95,19 +103,22 @@
           inputs.home-manager.nixosModules.default
         ];
       };
+
       chongus = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
-	  ./hosts/chongus/configuration.nix
+	        ./hosts/chongus/configuration.nix
           inputs.home-manager.nixosModules.default
         ];
       };
+
       Brain = nixpkgs.lib.nixosSystem {
         modules = [
           ./hosts/brain/configuration.nix 
           jetpack.nixosModules.default
-        ]; # Add jetpack.nixosModules.default
+        ];
       };
+      
       ripper = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [

@@ -10,7 +10,6 @@ in {
     ./hyprland.nix
     ./hyprlock.nix
     ./windowrules.nix
-    ./monitor.nix
     ./hyprcursor-theme.nix
     ./hyprsunset.nix
   ];

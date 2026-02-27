@@ -80,10 +80,8 @@
 
   # Enable UPower daemon
   services.upower.enable = true;
-
   # Optional: enable power-profiles-daemon if you also want performance modes
   services.power-profiles-daemon.enable = true;
-
   # (Optional) make sure D-Bus is running for Quickshell to talk to UPower
   services.dbus.enable = true;
 
@@ -118,7 +116,7 @@
   # Open ports in the firewall.
   networking.firewall.allowedTCPPorts = [ 
     22
-    5173
+    5173 # Svelte Development Site 
   ];
   #networking.firewall.allowedUDPPortRanges = [ 
   #  { from = 47998; to = 48000; }
