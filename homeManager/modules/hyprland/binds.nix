@@ -8,7 +8,7 @@ in {
   wayland.windowManager.hyprland.settings = {
     bind = [
       "$modifier,Q,exec,alacritty"
-      "$modifier,Return,exec,rofi-launcher"
+      "$modifier,Return,exec,set_wallpaper"
       "$modifier,W,exec,firefox"
       "$modifier,E,exec,dolphin"
       "$modifier,L,exec,hyprlock"

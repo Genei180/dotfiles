@@ -1,18 +1,28 @@
-{ config, pkgs, osConfig, ... }:
+{ config, inputs, pkgs, osConfig, ... }:
 let
   hostname = osConfig.networking.hostName;
   hostSpecificConfig = import ./hosts/${hostname}.nix;
 in
 {
   imports = [ 
-    ./../../modules/default.nix 
+    inputs.sops-nix.homeManagerModules.sops
     hostSpecificConfig
+    ./../../modules/default.nix 
+    ./Wallpaper/wallheaven-sync.nix
+    ./Wallpaper/wallpaper.nix
   ];
 
   # Home Manager needs a bit of information about you and the paths it should manage
   home.username ="vale";
   home.homeDirectory = "/home/vale";
-  
+
+  sops = {
+    age.sshKeyPaths = [ "/etc/ssh/SOPS_SSH_SECRET" ];
+    defaultSopsFile = ./../../../secrets/secrets.yaml;
+
+    secrets.wallheaven_api_key = {  };
+  };
+
   # This value determines the Home Manager release that your configuration is compatible with.
   # This helps avoid breakage when a new Home Manager release introduces backwards incompatible changes.
   #
@@ -47,7 +57,6 @@ in
     zellij # Terminal Multiplexer
     gitui # Ui for Git
     yazi # File Explorer
-    (buildEnv { name = "set_random_wallpaper"; paths = [ ./dotfiles ];})    
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage plain files is through 'home.file'.
@@ -65,6 +74,20 @@ in
   home.sessionVariables = {
     EDITOR = "hx";
   };
+
+  wallhavenSync = {
+    enable = true;
+    apiKey = "$(cat ${config.sops.secrets.wallheaven_api_key.path})";
+    dest = "$HOME/Nextcloud/ValesCloud/Wallpapers/";
+    username = "Genei180";
+  };
+
+  set_wallpaper = {
+    enable = true;
+    wallpaperDir = "${config.home.homeDirectory}/Nextcloud/ValesCloud/Wallpapers/";
+    allowedTags = "sfw";
+  };
+
 
   # Wallpaper Changer
   # systemd.user.timers."wallpaper" = {

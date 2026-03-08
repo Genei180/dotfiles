@@ -20,8 +20,11 @@ in {
           # Main Monitor
           "eDP-1, preferred, 0x0, 1.3"
 
-          # Rightmost monitor (DP‑3) — place to the top of main
+          # Curved Work Monitor
           "HDMI-A-1, preferred, auto-center-up, 1"
+
+          # Präsentation Monitor
+          #" , preferred, auto, 1, mirror, eDP-1"
         ];
       };
     };

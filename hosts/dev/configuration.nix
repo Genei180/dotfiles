@@ -15,9 +15,6 @@
       #./../../modules/auto-maintainance.nix
     ];
 
-  # secrets
-  sops.secrets."my-password" = { };
-
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   networking.hostName = "dev"; # Define your hostname.
@@ -97,9 +94,6 @@
   programs.firefox = {
     enable = true;
     package = pkgs.firefox;
-    #profiles."default" = {
-    #    isDefault = true;
-    #};
   };
 
   # List services that you want to enable:

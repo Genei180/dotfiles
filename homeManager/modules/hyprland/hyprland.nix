@@ -87,6 +87,10 @@ in {
         # "col.inactive_border" = "rgb(${config.lib.stylix.colors.base01})";
       };
 
+      binds = {
+        hide_special_on_workspace_change = true;
+      };
+
       misc = {
         layers_hog_keyboard_focus = true;
         initial_workspace_tracking = 2;
