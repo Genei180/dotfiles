@@ -8,7 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-
+      ./../../modules/sops.nix
       ./../../modules/home-network.nix
       ./../../modules/locales.nix
       ./../../modules/podman.nix

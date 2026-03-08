@@ -2,7 +2,7 @@
 FLAKE ?= .
 
 # Set hostname explicitly if needed (optional, helpful for multiple systems)
-HOSTNAME := $(hostname)
+HOSTNAME := $(shell hostname)
 
 .PHONY: switch boot update clean status
 

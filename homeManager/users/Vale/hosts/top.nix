@@ -16,7 +16,7 @@ in {
 
         monitor = [
           # Main Monitor
-          "eDP-1, preferred, 0x0, 1.4"
+          "eDP-1, preferred, 0x0, 1"
 
           # Left monitor (DP‑2) — place to the left of main
           "DP-2, preferred, auto-left, 1"

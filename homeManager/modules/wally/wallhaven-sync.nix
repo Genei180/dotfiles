@@ -6,7 +6,7 @@ let
   cfg = config.wallhavenSync;
 
   script = pkgs.writeShellApplication {
-    name = "wallheaven-sync";
+    name = "wallhaven-sync";
 
     runtimeInputs = [
       pkgs.curl

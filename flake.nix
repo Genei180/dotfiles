@@ -46,6 +46,7 @@
       top = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
+          sops-nix.nixosModules.sops
           ./hosts/top/configuration.nix
           # make home-manager as a module of nixos
           # so that home-manager configuration will be deployed automatically when executing `nixos-rebuild switch`
