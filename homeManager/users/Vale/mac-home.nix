@@ -13,8 +13,7 @@ in
   home.homeDirectory = "/Users/vale";
 
   home.file = {
-    ".zshrc".source = ./../dotfiles/zshrc;
-    ".config/wallust/".source = ./dotfiles/wallust;
+    ".zshrc".source = ./dotfiles/zshrc;
   };
 
   # This value determines the Home Manager release that your configuration is compatible with.

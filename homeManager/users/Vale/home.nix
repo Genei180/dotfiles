@@ -27,7 +27,6 @@ in
     wallust # Theme Manager? Replace?
   ];
   home.file = {
-    ".bashrc".source = ./dotfiles/bashrc;
     ".config/wallust/".source = ./dotfiles/wallust;
   };
 
