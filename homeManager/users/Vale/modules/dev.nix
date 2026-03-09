@@ -19,7 +19,6 @@
     zoxide # smarter cd command
     starship # better prompt
     dust
-    wallust # Theme Manager? Replace?
     git
     delta # Better Diff
     helix # Editor
@@ -30,12 +29,10 @@
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage plain files is through 'home.file'.
   home.file = {
-    ".bashrc".source = ./../dotfiles/bashrc;
     ".config/VSCodium/User/settings.json".source = ./../dotfiles/vs-code-settings.json;
     ".config/yazi/yazi.toml".source = ./../dotfiles/yazi.toml;
     ".config/zellij/".source = ./../dotfiles/zellij;
     ".config/helix/".source = ./../dotfiles/helix;
-    ".config/wallust/".source = ./../dotfiles/wallust;
     ".config/starship.toml".source = ./../dotfiles/starship.toml;
   };
 

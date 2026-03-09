@@ -22,6 +22,14 @@ in
     secrets.wallhaven_api_key = {  };
   };
 
+  # Theming Config
+  home.packages = with pkgs; [
+    wallust # Theme Manager? Replace?
+  ];
+  home.file = {
+    ".bashrc".source = ./dotfiles/bashrc;
+    ".config/wallust/".source = ./dotfiles/wallust;
+  };
 
   wallhavenSync = {
     enable = true;

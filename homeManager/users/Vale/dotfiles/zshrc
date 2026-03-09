@@ -1,0 +1,125 @@
+#!/bin/zsh
+# Made by Genei180
+
+##########################
+# Import from other Tools
+##########################
+
+if [[ -o interactive ]]; then
+    # Load Starship Prompt
+    eval "$(starship init zsh)"
+
+    # Init Zoxide
+    eval "$(zoxide init zsh)"
+    alias cd='z'
+
+    # Init SSH Agent
+    eval $(ssh-agent) > /dev/null
+fi
+
+##########################
+# Settings
+##########################
+
+# Enable completion features
+if type compinit &>/dev/null; then
+    autoload -Uz compinit
+    compinit
+fi
+
+# Ignore case on auto-completion
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# Show all options automatically
+zstyle ':completion:*' menu select=0
+
+# Expand history size
+HISTSIZE=500
+SAVEHIST=10000
+HISTFILE=~/.zsh_history
+
+# Remove duplicates and ignore space-prefixed commands
+setopt hist_ignore_dups
+setopt hist_ignore_space
+setopt hist_reduce_blanks
+
+# Set current working directory depth in prompt
+setopt prompt_subst
+PROMPT_DIRTRIM=3
+
+# Colors
+autoload -U colors && colors
+RED="%F{red}"
+GREEN="%F{green}"
+YELLOW="%F{yellow}"
+BLUE="%F{cyan}"
+EndColor="%f"
+
+# Use red color for root user, green for normal
+HOST_COLOR=$GREEN
+if [[ $EUID -eq 0 ]]; then
+    HOST_COLOR=$RED
+fi
+
+###########################
+# Custom Commands / Aliases
+###########################
+
+# Move up directories
+up() { cd $(printf '../%.0s' $(seq 1 $1)) && pwd }
+
+alias ..="cd .."
+alias ...="cd ../.."
+alias ....="cd ../../.."
+alias .....="cd ../../../.."
+
+# Git shortcuts
+alias gs='git status'
+alias gd='git diff'
+alias ga='git add'
+alias gc='git commit'
+alias gcm='git commit -m'
+alias gf='git fetch'
+alias gp='git push'
+alias gpl='git pull'
+alias gb='git branch'
+alias gl='git log'
+alias gsb='git show-branch'
+alias gco='git checkout'
+alias gg='git grep'
+alias gk='gitk --all'
+alias gr='git rebase'
+alias gri='git rebase --interactive'
+alias gcp='git cherry-pick'
+alias grm='git rm'
+
+# Zellij
+alias zdev='zellij --layout dev'
+
+# Better ls
+alias ls='ls -G'  # -G = color on macOS
+alias ll='ls -la'
+alias l.='ls -d .*'
+
+# Fast system commands
+alias bye='sudo shutdown -h now'
+alias brb='sudo reboot'
+
+# DOS nostalgia
+alias cls='clear'
+
+# Remove directory recursively
+alias rmd='rm -rfv'
+
+###########################
+# Machine-Specific Aliases
+###########################
+
+# Quick access for machine config
+
+###########################
+# Greeting
+###########################
+if [[ -o interactive ]]; then
+    echo "Everything configured for you Master! %F{5}Lets Hack!%f"
+fi
