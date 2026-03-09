@@ -2,7 +2,7 @@
 FLAKE ?= .
 
 # Set hostname explicitly if needed (optional, helpful for multiple systems)
-HOSTNAME := NixOs-Master
+HOSTNAME := $(hostname)
 
 .PHONY: switch boot update clean status
 
@@ -28,4 +28,3 @@ clean:
 status:
 	nixos-rebuild list-generations
 	nix flake metadata $(FLAKE)
-

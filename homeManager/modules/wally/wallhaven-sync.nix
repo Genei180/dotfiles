@@ -21,13 +21,13 @@ let
       export WALLHAVEN_DEST="${cfg.dest}"
       export WALLHAVEN_USER="${cfg.username}"
 
-      ${builtins.readFile ./wallheaven-sync.sh}
+      ${builtins.readFile ./wallhaven-sync.sh}
     '';
   };
 
 in
 {
-  options.wallheavenSync = {
+  options.wallhavenSync = {
     enable = mkOption {
       type = types.bool;
       default = false;
