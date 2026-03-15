@@ -8,8 +8,7 @@ in
     inputs.sops-nix.homeManagerModules.sops
     hostSpecificConfig
     ./../../modules/default.nix 
-    ./Wallpaper/wallhaven-sync.nix
-    ./Wallpaper/wallpaper.nix
+    ./modules/dev.nix 
   ];
 
   # Home Manager needs a bit of information about you and the paths it should manage
@@ -21,19 +20,6 @@ in
     defaultSopsFile = ./../../../secrets/secrets.yaml;
 
     secrets.wallhaven_api_key = {  };
-  };
-
-  programs.git = {
-  enable = true;
-  settings = {
-    user = {
-      name = "Vale";
-      email = "valentin.springer99@gmail.com";
-    };
-    pull.rebase = true;
-    rebase = {
-      autoStash = true;
-    };
   };
 
   # Theming Config
@@ -54,7 +40,6 @@ in
   set_wallpaper = {
     enable = true;
     wallpaperDir = "${config.home.homeDirectory}/Nextcloud/ValesCloud/Wallpapers/";
-    allowedTags = "sfw or sketchy";
   };
 
   # This value determines the Home Manager release that your configuration is compatible with.

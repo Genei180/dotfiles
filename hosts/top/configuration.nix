@@ -56,8 +56,8 @@
   };
 
   # Enable automatic login for the user.
-  services.displayManager.autoLogin.enable = true;
-  services.displayManager.autoLogin.user = "vale";
+  # services.displayManager.autoLogin.enable = true;
+  # services.displayManager.autoLogin.user = "vale";
   # services.displayManager.sddm.wayland.enable = true;
 
   # Allow unfree packages
@@ -74,18 +74,21 @@
     wget
     git
     firefox
+    wireguard-tools
     moonlight-qt
+
+    obsidian
     spotify
     # k3s # Disable because of Port 80 Clash with Traefik
   ];
 
+  # Secret Provider (for Nextcloud)
+  services.gnome.gnome-keyring.enable = true;
   
   # Enable UPower daemon
   services.upower.enable = true;
-
   # Optional: enable power-profiles-daemon if you also want performance modes
   services.power-profiles-daemon.enable = true;
-
   # (Optional) make sure D-Bus is running for Quickshell to talk to UPower
   services.dbus.enable = true;
 

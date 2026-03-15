@@ -9,8 +9,9 @@ in {
       settings = {
         exec-once = [
           "[workspace 1 silent] alacritty"
-          "[workspace 2 silent] codium --new-window ~/dotfiles"
-          "[workspace 3 silent] firefox --new-instance -P \"Vale\""
+          "[workspace 2 silent] firefox --new-instance -P \"Vale\""
+          "[workspace 3 silent] spotify"
+          "[workspace 10 silent] codium --new-window ~/dotfiles"
           "[workspace special silent] obsidian"
         ];
 
@@ -26,4 +27,9 @@ in {
         ];
       };
     };
+
+    set_wallpaper = {
+      allowedTags = "sfw or sketchy";
+    };
+
 }

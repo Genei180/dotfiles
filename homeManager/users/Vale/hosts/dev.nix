@@ -28,4 +28,8 @@ in {
         ];
       };
     };
+
+    set_wallpaper = {
+      allowedTags = "sfw";
+    };
 }

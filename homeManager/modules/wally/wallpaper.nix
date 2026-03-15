@@ -8,10 +8,11 @@ let
   script = pkgs.writeShellApplication {
       name = "set_wallpaper";
 
-      runtimeInputs = [
-        pkgs.tmsu
-        pkgs.coreutils
-        pkgs.wallust
+      runtimeInputs = with pkgs; [
+        tmsu
+        coreutils
+        wallust
+        imagemagick
       ];
 
       text = ''
@@ -32,7 +33,7 @@ in
 
     wallpaperDir = mkOption {
       type = types.path;
-      default = "${config.home.homeDirectory}/Nextcloud/ValesCloud/Wallpapers";
+      default = "${config.home.homeDirectory}/Wallpapers";
       description = "Directory containing wallpapers.";
     };
 

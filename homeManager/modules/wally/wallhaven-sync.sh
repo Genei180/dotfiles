@@ -5,17 +5,21 @@ API_KEY="${WALLHAVEN_API_KEY:?}"
 DEST="${WALLHAVEN_DEST:-$PWD}"
 USERNAME="${WALLHAVEN_USER:?}" 
 
-mkdir -p "$DEST/Wallhaven"
-
-cd "$DEST"
-
 # Initialize tmsu database if missing
 if [ ! -d "$DEST/.tmsu" ]; then
   echo "Initializing tmsu database in $DEST"
   (cd "$DEST" && tmsu init)
 fi
 
-#!/usr/bin/env bash
+DEST="$DEST/Wallhaven"
+mkdir -p "$DEST"
+cd "$DEST"
+
+# TODO: CHeck if API Key is Valid.
+# Failure: jq: error (at <stdin>:0): Cannot iterate over null (null) is not easy to understand
+
+# TODO: Delete Removed Entries?
+# Repair Database via "tmsu repair --remove"
 
 # Get collections
 collections=$(curl -s "https://wallhaven.cc/api/v1/collections?apikey=$API_KEY" | jq -c '.data[]')

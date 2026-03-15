@@ -40,7 +40,24 @@ case "$XDG_CURRENT_DESKTOP" in
         ;;
     "Hyprland")
         if command -v swww &>/dev/null; then
+            RESIZE_MODE="crop"
+
+            # Speed Improvment? (Only do via Tags)
+            # DIMENSIONS=$(identify -format "%w %h" "$WALLPAPER_PATH" 2>/dev/null || true)
+            # echo "Dimensions: $DIMENSIONS"
+            # read -r WIDTH HEIGHT <<< "$DIMENSIONS"
+
+            # if [ "$HEIGHT" -gt "$WIDTH" ]; then
+            #     RESIZE_MODE="fit"
+            # fi
+
+            # If it has Tag "fit" use Fit Fitting
+            if tmsu tags "$WALLPAPER_PATH" | grep -qw "fit"; then
+                RESIZE_MODE="fit"
+            fi
+            
             swww img "$WALLPAPER_PATH" \
+                --resize "$RESIZE_MODE" \
                 --transition-type=wipe \
                 --transition-angle=30 \
                 --transition-duration=0.8 \
