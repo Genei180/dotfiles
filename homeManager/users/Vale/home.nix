@@ -8,7 +8,7 @@ in
     inputs.sops-nix.homeManagerModules.sops
     hostSpecificConfig
     ./../../modules/default.nix 
-    ./modules/dev.nix 
+    ./modules/developing.nix 
   ];
 
   # Home Manager needs a bit of information about you and the paths it should manage

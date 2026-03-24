@@ -9,10 +9,10 @@ in {
       settings = {
         exec-once = [
           "[workspace 1 silent] alacritty"
-          "[workspace 2 silent] codium --new-window ~/Nextcloud/SeiltechnikUlm/KONTUR\\ -\\ Kontroll-\\ und\\ Turnusprüfungs\\ Tool/KONTUR/"
-          "[workspace 2 silent] codium --new-window ~/dotfiles"
-          "[workspace 3 silent] firefox --new-instance -P \"Vale\""
-          "[workspace 3 silent] firefox --new-instance -P \"Work\""
+          "[workspace 2 silent] firefox --new-instance -P \"Vale\""
+          "[workspace 2 silent] firefox --new-instance -P \"Work\""
+          "[workspace 3 silent] codium --new-window ~/Nextcloud/SeiltechnikUlm/KONTUR\\ -\\ Kontroll-\\ und\\ Turnusprüfungs\\ Tool/KONTUR/"
+          "[workspace 3 silent] codium --new-window ~/dotfiles"
           "[workspace special silent] obsidian"
         ];
 
