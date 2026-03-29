@@ -114,6 +114,15 @@
     mdadm
   ];
 
+  virtualisation.containers.storage.settings = {
+    storage = {
+      driver = "overlay";
+      graphroot = "/mnt/ssd/containers/storage";
+      runroot = "/run/containers/storage";
+    };
+  };
+  systemd.services.podman.serviceConfig.RequiresMountsFor = [ "/mnt/ssd" ];
+
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.

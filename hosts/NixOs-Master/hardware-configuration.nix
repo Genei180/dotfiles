@@ -29,14 +29,23 @@
    ];
   };
 
-  # Define the mount point
+  # Define the HDD mount point
   fileSystems."/mnt/disk" =
   { 
-     device = "/dev/disk/by-uuid/4049da77-738a-4e87-b7dc-e83b2b41f12e";
+     device = "/dev/disk/by-uuid/c4ddbdcb-a259-4339-b62a-95a5818c9429";
      fsType = "ext4";
      neededForBoot = false;
-     options = [ "nofail" ];
+     options = [ "nofail" "x-systemd.automount" ];
   };
+
+  # Define the SSD mount point
+  fileSystems."/mnt/ssd" = {
+    device = "/dev/disk/by-uuid/e52ced99-8515-4efc-90e6-685bcd8fb591";
+    fsType = "ext4";
+    neededForBoot = false;
+    options = [ "nofail" "x-systemd.automount" ];
+  };
+
 
   swapDevices = [ ];
 

@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  blog:
+    image: genei180-website
+    container_name: personal-website
+    restart: unless-stopped
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.blog.loadbalancer.server.port=3000"
+      - "traefik.http.routers.blog.rule=Host(`blog.genei180.com`) || Host(`genei180.com`) || Host(`www.genei180.com`) || Host(`blog.genei180.de`) || Host(`genei180.de`) || Host(`www.genei180.de`)"
+      - "traefik.http.routers.blog.entrypoints=websecure"
+      - "traefik.http.routers.blog.tls=true"
+      - "traefik.http.routers.blog.tls.certresolver=le"
+
+networks:
+  proxy:
+    external: true
