@@ -11,6 +11,9 @@
       rebase = {
         autoStash = true;
       };
+      core = {
+        autocrlf = "input"; # Use Linux Line Endings
+      };
     };
   };
 
@@ -26,6 +29,7 @@
     gitui # Ui for Git
     yazi # File Explorer
   ];
+
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage plain files is through 'home.file'.
   home.file = {

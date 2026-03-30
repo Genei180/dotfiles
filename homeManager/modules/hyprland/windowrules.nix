@@ -6,10 +6,7 @@
 in {
   wayland.windowManager.hyprland = {
     settings = {
-      windowrulev2 = [
-        # I Dislike this Rule...
-        "workspace 2, class:^(codium)$"
-        
+      windowrulev2 = [      
         "tag +file-manager, class:^(org.kde.dolphin|org.gnome.Nautilus|[Pp]cmanfm-qt)$"
 
         "tag +terminal, class:^(com.mitchellh.ghostty|org.wezfurlong.wezterm|Alacritty|kitty|kitty-dropterm)$"

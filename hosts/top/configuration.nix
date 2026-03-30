@@ -80,7 +80,12 @@
     obsidian
     spotify
     # k3s # Disable because of Port 80 Clash with Traefik
+
+    via
+
   ];
+
+  services.udev.packages = with pkgs; [ vial via ];
 
   # Secret Provider (for Nextcloud)
   services.gnome.gnome-keyring.enable = true;
