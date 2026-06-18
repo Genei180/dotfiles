@@ -39,7 +39,7 @@ case "$XDG_CURRENT_DESKTOP" in
         fi
         ;;
     "Hyprland")
-        if command -v swww &>/dev/null; then
+        if command -v awww &>/dev/null; then
             RESIZE_MODE="crop"
 
             # Speed Improvment? (Only do via Tags)
@@ -56,7 +56,7 @@ case "$XDG_CURRENT_DESKTOP" in
                 RESIZE_MODE="fit"
             fi
             
-            swww img "$WALLPAPER_PATH" \
+            awww img "$WALLPAPER_PATH" \
                 --resize "$RESIZE_MODE" \
                 --transition-type=wipe \
                 --transition-angle=30 \
@@ -65,7 +65,7 @@ case "$XDG_CURRENT_DESKTOP" in
             mkdir -p ~/.cache/hyprlock
             ln -sf "$WALLPAPER_PATH" ~/.cache/hyprlock/wallpaper
         else
-            echo "Warning: swww not found, cannot set Hyprland wallpaper"
+            echo "Warning: awww not found, cannot set Hyprland wallpaper"
         fi
         ;;
     *)

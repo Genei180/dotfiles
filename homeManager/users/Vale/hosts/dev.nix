@@ -11,8 +11,9 @@ in {
           "[workspace 1 silent] alacritty"
           "[workspace 2 silent] firefox --new-instance -P \"Vale\""
           "[workspace 2 silent] firefox --new-instance -P \"Work\""
-          "[workspace 3 silent] codium --new-window ~/Nextcloud/SeiltechnikUlm/KONTUR\\ -\\ Kontroll-\\ und\\ Turnusprüfungs\\ Tool/KONTUR/"
-          "[workspace 3 silent] codium --new-window ~/dotfiles"
+          "hyprctl dispatch workspace 3 && codium --new-window ~/Nextcloud/SeiltechnikUlm/KONTUR/KONTUR/"
+          "hyprctl dispatch workspace 10 && codium --new-window ~/dotfiles"
+          "hyprctl dispatch workspace 1"
           "[workspace special silent] obsidian"
         ];
 
@@ -23,11 +24,15 @@ in {
           # Curved Work Monitor
           "HDMI-A-1, preferred, auto-center-up, 1"
 
-          # Präsentation Monitor
-          #" , preferred, auto, 1, mirror, eDP-1"
+          # Mirror to Präsentation Monitor
+          #"HDMI-A-1, preferred, auto, 1, mirror, eDP-1"
         ];
       };
     };
+
+    home.packages = with pkgs; [
+      rustdesk
+    ];
 
     set_wallpaper = {
       allowedTags = "sfw";
