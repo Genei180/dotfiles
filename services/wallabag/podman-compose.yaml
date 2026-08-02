@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  wallabag:
+    image: wallabag/wallabag
+    container_name: wallabag
+    environment:
+      SYMFONY__ENV__DOMAIN_NAME: https://wallabag.genei180.de
+    volumes:
+      - /mnt/disk/wallabag/data:/var/www/wallabag/data
+      - /mnt/disk/wallabag/images:/var/www/wallabag/web/assets/images
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.wallabag.rule=Host(`wallabag.genei180.de`)"
+      - "traefik.http.routers.wallabag.entrypoints=websecure"
+      - "traefik.http.routers.wallabag.tls=true"
+      - "traefik.http.routers.wallabag.tls.certresolver=le"
+      # Service
+      - "traefik.http.services.wallabag.loadbalancer.server.port=80"
+      - "traefik.http.routers.wallabag.service=wallabag"
