@@ -1,0 +1,68 @@
+services:
+  server:
+    image: codeberg.org/forgejo/forgejo:15
+    container_name: forgejo
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - FORGEJO__server__SSH_DOMAIN=git.genei180.de
+      - FORGEJO__database__DB_TYPE=postgres
+      - FORGEJO__database__HOST=db:5432
+      - FORGEJO__database__NAME=forgejo
+      - FORGEJO__database__USER=forgejo
+      - FORGEJO__database__PASSWD=***REMOVED***
+    restart: always
+    networks:
+      - forgejo
+      - proxy
+    volumes:
+      - /mnt/disk/forgejo/data:/data:U
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - '3000:3000'
+      - '2222:22'
+    depends_on:
+      - db
+    # labels:
+    #   - "traefik.enable=true"
+    #   - "traefik.http.services.forgejo.loadbalancer.server.port=3000"
+    #   - "traefik.http.routers.forgejo.rule=Host(`git.genei180.de`)"
+    #   - "traefik.http.routers.forgejo.entrypoints=websecure"
+    #   - "traefik.http.routers.forgejo.tls=true"
+    #   - "traefik.http.routers.forgejo.tls.certresolver=le"
+
+  db:
+    image: postgres:14
+    restart: always
+    environment:
+      - POSTGRES_USER=forgejo
+      - POSTGRES_PASSWORD=***REMOVED***
+      - POSTGRES_DB=forgejo
+    networks:
+      - forgejo
+    volumes:
+      - /mnt/disk/forgejo/postgres:/var/lib/postgresql/data:U
+
+  # runner:
+  #   image: code.forgejo.org/forgejo/runner:12
+  #   container_name: forgejo-runner
+  #   environment:
+  #     - RUNNER_NAME=forgejo-runner
+  #     - RUNNER_SERVER_URL=...
+  #     - RUNNER_TOKEN=...
+  #   user: 1001:1001
+  #   volumes:
+  #     - /mnt/disk/forgejo/runner:/data:U
+  #   restart: always
+  #   networks:
+  #     - forgejo
+  #   depends_on:
+  #     - server
+  #   command: '/bin/sh -c "while : ; do sleep 1 ; done ;"'
+
+networks:
+  forgejo:
+    name: forgejo
+    external: false
+  proxy:
+    external: true
