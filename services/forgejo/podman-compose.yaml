@@ -1,5 +1,5 @@
 services:
-  server:
+  forgejo:
     image: codeberg.org/forgejo/forgejo:15
     container_name: forgejo
     environment:
@@ -17,20 +17,17 @@ services:
       - forgejo
       - proxy
     volumes:
-      - /mnt/disk/forgejo/data:/data:U
+      - /mnt/disk/forgejo/data:/data
       - /etc/localtime:/etc/localtime:ro
-    ports:
-      - '3000:3000'
-      - '2222:22'
     depends_on:
       - db
-    # labels:
-    #   - "traefik.enable=true"
-    #   - "traefik.http.services.forgejo.loadbalancer.server.port=3000"
-    #   - "traefik.http.routers.forgejo.rule=Host(`git.genei180.de`)"
-    #   - "traefik.http.routers.forgejo.entrypoints=websecure"
-    #   - "traefik.http.routers.forgejo.tls=true"
-    #   - "traefik.http.routers.forgejo.tls.certresolver=le"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.forgejo.loadbalancer.server.port=3000"
+      - "traefik.http.routers.forgejo.rule=Host(`git.genei180.de`)"
+      - "traefik.http.routers.forgejo.entrypoints=websecure"
+      - "traefik.http.routers.forgejo.tls=true"
+      - "traefik.http.routers.forgejo.tls.certresolver=le"
 
   db:
     image: postgres:14
@@ -43,7 +40,7 @@ services:
     networks:
       - forgejo
     volumes:
-      - /mnt/disk/forgejo/postgres:/var/lib/postgresql/data:U
+      - /mnt/disk/forgejo/postgres:/var/lib/postgresql/data
 
   # runner:
   #   image: code.forgejo.org/forgejo/runner:12

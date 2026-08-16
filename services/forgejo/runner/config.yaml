@@ -61,8 +61,7 @@ runner:
   # If it's empty when registering, it will ask for inputting labels.
   # If it's empty when executing the `daemon`, it will use labels in the `.runner` file.
   labels: [
-    container:host,
-    debian-slim:docker://debian:12-slim
+    rpi4:host
   ]
 
 cache:
