@@ -43,3 +43,5 @@ zellij = { template = 'zellij.kdl', target = "~/.config/zellij/themes/wallust.kd
 
 vscode = { src = 'vscode.json', dst = '~/.cache/wallust/colors.json' }
 vscode2 = { src = 'vscode', dst = '~/.cache/wallust/colors' }
+
+rofi = { src = 'rofi', dst = '~/.cache/wallust/rofi_colors.rasi' }

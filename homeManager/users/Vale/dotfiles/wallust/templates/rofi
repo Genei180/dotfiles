@@ -1,0 +1,22 @@
+* {
+    /* Base */
+    bg:           {{background}};
+    bg-alt:       {{background}};
+
+    /* Text */
+    fg:           {{foreground}};
+    fg-muted:     {{color8}};
+    fg-dark:      {{background}};
+
+    /* Rofi interaction */
+    bg-hover:     {{color4}};
+    bg-selected:  {{color4}};
+    accent:       {{color4}};
+    accent-soft:  {{color12}};
+
+    /* Status */
+    urgent:       {{color9}};
+
+    /* Border */
+    border-color: {{background | lighten(0.3)}};
+}

@@ -30,8 +30,8 @@
     "markdown.editor.pasteUrlAsFormattedLink.enable": "smart",
     "markdown.validate.enabled": true,
     "window.restoreWindows": "none", // Dont Auto Open Windows on Startup
-    "git.autofetch": true, 
+    "svelte.enable-ts-plugin": true,
 
 
     // Inspired from: https://blog.danskindom.com/Visual-Studio-Code-default-settings-to-change/
-}
+}cl 

@@ -13,6 +13,7 @@ in {
       "Super,E,exec,dolphin"
       "Super,L,exec,hyprlock"
       "Super,S,exec,screenshootin"
+      "Super,code:51,exec,rofi -show drun"
       "Super,C,killactive"
       "Super SHIFT,I, layoutmsg, togglesplit"
       "Super,F,fullscreen"

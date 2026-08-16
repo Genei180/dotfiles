@@ -38,6 +38,7 @@ in {
       enableXdgAutostart = true;
       # variables = ["--all"];
     };
+    configType = "hyprlang";
     xwayland = {
       enable = true;
     };

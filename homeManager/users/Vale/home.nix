@@ -22,6 +22,11 @@ in
     secrets.wallhaven_api_key = {  };
   };
 
+  # Rofi Config
+  home.file = {
+    ".config/rofi/config.rasi".source = ./dotfiles/rofi/config.rasi;
+  };
+
   # Theming Config
   home.packages = with pkgs; [
     wallust # Theme Manager? Replace?
