@@ -8,5 +8,6 @@ in {
     ./wally/wallhaven-sync.nix
     ./wally/wallpaper.nix
     ./rofi.nix
+    ./screenshot.nix
   ];
 }
