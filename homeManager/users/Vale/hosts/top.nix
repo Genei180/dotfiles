@@ -4,6 +4,9 @@
   ...
 }: let
 in {
+    imports = [ 
+      ./../modules/ui-dev-env.nix 
+    ];
 
     wayland.windowManager.hyprland = {
       settings = {

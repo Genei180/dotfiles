@@ -16,6 +16,9 @@
     helix
     gnumake
     git
+
+    kdePackages.plasma-bigscreen
+    kdePackages.kdeconnect-kde
   ];
 
   # --- Users ---
@@ -34,7 +37,14 @@
     wheelNeedsPassword = false;
   };
 
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager.defaultSession = "plasma-bigscreen";
   services.getty.autologinUser = "nixos";
+    # Optional, hint Electron apps to use Wayland:
+  # environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+  xdg.portal.enable = true;
+  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
   services.openssh = {
     enable = true;
@@ -42,18 +52,17 @@
   };
 
   nix.settings.trusted-users = [ "nixos" ];
+  nix.settings.substitutes = [ "https://nixos.org" ];
 
   # --- Networking ---
   networking = {
     useNetworkd = true;
     wireless.enable = true;
-    wireless.networks."Pretty-Fly-for-a-Wi-Fi".psk = "***REMOVED***";
+    wireless.networks."Pretty-Fly-for-a-Wi-Fi".psk = "***REMOVED***"; # PASSWORD!
   };
 
   # --- Kernel / Firmware ---
   boot = {
-    loader.raspberryPi.bootloader = "kernel";
-    loader.raspberryPi.firmwarePackage = pkgs.linuxAndFirmware.v6_6_31.raspberrypifw;
     kernelPackages = pkgs.linuxAndFirmware.v6_6_31.linuxPackages_rpi5;
   };
 

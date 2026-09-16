@@ -69,10 +69,6 @@
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     zellij
     helix
-    vscodium
-    gnumake
-    wget
-    git
     firefox
     wireguard-tools
     moonlight-qt
@@ -82,7 +78,6 @@
     # k3s # Disable because of Port 80 Clash with Traefik
 
     via
-
   ];
 
   services.udev.packages = with pkgs; [ vial via ];

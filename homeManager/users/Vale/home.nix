@@ -8,7 +8,7 @@ in
     inputs.sops-nix.homeManagerModules.sops
     hostSpecificConfig
     ./../../modules/default.nix 
-    ./modules/developing.nix 
+    ./modules/shell-dev-env.nix 
   ];
 
   # Home Manager needs a bit of information about you and the paths it should manage
@@ -34,6 +34,7 @@ in
   home.file = {
     ".config/wallust/".source = ./dotfiles/wallust;
   };
+
 
   wallhavenSync = {
     enable = true;

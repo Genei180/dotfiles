@@ -93,7 +93,21 @@
         specialArgs = {inherit inputs;};
         modules = [
           ./hosts/NixOs-Master/configuration.nix
-          inputs.home-manager.nixosModules.default
+          # make home-manager as a module of nixos
+          # so that home-manager configuration will be deployed automatically when executing `nixos-rebuild switch`
+          inputs.home-manager.nixosModules.home-manager
+          {
+            # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
+            home-manager.extraSpecialArgs = {
+              inherit inputs;
+            };
+
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+  
+            home-manager.users.vale = import ./homeManager/users/Vale/home.nix;
+            home-manager.backupFileExtension = "backup";
+          }
         ];
       };
 

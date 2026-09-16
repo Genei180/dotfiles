@@ -5,15 +5,18 @@
 }: let
 in {
 
+    imports = [ 
+      ./../modules/ui-dev-env.nix 
+    ];
+
     wayland.windowManager.hyprland = {
       settings = {
         exec-once = [
           "[workspace 1 silent] alacritty"
           "[workspace 2 silent] firefox --new-instance -P \"Vale\""
           "[workspace 2 silent] firefox --new-instance -P \"Work\""
-          "hyprctl dispatch workspace 3 && codium --new-window ~/Nextcloud/SeiltechnikUlm/KONTUR/KONTUR/"
-          "hyprctl dispatch workspace 10 && codium --new-window ~/dotfiles"
-          "hyprctl dispatch workspace 1"
+          "[workspace 3 silent] && codium --new-window ~/Nextcloud/SeiltechnikUlm/KONTUR/KONTUR/"
+          "[workspace 10 silent] codium --new-window ~/dotfiles"
           "[workspace special silent] obsidian"
         ];
 

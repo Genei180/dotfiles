@@ -14,7 +14,7 @@
         url = "https://github.com/nix-community/nixos-vscode-server/tarball/master";
         sha256 = "0xjal4zcbmdjdaspfkjbpx1680q7390wfzmj7iad04kp3pc9syf8";
       })
-
+      ./../../modules/sops.nix
       ./../../modules/home-network.nix
       ./../../modules/default-users.nix
       ./../../modules/locales.nix
@@ -33,61 +33,6 @@
     address = "192.168.0.180";
     prefixLength = 24;
   } ];
-  
-  # Syncthing Setup
-  users.users.syncthing = {
-    # existing user config
-    extraGroups = [ "www-data" ];
-  };
-
-  services.syncthing = {
-    user = "syncthing";
-    enable = true;
-    openDefaultPorts = true;
-    guiAddress = "0.0.0.0:8384";
-    # Optional: GUI credentials (can be set in the browser instead)
-    settings = {
-      gui = {
-        enable = true;
-        user = "syncthing";
-        password = "0815";
-      };
-      
-      devices = {
-        "Supernote" = {
-          # Device ID
-          id = "N524QTX-F6PVDDT-240P6VY-JACCXNM-G5GZ0W3-ICEGUCF-XS2KIKP-JIIJ3AB";
-        };
-      };
-
-      # Define the Shared Folders
-      folders = {
-        "Supernotes Notes" = { # This is the folder Label (can be anything)
-          # This is the unique Folder ID, MUST be the same on BOTH devices!
-          id = "kzuio-ioywm"; 
-        
-          # Local path to the folder
-          path = "/mnt/raid-drive/nextcloud/html/data/Vale/files/Documents/Obsidian\\ Vault/Supernotes/Notes"; 
-
-          # 3. Link the Folder and Device
-          devices = [ "Supernote" ];
-          ignorePerms = true;
-        };
-
-        "Supernote Inbox" = { # This is the folder Label (can be anything)
-          # This is the unique Folder ID, MUST be the same on BOTH devices!
-          id = "sbvkv-hxlvm";
-
-          # Local path to the folder
-          path = "/mnt/raid-drive/nextcloud/html/data/Vale/files/Documents/Obsidian\\ Vault/Supernotes/Inbox";
-
-          # 3. Link the Folder and Device
-          devices = [ "Supernote" ];
-          ignorePerms = true;
-        };
-      };
-    };
-  };
 
   networking.firewall.allowedTCPPorts = [
     25565 # Minecraft Server
