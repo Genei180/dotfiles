@@ -13,8 +13,8 @@
       # Nix
       jnoortheen.nix-ide
 
-      # Add more declarative extensions here
-      continue.continue
+      # Cline
+      saoudrizwan.claude-dev
     ];
   };
 

@@ -19,17 +19,6 @@ in {
     "xdg-desktop-autostart.target"
   ];
 
-  
-  # Place Files Inside Home Directory
-  # home.file = {
-    # Test
-    # "Pictures/Wallpapers" = {
-      # source = ../../userModules/Default/Wallpapers;
-      # recursive = true;
-    # };
-    # ".face.icon".source = ./face.jpg;
-    # ".config/face.jpg".source = ./face.jpg;
-  # };
   wayland.windowManager.hyprland = {
     enable = true;
     package = pkgs.hyprland;
@@ -148,6 +137,10 @@ in {
       #   explicit_sync_kms = 1;
       #   direct_scanout = 0;
       # };
+
+      xwayland = {
+        force_zero_scaling = "true";
+      };
 
       master = {
         new_status = "master";

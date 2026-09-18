@@ -1,37 +1,42 @@
 {
-    // "workbench.colorTheme" "Default Dark Modern",
-    "workbench.colorTheme": "Wallust Bordered",
-    "terminal.integrated.defaultProfile.windows": "bash",
-    "files.autoSave": "onFocusChange",
-    "files.insertFinalNewline": true,
-    "files.trimFinalNewlines": true,
-    "editor.renderWhitespace": "boundary",
-    "editor.cursorBlinking": "expand",
-    "workbench.tree.enableStickyScroll": true,
-    "editor.stickyScroll.enable": true,
-    "editor.minimap.size": "fill",
-    "editor.minimap.renderCharacters": false,
-    "editor.smoothSCrolling": true,
-    "editor.cursorSmoothCaretAnimation": "explicit",
-    "workbench.editor.pinnedTabsOnSperateRow": true,
-    "workbench.editor.pinnedTabSizing": "shrink",
-    "editor.guides.bracketPairs": "active",
-    "editor.fontLigatures": true,
+  // "workbench.colorTheme" "Default Dark Modern",
+  "workbench.colorTheme": "Wallust Bordered",
+  "terminal.integrated.defaultProfile.windows": "bash",
+  "files.autoSave": "onFocusChange",
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "editor.renderWhitespace": "boundary",
+  "editor.cursorBlinking": "expand",
+  "workbench.tree.enableStickyScroll": true,
+  "editor.stickyScroll.enable": true,
+  "editor.minimap.size": "fill",
+  "editor.minimap.renderCharacters": false,
+  "editor.smoothScrolling": true,
+  "editor.cursorSmoothCaretAnimation": "explicit",
+  "workbench.editor.pinnedTabsOnSeparateRow": true,
+  "workbench.editor.pinnedTabSizing": "shrink",
+  "editor.guides.bracketPairs": "active",
+  "editor.fontLigatures": true,
 
-    "workbench.tree.indent": 16,
-    "workbench.tree.renderIndentGuides": "always",
-    "workbench.colorCustomizations": {
-      "tree.indentGuidesStroke": "#e9e2e2"
-    },
+  "workbench.tree.indent": 16,
+  "workbench.tree.renderIndentGuides": "always",
+  "workbench.colorCustomizations": {
+    "tree.indentGuidesStroke": "#e9e2e2"
+  },
 
-    "explorer.compactFolders": false,
-    "debug.toolBarLocation": "commandCenter",
-    "workbench.activityBar.location": "top",
-    "markdown.editor.pasteUrlAsFormattedLink.enable": "smart",
-    "markdown.validate.enabled": true,
-    "window.restoreWindows": "none", // Dont Auto Open Windows on Startup
-    "svelte.enable-ts-plugin": true,
+  "explorer.compactFolders": false,
+  "debug.toolBarLocation": "commandCenter",
+  "workbench.activityBar.location": "top",
+  "markdown.editor.pasteUrlAsFormattedLink.enable": "smart",
+  "markdown.validate.enabled": true,
+  "window.restoreWindows": "none", // Dont Auto Open Windows on Startup
+  "svelte.enable-ts-plugin": true,
 
+  // Cline layout
+  "workbench.sideBar.location": "left",
+  "workbench.secondarySideBar.defaultVisibility": "visible",
+  "workbench.panel.defaultLocation": "bottom",
+  "workbench.editor.revealIfOpen": true,
 
-    // Inspired from: https://blog.danskindom.com/Visual-Studio-Code-default-settings-to-change/
-}cl 
+  // Inspired from: https://blog.danskindom.com/Visual-Studio-Code-default-settings-to-change/
+}

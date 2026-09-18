@@ -51,14 +51,21 @@
   };
 
   # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.allowUnfree = true; # for Rustdesk
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     firefox
-    wireguard-tools  
+
+    wireguard-tools
+    
+    android-tools
+    android-studio
+    jdk21
+
+
     obsidian
     spotify
     # k3s # Disable because of Port 80 Clash with Traefik
@@ -75,6 +82,9 @@
   services.dbus.enable = true;
 
   hardware.bluetooth.enable = true;
+
+  # For Tauri Deploying to Android (Android aapt2)
+  programs.nix-ld.enable = true;
 
   # Install all Nerdfonts
   fonts.packages = with pkgs; [
