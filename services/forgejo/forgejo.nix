@@ -1,5 +1,9 @@
 { config, ... }:
 {
+  networking.firewall.allowedTCPPorts = [
+    2222 # Forgejo SSH
+  ];
+
   sops.secrets.database_password_forgejo = {
     key = "database_password";
     sopsFile = ../../secrets/services/forgejo.yaml;

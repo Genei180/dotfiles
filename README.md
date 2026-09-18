@@ -30,6 +30,7 @@ their scope because the filename provides the context.
 | `secrets/network.yaml` | Wi-Fi PSKs | `hosts/tvos/configuration.nix` |
 | `secrets/ssh.yaml` | SSH authorized public keys | `modules/default-users.nix` |
 | `secrets/wallhaven.yaml` | Wallhaven API key | `homeManager/users/Vale/home.nix` |
+| `secrets/services/blog.yaml` | Blog SMTP configuration | Blog Compose stack |
 | `secrets/services/home-assistant.yaml` | Zigbee2MQTT MQTT password | `services/home-assistant/home-assistant.nix` |
 | `secrets/services/{forgejo,mealie}.yaml` | Service database passwords | Corresponding service `<service>.nix` module |
 | `secrets/services/nextcloud.yaml` | Nextcloud database and Collabora passwords | `services/nextcloud/nextcloud.nix` |

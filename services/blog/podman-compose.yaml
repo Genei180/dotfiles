@@ -5,6 +5,8 @@ services:
     image: genei180-website
     container_name: personal-website
     restart: unless-stopped
+    env_file:
+      - /run/secrets/rendered/blog_environment
     networks:
       - proxy
     labels:

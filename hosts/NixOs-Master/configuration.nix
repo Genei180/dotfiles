@@ -12,10 +12,11 @@
       # inputs.home-manager.nixosModules.default
       (fetchTarball {
         url = "https://github.com/nix-community/nixos-vscode-server/tarball/master";
-        sha256 = "0xjal4zcbmdjdaspfkjbpx1680q7390wfzmj7iad04kp3pc9syf8";
+        sha256 = "179gqv45mby7wxdmrjmk8qqfgxh9316x2l9dkcvmmqrp9i4w5qfs";
       })
       ./../../modules/sops.nix
        ./../../services/forgejo/forgejo.nix
+       ./../../services/blog/blog.nix
        ./../../services/home-assistant/home-assistant.nix
        ./../../services/mealie/mealie.nix
        ./../../services/minecraft-server/configuration.nix

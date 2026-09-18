@@ -3,7 +3,7 @@ homeassistant:
   legacy_action_sensor: false
 mqtt:
   base_topic: zigbee2mqtt
-  server: mqtt://mosquitto:1883
+  server: mqtt://localhost:1883
   user: homeassistant
   password: '!secret mqtt_password'
 serial:
@@ -31,8 +31,6 @@ devices:
     friendly_name: Light TV
   '0xc02cedfffe00bb90':
     friendly_name: Controll Bed
-  '0x20a716fffe334b37':
-    friendly_name: Türsensor Eingang
   '0x54dce9fffefae8c8':
     friendly_name: Türsensor Bad
   '0xf0fd45fffe7b1418':
@@ -72,5 +70,9 @@ devices:
     friendly_name: Rollo Left Window
   '0x04e3e5fffeca5edf':
     friendly_name: Controll TV
+  '0x20a716fffe334b37':
+    friendly_name: Türsensor Eingang
+  '0x7c31fafffed65d40':
+    friendly_name: Reading Light
 availability:
   enabled: false

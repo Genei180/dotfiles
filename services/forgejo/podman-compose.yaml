@@ -1,6 +1,6 @@
 services:
   forgejo:
-    image: codeberg.org/forgejo/forgejo:15
+    image: codeberg.org/forgejo/forgejo:16
     container_name: forgejo
     environment:
       - USER_UID=1000
@@ -21,6 +21,8 @@ services:
       - /etc/localtime:/etc/localtime:ro
     depends_on:
       - db
+    ports:
+      - "2222:22"
     labels:
       - "traefik.enable=true"
       - "traefik.http.services.forgejo.loadbalancer.server.port=3000"
