@@ -2,7 +2,7 @@
 {
   sops.secrets.web_password_pihole = {
     key = "web_password";
-    sopsFile = ./pihole.yaml;
+    sopsFile = ../../secrets/services/pihole.yaml;
   };
 
   sops.templates.pihole_environment.content = ''

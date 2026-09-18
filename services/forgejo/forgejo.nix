@@ -2,7 +2,7 @@
 {
   sops.secrets.database_password_forgejo = {
     key = "database_password";
-    sopsFile = ./forgejo.yaml;
+    sopsFile = ../../secrets/services/forgejo.yaml;
   };
 
   sops.templates.forgejo_environment.content = ''

@@ -2,7 +2,7 @@
 {
   sops.secrets.database_password_mealie = {
     key = "database_password";
-    sopsFile = ./mealie.yaml;
+    sopsFile = ../../secrets/services/mealie.yaml;
   };
 
   sops.templates.mealie_environment.content = ''

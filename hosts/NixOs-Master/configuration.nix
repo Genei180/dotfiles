@@ -15,20 +15,21 @@
         sha256 = "0xjal4zcbmdjdaspfkjbpx1680q7390wfzmj7iad04kp3pc9syf8";
       })
       ./../../modules/sops.nix
-      ./../../secrets/services/forgejo-secrets.nix
-      ./../../secrets/services/home-assistant-secrets.nix
-      ./../../secrets/services/mealie-secrets.nix
-      ./../../secrets/services/minecraft-secrets.nix
-      ./../../secrets/services/nextcloud-secrets.nix
-      ./../../secrets/services/pihole-secrets.nix
-      ./../../secrets/services/traefik-secrets.nix
-      ./../../secrets/services/vaultwarden-secrets.nix
+       ./../../services/forgejo/forgejo.nix
+       ./../../services/home-assistant/home-assistant.nix
+       ./../../services/mealie/mealie.nix
+       ./../../services/minecraft-server/configuration.nix
+       ./../../services/minecraft-server/minecraft-server.nix
+       ./../../services/nextcloud/nextcloud.nix
+       ./../../services/pihole/pihole.nix
+       ./../../services/traefik/traefik.nix
+       ./../../services/vaultwarden/vaultwarden.nix
       ./../../modules/home-network.nix
       ./../../modules/default-users.nix
       ./../../modules/ssh-access.nix
       ./../../modules/locales.nix
       ./../../modules/podman.nix
-      ./../../modules/autostart-container-services.nix
+       ./../../modules/auto-manage-container-services.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -43,16 +44,6 @@
     prefixLength = 24;
   } ];
 
-  networking.firewall.allowedTCPPorts = [
-    25565 # Minecraft Server
-    6443 # k3s Api Server
-    10250 # kublet Metrics
-    8384 # Syncthing
-  ];
-
-  networking.firewall.allowedUDPPorts = [
-    8472 # k3s, flannel: required if usning multi-node for inter-node networking 
-  ];
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget

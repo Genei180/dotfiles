@@ -30,20 +30,20 @@ their scope because the filename provides the context.
 | `secrets/network.yaml` | Wi-Fi PSKs | `hosts/tvos/configuration.nix` |
 | `secrets/ssh.yaml` | SSH authorized public keys | `modules/default-users.nix` |
 | `secrets/wallhaven.yaml` | Wallhaven API key | `homeManager/users/Vale/home.nix` |
-| `secrets/services/home-assistant.yaml` | Zigbee2MQTT MQTT password | Home Assistant Compose stack |
-| `secrets/services/{forgejo,mealie}.yaml` | Service database passwords | Corresponding Compose stack |
-| `secrets/services/nextcloud.yaml` | Nextcloud database and Collabora passwords | Nextcloud Compose stack |
-| `secrets/services/{pihole,minecraft,vaultwarden}.yaml` | Pi-hole web password, Minecraft RCON password, Vaultwarden admin token | Corresponding Compose stack |
-| `secrets/services/traefik.yaml` | Authelia JWT, session, and storage-encryption keys | Traefik/Authelia Compose stack |
+| `secrets/services/home-assistant.yaml` | Zigbee2MQTT MQTT password | `services/home-assistant/home-assistant.nix` |
+| `secrets/services/{forgejo,mealie}.yaml` | Service database passwords | Corresponding service `<service>.nix` module |
+| `secrets/services/nextcloud.yaml` | Nextcloud database and Collabora passwords | `services/nextcloud/nextcloud.nix` |
+| `secrets/services/{pihole,minecraft,vaultwarden}.yaml` | Pi-hole web password, Minecraft RCON password, Vaultwarden admin token | Corresponding service `<service>.nix` module |
+| `secrets/services/traefik.yaml` | Authelia JWT, session, and storage-encryption keys | `services/traefik/traefik.nix` |
 
-`modules/sops.nix` provides only shared Age/SOPS setup.
-Secret declarations live with their consumers: user and SSH declarations are in
-`modules/default-users.nix`, TVOS declarations are in its host configuration,
-and Compose templates are isolated alongside their encrypted YAML files under
-`secrets/services/`. This prevents a
-host from decrypting unrelated service secrets. Compose files consume rendered
-runtime files below `/run/secrets/rendered/` through `env_file` or a read-only
-bind mount; plaintext credentials are not stored in Compose files.
+`modules/sops.nix` provides only shared Age/SOPS setup. Service secret
+declarations live beside their Compose manifests as `services/<service>/<service>.nix`.
+Service-specific NixOS settings, such as Minecraft's firewall port, live beside
+the same manifest in `services/<service>/configuration.nix`. Encrypted service
+values remain under `secrets/services/`; this keeps the encrypted data separate
+while the NixOS declaration stays with its consumer. Compose files consume
+rendered runtime files below `/run/secrets/rendered/` through `env_file` or a
+read-only bind mount; plaintext credentials are not stored in Compose files.
 
 ### Reading and editing secrets
 

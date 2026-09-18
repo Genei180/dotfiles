@@ -1,8 +1,8 @@
 { config, ... }:
 {
-  sops.secrets.jwt_secret.sopsFile = ./traefik.yaml;
-  sops.secrets.session_secret.sopsFile = ./traefik.yaml;
-  sops.secrets.storage_encryption_key.sopsFile = ./traefik.yaml;
+  sops.secrets.jwt_secret.sopsFile = ../../secrets/services/traefik.yaml;
+  sops.secrets.session_secret.sopsFile = ../../secrets/services/traefik.yaml;
+  sops.secrets.storage_encryption_key.sopsFile = ../../secrets/services/traefik.yaml;
 
   sops.templates.authelia_configuration.content = ''
     host: 0.0.0.0
