@@ -30,10 +30,11 @@ services:
       # Database Settings
       DB_ENGINE: postgres
       POSTGRES_USER: mealie
-      POSTGRES_PASSWORD: mealie
       POSTGRES_SERVER: postgres
       POSTGRES_PORT: 5432
       POSTGRES_DB: mealie
+    env_file:
+      - /run/secrets/rendered/mealie_environment
 
     labels:
       - "traefik.enable=true"
@@ -52,8 +53,9 @@ services:
     volumes:
       - /mnt/disk/mealie/database:/var/lib/postgresql/data
     environment:
-      POSTGRES_PASSWORD: mealie
       POSTGRES_USER: mealie
+    env_file:
+      - /run/secrets/rendered/mealie_environment
 
 volumes:
   mealie-data:

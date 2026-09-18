@@ -9,6 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./../../modules/sops.nix
+      ./../../modules/default-users.nix
       ./../../modules/home-network.nix
       ./../../modules/locales.nix
       ./../../modules/podman.nix
@@ -44,22 +45,6 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;  
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.vale = {
-    isNormalUser = true;
-    description = "Vale";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [
-      kdePackages.kate
-    #  thunderbird
-    ];
-  };
-
-  # Enable automatic login for the user.
-  # services.displayManager.autoLogin.enable = true;
-  # services.displayManager.autoLogin.user = "vale";
-  # services.displayManager.sddm.wayland.enable = true;
-
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -67,16 +52,10 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    zellij
-    helix
     firefox
     wireguard-tools
-    moonlight-qt
-
     obsidian
     spotify
-    # k3s # Disable because of Port 80 Clash with Traefik
-
     via
   ];
 
@@ -101,17 +80,6 @@
     material-symbols # Temporary move to Home Manager Config for Quickshell
   ];
   home-manager.backupFileExtension = "backup";
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh = {
-  #   enable = true;
-  #   settings = {
-  #     PermitRootLogin = "no";
-  #     PasswordAuthentication = true; # Use Password instead of Keys for now
-  #   };
-  # };
 
   # Open ports in the firewall.
   networking.firewall.allowedTCPPorts = [ 22 ];

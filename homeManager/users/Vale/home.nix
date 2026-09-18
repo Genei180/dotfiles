@@ -17,9 +17,9 @@ in
 
   sops = {
     age.sshKeyPaths = [ "/etc/ssh/SOPS_SSH_SECRET" ];
-    defaultSopsFile = ./../../../secrets/secrets.yaml;
-
-    secrets.wallhaven_api_key = {  };
+    secrets.wallhaven_api_key = {
+      sopsFile = ./../../../secrets/wallhaven.yaml;
+    };
   };
 
   # Rofi Config

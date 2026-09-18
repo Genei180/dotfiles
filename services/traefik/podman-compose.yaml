@@ -65,7 +65,7 @@ services:
       - "traefik.http.middlewares.authelia.forwardauth.trustForwardHeader=true"
       - "traefik.http.middlewares.authelia.forwardauth.authResponseHeaders=Remote-User,Remote-Groups"
     volumes:
-      - ./authelia/config:/config # Place your Authelia configuration here
+      - /run/secrets/rendered/authelia_configuration:/config/configuration.yml:ro
       - ./authelia/theme:/config/themes
     ports:
       - 9091:9091

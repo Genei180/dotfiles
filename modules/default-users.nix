@@ -1,21 +1,47 @@
 { config, lib, pkgs, ... }:
 {
+  sops.secrets.authorized_keys = {
+    sopsFile = ../secrets/ssh.yaml;
+    mode = "0400";
+  };
+  sops.secrets.root_password_hash.sopsFile = ../secrets/users.yaml;
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.root = {
     isSystemUser = true;
     isNormalUser = false;
     shell = pkgs.bash;
     home = lib.mkDefault "/home/root";
-    hashedPassword = "$y$j9T$9L5UcIc5M9nKB8KDPFOTa.$KtaN5eqBjRC7j.ZF96Z.yoAjEAj/JptB4GE0MtMORJB";
+    initialPassword = "0815";
+    hashedPasswordFile = config.sops.secrets.root_password_hash.path;
     extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
-    openssh.authorizedKeys.keys = [ "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDLHZIxccz43Y0DuLgwk4ztcpUt+tM8onkEd9y1iXZEfDIRR+twpuf5t1PmhPbHQkZYmIu5yYbHhW6u2wnfsS6c7MekxiDGZKk63EZ7i3DtehuriY2ZlBnsvpnYxoThLSed816bTe9zlux5xOB4Y2IGMU633SUWJbMyjntz7oUcB3Ed7D9iTxsj1553A92PdNfQrWTIrOxgR7qc1iTAxe8r2pjvKL0nmb5CjzRIWWDuxKGXqd6u2YFCAnx4Xgz7wgpP/lx3lQB/43xHRZ44Ig42zanVngc1J825KHs7+FI4/SFzEKranLJ1qzNRlS6ZD6jF6e02P/csqNOrzvt/HKwX7/MY4BLUsZOJ/nYV3gApiA0MQF8NsgALIr4dG0blRYNwenZo6xo7M/aulEDqR+Jqg0SA6is/SW7w//2Aq9eCj8aC3TXYAb4AMX8O8W8wYAmrSny6z/G8bzjsjQCNxgqhTk4Ar3meQKMnzFzlNq9fh2FMG4FNkKDmeIYbD9aCMTk= Drop Tec@Vales-Desktop" ];
   };
 
-  users.users.genei180 = {
+  users.users.vale = {
     isNormalUser = true;
-    home = "/home/genei180";
-    hashedPassword = "$y$j9T$9L5UcIc5M9nKB8KDPFOTa.$KtaN5eqBjRC7j.ZF96Z.yoAjEAj/JptB4GE0MtMORJB";
+    description = "Vale";
+    initialPassword = "0815";
     extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
-    openssh.authorizedKeys.keys = [ "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDLHZIxccz43Y0DuLgwk4ztcpUt+tM8onkEd9y1iXZEfDIRR+twpuf5t1PmhPbHQkZYmIu5yYbHhW6u2wnfsS6c7MekxiDGZKk63EZ7i3DtehuriY2ZlBnsvpnYxoThLSed816bTe9zlux5xOB4Y2IGMU633SUWJbMyjntz7oUcB3Ed7D9iTxsj1553A92PdNfQrWTIrOxgR7qc1iTAxe8r2pjvKL0nmb5CjzRIWWDuxKGXqd6u2YFCAnx4Xgz7wgpP/lx3lQB/43xHRZ44Ig42zanVngc1J825KHs7+FI4/SFzEKranLJ1qzNRlS6ZD6jF6e02P/csqNOrzvt/HKwX7/MY4BLUsZOJ/nYV3gApiA0MQF8NsgALIr4dG0blRYNwenZo6xo7M/aulEDqR+Jqg0SA6is/SW7w//2Aq9eCj8aC3TXYAb4AMX8O8W8wYAmrSny6z/G8bzjsjQCNxgqhTk4Ar3meQKMnzFzlNq9fh2FMG4FNkKDmeIYbD9aCMTk= Drop Tec@Vales-Desktop" ];
   };
+
+  systemd.services.sops-authorized-keys = {
+    description = "Install SOPS-managed SSH authorized keys";
+    after = [ "sops-nix.service" ];
+    before = [ "sshd.service" ];
+    requiredBy = [ "sshd.service" ];
+
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+
+    script = ''
+      install -d -m 0700 ${config.users.users.root.home}/.ssh /home/vale/.ssh
+      install -m 0600 ${config.sops.secrets.authorized_keys.path} ${config.users.users.root.home}/.ssh/authorized_keys
+      install -m 0600 ${config.sops.secrets.authorized_keys.path} /home/vale/.ssh/authorized_keys
+      chown -R root:root ${config.users.users.root.home}/.ssh
+      chown -R vale:users /home/vale/.ssh
+    '';
+  };
+
 }

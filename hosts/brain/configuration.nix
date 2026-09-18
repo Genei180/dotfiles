@@ -9,10 +9,12 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./../../modules/sops.nix
       ./../../modules/locales.nix
       ./../../modules/home-network.nix
       # ./../../modules/podman.nix
       ./../../modules/default-users.nix
+      ./../../modules/ssh-access.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

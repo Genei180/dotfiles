@@ -18,7 +18,6 @@ services:
         fabric-api
         convenient-mobgriefing
       SNOOPER_ENABLED: false 
-      RCON_PASSWORD: "HoL4CHick4!" 
       ENABLE_WHITELIST: true 
       WHITELIST: |
         Genei180 
@@ -37,6 +36,8 @@ services:
       DIFFICULTY: normal
       VIEW_DISTANCE: 10
       SPAWN_PROTECTION: 0 # 0 for Disable
+    env_file:
+      - /run/secrets/rendered/minecraft_environment
     volumes:
       # attach the relative directory 'data' to the container's /data path
       - /mnt/disk/minecraft-server/server:/data

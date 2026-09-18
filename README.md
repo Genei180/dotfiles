@@ -12,52 +12,110 @@ What this is for:
 
 - Secrets Managment
 
-## Secrets / personal values
+## Secrets
 
-This repo is for personal use. Some values are intentionally specific to my own
-machines and services, but the following items should be reviewed before making
-the repo public, sharing it, or reusing it on a different setup.
+Secrets are encrypted with [SOPS](https://github.com/getsops/sops) and an Age
+recipient configured in `.sops.yaml`. Encrypted files are
+safe to commit; never commit a decrypted copy, a `.env` file, or terminal output
+that contains a secret.
 
-### Should be moved to SOPS / replaced
+### Layout and ownership
 
-- [ ] `modules/default-users.nix`
-  - `hashedPassword` for `root` and `genei180`
-- [ ] `hosts/NixOs-Node1/configuration.nix`
-  - Commented K3s `token` before enabling the K3s agent
-  - `hashedPassword` for `root` and `genei180`
-- [ ] `hosts/tvos/configuration.nix`
-  - WiFi network `psk`
-- [ ] `services/home-assistant/zigbee2mqtt/configuration.yaml`
-  - MQTT `password`
-- [ ] `services/forgejo/podman-compose.yaml`
-  - `FORGEJO__database__PASSWD`
-  - `POSTGRES_PASSWORD`
-- [ ] `services/mealie/podman-compose.yaml`
-  - `POSTGRES_PASSWORD` for the Mealie app database connection
-  - `POSTGRES_PASSWORD` for the Postgres container
-- [ ] `services/nextcloud/podman-compose.yaml`
-  - `MYSQL_PASSWORD`
-  - Collabora `password`
-- [ ] `services/pihole/podman-compose.yaml`
-  - `FTLCONF_webserver_api_password`
-- [ ] `services/traefik/authelia/config/configuration.yml`
-  - `jwt_secret`
-  - `session.secret`
-  - `storage.encryption_key`
-- [ ] `services/vaultwarden/podman-compose.yml`
-  - `ADMIN_TOKEN`
-- [ ] `.sops.yaml`
-  - Replace the SOPS `age` recipient when another user or machine should be able
-    to decrypt the secrets.
+Each encrypted file has comments naming its consumer. Key names are short within
+their scope because the filename provides the context.
 
-`secrets/secrets.yaml` is already SOPS-encrypted and was not treated as a
-plaintext secret leak. It still needs to be re-encrypted when the SOPS recipient
-changes.
+| File | Contents | Consumers |
+| --- | --- | --- |
+| `secrets/users.yaml` | Local NixOS login passwords | `modules/default-users.nix`, `hosts/tvos/configuration.nix` |
+| `secrets/network.yaml` | Wi-Fi PSKs | `hosts/tvos/configuration.nix` |
+| `secrets/ssh.yaml` | SSH authorized public keys | `modules/default-users.nix` |
+| `secrets/wallhaven.yaml` | Wallhaven API key | `homeManager/users/Vale/home.nix` |
+| `secrets/services/home-assistant.yaml` | Zigbee2MQTT MQTT password | Home Assistant Compose stack |
+| `secrets/services/{forgejo,mealie}.yaml` | Service database passwords | Corresponding Compose stack |
+| `secrets/services/nextcloud.yaml` | Nextcloud database and Collabora passwords | Nextcloud Compose stack |
+| `secrets/services/{pihole,minecraft,vaultwarden}.yaml` | Pi-hole web password, Minecraft RCON password, Vaultwarden admin token | Corresponding Compose stack |
+| `secrets/services/traefik.yaml` | Authelia JWT, session, and storage-encryption keys | Traefik/Authelia Compose stack |
 
-### SSH public keys
+`modules/sops.nix` provides only shared Age/SOPS setup.
+Secret declarations live with their consumers: user and SSH declarations are in
+`modules/default-users.nix`, TVOS declarations are in its host configuration,
+and Compose templates are isolated alongside their encrypted YAML files under
+`secrets/services/`. This prevents a
+host from decrypting unrelated service secrets. Compose files consume rendered
+runtime files below `/run/secrets/rendered/` through `env_file` or a read-only
+bind mount; plaintext credentials are not stored in Compose files.
 
-Move the SSH Access into its own Module
-(And move Public Keys into Sops File)
+### Reading and editing secrets
+
+The configured Age identity is normally at
+`~/.config/sops/age/keys.txt`. Read an encrypted file without changing it:
+
+```bash
+sops --decrypt secrets/users.yaml
+sops --decrypt secrets/services/minecraft.yaml
+```
+
+Edit a file in an editor; SOPS decrypts it temporarily and re-encrypts it when
+the editor exits:
+
+```bash
+sops secrets/users.yaml
+sops secrets/services/nextcloud.yaml
+```
+
+Do **not** use shell redirection such as `sops --decrypt ... > file.yaml` in the
+repository. It creates a plaintext file that can accidentally be committed.
+
+### Local account passwords
+
+`root_password`, `nixos_password`, and `tvos_root_password` are intentionally
+stored as **plaintext inside the
+encrypted** `secrets/users.yaml` file so they are readable after decryption.
+Their matching `*_password_hash` values are what NixOS uses through normal
+`hashedPasswordFile` declarations. Neither value enters the Nix store.
+
+The current values were generated during the SOPS
+with:
+
+```bash
+mkpasswd --method=sha-512
+```
+
+Enter the same chosen password at the prompt, then replace the corresponding
+`*_password_hash` value in `users.yaml`. Rebuild the appropriate host. 
+
+### Rotating service credentials
+
+Changing a database password only in SOPS will break an initialized service.
+For Forgejo, Mealie, Nextcloud, and other stateful services, first change the
+credential in the database/application, then update the matching SOPS value,
+then recreate/restart the Compose stack. Comments in each service file identify
+legacy values that were retained while recovering the corrupted aggregate file.
+
+### Adding a new secret
+
+1. Put it in the narrowest matching file under `secrets/`, or create a new
+   commented `secrets/services/<service>.yaml` file.
+2. Encrypt a new file with SOPS:
+
+   ```bash
+   sops secrets/services/example.yaml
+   ```
+
+3. Declare a corresponding Module for Nix to use.
+
+### Adding or replacing an Age recipient
+
+Add the recipient to `.sops.yaml`, then re-encrypt every
+secret file with the updated recipient set:
+
+```bash
+find secrets -type f -name '*.yaml' -print0 | xargs -0 -n1 sops updatekeys
+```
+
+Do not remove the current recipient until the new user/machine can decrypt a
+test file. Each deployed NixOS host also needs its configured private identity
+available through `/etc/ssh/SOPS_SSH_SECRET` before it can activate secrets.
 
 
 - Screenshots

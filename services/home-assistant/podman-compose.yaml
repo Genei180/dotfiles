@@ -44,6 +44,7 @@ services:
       - mosquitto
     volumes:
       - ./zigbee2mqtt:/app/data
+      - /run/secrets/rendered/zigbee2mqtt_secrets:/app/data/secrets.yaml:ro
     devices:
       - /dev/serial/by-id/usb-Itead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_V2_74d28225dfc2ef118c7fe6b08048b910-if00-port0:/dev/zigbee
     environment:

@@ -15,8 +15,17 @@
         sha256 = "0xjal4zcbmdjdaspfkjbpx1680q7390wfzmj7iad04kp3pc9syf8";
       })
       ./../../modules/sops.nix
+      ./../../secrets/services/forgejo-secrets.nix
+      ./../../secrets/services/home-assistant-secrets.nix
+      ./../../secrets/services/mealie-secrets.nix
+      ./../../secrets/services/minecraft-secrets.nix
+      ./../../secrets/services/nextcloud-secrets.nix
+      ./../../secrets/services/pihole-secrets.nix
+      ./../../secrets/services/traefik-secrets.nix
+      ./../../secrets/services/vaultwarden-secrets.nix
       ./../../modules/home-network.nix
       ./../../modules/default-users.nix
+      ./../../modules/ssh-access.nix
       ./../../modules/locales.nix
       ./../../modules/podman.nix
       ./../../modules/autostart-container-services.nix

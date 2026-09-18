@@ -5,7 +5,7 @@ mqtt:
   base_topic: zigbee2mqtt
   server: mqtt://mosquitto:1883
   user: homeassistant
-  password: '0815'
+  password: '!secret mqtt_password'
 serial:
   port: /dev/zigbee
   adapter: ember

@@ -92,6 +92,7 @@
       NixOs-Master = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
+          sops-nix.nixosModules.sops
           ./hosts/NixOs-Master/configuration.nix
           # make home-manager as a module of nixos
           # so that home-manager configuration will be deployed automatically when executing `nixos-rebuild switch`
@@ -114,6 +115,7 @@
       NixOs-Node1 = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
+          sops-nix.nixosModules.sops
           ./hosts/NixOs-Node1/configuration.nix
           inputs.home-manager.nixosModules.default
         ];
@@ -129,6 +131,8 @@
 
       Brain = nixpkgs.lib.nixosSystem {
         modules = [
+          sops-nix.nixosModules.sops
+	        sops-nix.nixosModules.sops
           ./hosts/brain/configuration.nix 
           jetpack.nixosModules.default
         ];

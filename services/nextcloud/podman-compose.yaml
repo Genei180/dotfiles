@@ -18,9 +18,10 @@ services:
       - SIDECAR_CRON=1
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
-      - MYSQL_PASSWORD=dbpassword
       - MYSQL_HOST=nextclouddb
       - REDIS_HOST=redis
+    env_file:
+      - /run/secrets/rendered/nextcloud_environment
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.cloud.rule=Host(`cloud.genei180.de`)"
@@ -55,36 +56,10 @@ services:
       - PGID=1000
       - TZ=Europe/Berlin
       - MYSQL_RANDOM_ROOT_PASSWORD=true
-      - MYSQL_PASSWORD=dbpassword
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
-      
-  collabora:
-    image: collabora/code
-    container_name: collabora
-    restart: unless-stopped
-    networks: 
-      - cloud
-      - proxy
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Berlin
-      - password=password
-      - username=nextcloud
-      - domain=cloud.genei180.de
-      - VIRTUAL_HOST=collab.genei180.de
-      - extra_params=--o:ssl.enable=false --o:ssl.termination=true
-    labels:
-      - "traefik.enable=true"
-      # Router
-      - "traefik.http.routers.collabora.rule=Host(`collab.genei180.de`)"
-      - "traefik.http.routers.collabora.entrypoints=websecure"
-      - "traefik.http.routers.collabora.tls=true"
-      # Service
-      - "traefik.http.services.collabora.loadbalancer.server.port=9980"
-      - "traefik.http.routers.collabora.service=collabora"
-
+    env_file:
+      - /run/secrets/rendered/nextcloud_environment
   redis:
     image: redis:alpine
     container_name: redis

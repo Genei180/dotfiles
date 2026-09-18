@@ -1,10 +1,15 @@
 { config, pkgs, lib, nixos-raspberrypi, ... }:
 
 {
+  sops.secrets.nixos_password_hash.sopsFile = ../../secrets/users.yaml;
+  sops.secrets.tvos_root_password_hash.sopsFile = ../../secrets/users.yaml;
+  sops.secrets.wifi_psk.sopsFile = ../../secrets/network.yaml;
+
   imports = with nixos-raspberrypi.nixosModules; [
     raspberry-pi-5.base
     raspberry-pi-5.page-size-16k
     raspberry-pi-5.display-vc4
+    ../../modules/sops.nix
   ];
 
   time.timeZone = "Europe/Berlin";
@@ -25,10 +30,10 @@
   users.users.nixos = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "video" ];
-    initialHashedPassword = "0815";
+    hashedPasswordFile = config.sops.secrets.nixos_password_hash.path;
   };
 
-  users.users.root.initialHashedPassword = "0815";
+  users.users.root.hashedPasswordFile = config.sops.secrets.tvos_root_password_hash.path;
 
   security.polkit.enable = true;
 
@@ -51,6 +56,7 @@
     settings.PermitRootLogin = "yes";
   };
 
+
   nix.settings.trusted-users = [ "nixos" ];
   nix.settings.substitutes = [ "https://nixos.org" ];
 
@@ -58,7 +64,7 @@
   networking = {
     useNetworkd = true;
     wireless.enable = true;
-    wireless.networks."Pretty-Fly-for-a-Wi-Fi".psk = "***REMOVED***"; # PASSWORD!
+    wireless.networks."Pretty-Fly-for-a-Wi-Fi".pskRaw = "ext:${config.sops.secrets.wifi_psk.path}";
   };
 
   # --- Kernel / Firmware ---

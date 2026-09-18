@@ -14,15 +14,20 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixos-raspberrypi, ... }@inputs:
+  outputs = { self, nixpkgs, nixos-raspberrypi, sops-nix, ... }@inputs:
     let
       system = "aarch64-linux";
     in {
       nixosConfigurations.pi5 = nixos-raspberrypi.lib.nixosSystemFull {
         specialArgs = inputs;
         modules = [
+          sops-nix.nixosModules.sops
           ./configuration.nix
           ./hardware-configuration.nix
         ];
