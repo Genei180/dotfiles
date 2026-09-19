@@ -15,22 +15,22 @@
         sha256 = "179gqv45mby7wxdmrjmk8qqfgxh9316x2l9dkcvmmqrp9i4w5qfs";
       })
       ./../../modules/sops.nix
-       ./../../services/forgejo/forgejo.nix
-       ./../../services/blog/blog.nix
-       ./../../services/home-assistant/home-assistant.nix
-       ./../../services/mealie/mealie.nix
-       ./../../services/minecraft-server/configuration.nix
-       ./../../services/minecraft-server/minecraft-server.nix
-       ./../../services/nextcloud/nextcloud.nix
-       ./../../services/pihole/pihole.nix
-       ./../../services/traefik/traefik.nix
-       ./../../services/vaultwarden/vaultwarden.nix
+      ./../../services/forgejo/forgejo.nix
+      ./../../services/blog/blog.nix
+      ./../../services/home-assistant/home-assistant.nix
+      ./../../services/mealie/mealie.nix
+      ./../../services/minecraft-server/configuration.nix
+      ./../../services/minecraft-server/minecraft-server.nix
+      ./../../services/nextcloud/nextcloud.nix
+      ./../../services/pihole/pihole.nix
+      ./../../services/traefik/traefik.nix
+      ./../../services/vaultwarden/vaultwarden.nix
       ./../../modules/home-network.nix
       ./../../modules/default-users.nix
       ./../../modules/ssh-access.nix
       ./../../modules/locales.nix
       ./../../modules/podman.nix
-       ./../../modules/auto-manage-container-services.nix
+      ./../../modules/auto-manage-container-services.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -45,19 +45,15 @@
     prefixLength = 24;
   } ];
 
-
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    helix
     wget
     git
     gnumake
-    # k3s # Disable because of Port 80 Clash with Traefik
     podman
     podman-compose
-    mdadm
   ];
 
   virtualisation.containers.storage.settings = {
@@ -70,14 +66,6 @@
   systemd.services.podman.serviceConfig.RequiresMountsFor = [ "/mnt/ssd" ];
 
   # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  services.openssh = {
-    enable = true;
-    settings.PermitRootLogin = "yes";
-    settings.PasswordAuthentication = false;
-  };
-
   services.vscode-server.enable = true;
 
   # Or disable the firewall altogether.

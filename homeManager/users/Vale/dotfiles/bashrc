@@ -10,7 +10,9 @@ if [[ $- == *i* ]]; then # if shell is Interactive
 	eval "$(starship init bash)"
 
 	# Source Color Scheme
-	(cat ~/.cache/wallust/sequences &)
+	if [[ -r "$HOME/.cache/wallust/sequences" ]]; then
+		cat "$HOME/.cache/wallust/sequences"
+	fi
 
 	# Init Zoxide
 	eval "$(zoxide init bash)"
