@@ -1,5 +1,5 @@
 format = '''
-┌─ $all$username$hostname$directory$git_branch$fill$cmd_duration$time
+┌─ $username$hostname$directory$git_branch$all$fill$cmd_duration$time
 └$character
 '''
 
@@ -13,13 +13,17 @@ error_symbol = '[✘](bold red)'
 
 # User Module
 [username]
+show_always = true
 style_root = 'bold red'
 style_user = 'bold green'
+format = '[$user]($style) in '
 
-# Host Module
+# SSH Host Module
 [hostname]
-ssh_only = false
-style = 'bold dimmed'
+ssh_only = true
+style = 'bold'
+ssh_symbol = '󰢹 '
+format = '[$ssh_symbol$hostname]($style) in '
 
 # Directory Module
 [directory]
