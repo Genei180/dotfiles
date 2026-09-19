@@ -94,21 +94,16 @@
         modules = [
           sops-nix.nixosModules.sops
           ./hosts/NixOs-Master/configuration.nix
-          # make home-manager as a module of nixos
-          # so that home-manager configuration will be deployed automatically when executing `nixos-rebuild switch`
-          #inputs.home-manager.nixosModules.home-manager
-          #{
-            # Optionally, use home-manager.extraSpecialArgs to pass arguments to home.nix
-          #  home-manager.extraSpecialArgs = {
-          #    inherit inputs;
-          #  };
-
-          #  home-manager.useGlobalPkgs = true;
-          #  home-manager.useUserPackages = true;
-  
-          #  home-manager.users.vale = import ./homeManager/users/Vale/home.nix;
-          #  home-manager.backupFileExtension = "backup";
-          #}
+          inputs.home-manager.nixosModules.home-manager
+          {
+            home-manager.extraSpecialArgs = {
+              inherit inputs;
+            };
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.vale = import ./homeManager/users/Vale/home.nix;
+            home-manager.backupFileExtension = "backup";
+          }
         ];
       };
 

@@ -1,6 +1,4 @@
-{host, ...}: let
-  # inherit (import ../../hosts/${host}/variables.nix) waybarChoice;
-in {
+{
   imports = [
     ./hyprland
     ./quickshell

@@ -13,6 +13,13 @@
       };
       core = {
         autocrlf = "input"; # Use Linux Line Endings
+        editor = "hx";
+        pager = "delta";
+      };
+      interactive.diffFilter = "delta --color-only";
+      delta = {
+        features = "side-by-side line-numbers";
+        navigate = true;
       };
       init.defaultBranch = "develop";
     };
@@ -43,5 +50,6 @@
 
   home.sessionVariables = {
     EDITOR = "hx";
+    VISUAL = "hx";
   };
 }

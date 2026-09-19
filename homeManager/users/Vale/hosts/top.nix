@@ -5,8 +5,8 @@
 }: let
 in {
     imports = [ 
-      ./../modules/ui-dev-env.nix 
-      ./../modules/shell-dev-env.nix 
+      ./../modules/ui.nix
+      ./../modules/shell.nix
     ];
 
     wayland.windowManager.hyprland = {
