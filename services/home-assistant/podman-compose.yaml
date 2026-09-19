@@ -13,15 +13,15 @@ services:
       - PGID=1000
     restart: unless-stopped
     privileged: true
-    # network_mode: host
+    network_mode: host
     cap_add:
       #- SYS_ADMIN
       - NET_ADMIN
       - NET_RAW
-    ports:
-     - 8123:8123
-    networks:
-     - home
+    #ports:
+    # - 8123:8123
+    #networks:
+    # - home
 
   mosquitto:
     container_name: mosquitto
@@ -30,67 +30,82 @@ services:
     volumes:
       - ./mosquitto/config:/mosquitto/config
       - ./mosquitto/data:/mosquitto/data
-    # network_mode: host
-    networks:
-     - home
-    ports:
-     - 1883:1883
+    network_mode: host
+    #networks:
+    # - home
+    #ports:
+    # - 1883:1883
 
   zigbee2mqtt:
     container_name: zigbee2mqtt
     image: ghcr.io/koenkk/zigbee2mqtt:latest
     restart: unless-stopped
+    env_file:
+      - /run/secrets/rendered/zigbee2mqtt_environment
     depends_on:
       - mosquitto
     volumes:
       - ./zigbee2mqtt:/app/data
-      - /run/secrets/rendered/zigbee2mqtt_secrets:/app/data/secrets.yaml:ro
     devices:
       - /dev/serial/by-id/usb-Itead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_V2_74d28225dfc2ef118c7fe6b08048b910-if00-port0:/dev/zigbee
     environment:
       - TZ=Europe/Berlin
-    # network_mode: host
-    networks:
-      - home
-    ports:
-      - 8081:8081
+    network_mode: host
+    #networks:
+    #  - home
+    #ports:
+    #  - 8081:8081
 
-  # openthread:
-  #   image: openthread/border-router:latest
-  #   container_name: open_thread_border_router
-  #   restart: unless-stopped
-  #   privileged: true
-  #   network_mode: host
-  #   environment:
-  #     FIREWALL: "0"
-  #     OT_RCP_DEVICE: "spinel+hdlc+uart:///dev/thread?uart-baudrate=460800"
-  #     OT_INFRA_IF: "eth0"
-  #     OT_THREAD_IF: "wpan0"
-  #     OT_REST_LISTEN_ADDR: "0.0.0.0"
-  #     OT_REST_LISTEN_PORT: "8082"
-  #     OT_WEB_LISTEN_ADDR: "0.0.0.0"
-  #     OT_WEB_LISTEN_PORT: "8083"
-  #     OT_LOG_LEVEL: 7
-  #   devices:
-  #     - /dev/serial/by-id/usb-SONOFF_SONOFF_Dongle_Plus_MG24_740d311d88a2ef1197bd8c6661ce3355-if00-port0:/dev/thread
-  #     - /dev/net/tun:/dev/net/tun
-  #   cap_add:
-  #     - NET_ADMIN
-  #   volumes:
-  #     - ./Thread:/data
+  openthread:
+    image: openthread/border-router:latest
+    container_name: open_thread_border_router
+    restart: unless-stopped
+    privileged: true
+    network_mode: host
+    environment:
+      FIREWALL: "0"
+      NAT64: "1"
+      BAUDRATE: "460800"
+      FLOW_CONTROL: "0"
+      AUTOFLASH_FIRMWARE: "0" 
+      OT_RCP_DEVICE: "spinel+hdlc+uart:///dev/thread?uart-baudrate=460800"
+      OT_INFRA_IF: "eth0"
+      OT_THREAD_IF: "wpan0"
+      OT_REST_LISTEN_ADDR: "0.0.0.0"
+      OT_REST_LISTEN_PORT: "8082"
+      OT_WEB_LISTEN_ADDR: "0.0.0.0"
+      OT_WEB_LISTEN_PORT: "8083"
+      OT_LOG_LEVEL: 7
+    devices:
+      - /dev/serial/by-id/usb-SONOFF_SONOFF_Dongle_Plus_MG24_740d311d88a2ef1197bd8c6661ce3355-if00-port0:/dev/thread
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./Thread:/data
+      #- ./Thread/otbr-web:/etc/default/otbr-web:ro
+      #- ./Thread/thread:/var/lib/thread
+    #command: >
+    #  sysctl net.ipv6.conf.all.disable_ipv6 = 0 net.ipv4.conf.all.forwarding = 1 net.ipv6.conf.all.forwarding = 1 net.ipv6.conf.all.accept_ra_rt_info_max_plen = 64 net.ipv6.conf.all.accept_ra = 2
 
-  # matter-server:
-  #   container_name: matter-server
-  #   image: ghcr.io/matter-js/python-matter-server:stable
-  #   depends_on:
-  #     - openthread
-  #   restart: unless-stopped
-  #   network_mode: host
-  #   security_opt:
-  #     - apparmor:unconfined
-  #   volumes:
-  #     - ./matter:/data
-  #     - /run/dbus:/run/dbus:ro
+
+  matter-server:
+    container_name: matter-server
+    image: ghcr.io/matter-js/matterjs-server:latest
+    depends_on:
+      - openthread
+    restart: unless-stopped
+    network_mode: host
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - ./matter:/data
+      - /run/dbus:/run/dbus:ro
+      - /etc/localtime:/etc/localtime:ro
+    command: >
+      --storage-path /data
+      --bluetooth-adapter 0
+      --port 5580
 
 networks:
   home:

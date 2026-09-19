@@ -1,6 +1,6 @@
 services:
   nextcloud:
-    image: nextcloud:31
+    image: nextcloud:34
     container_name: nextcloud
     restart: unless-stopped
     networks:
