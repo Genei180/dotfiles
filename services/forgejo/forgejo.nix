@@ -4,6 +4,11 @@
     2222 # Forgejo SSH
   ];
 
+  # Podman DNATs host port 2222 to Forgejo's container address.  Strict
+  # reverse-path filtering can drop packets after that translation; loose
+  # mode retains source-route validation while permitting the forwarded flow.
+  networking.firewall.checkReversePath = "loose";
+
   sops.secrets.database_password_forgejo = {
     key = "database_password";
     sopsFile = ../../secrets/services/forgejo.yaml;

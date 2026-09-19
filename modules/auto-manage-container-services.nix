@@ -14,8 +14,9 @@ in
 {
     systemd.services."autostart-container-services" = {
       description = "Autostart all Podman Compose services";
-      after = [ "network-online.target" "podman.service" ];
-      wants = [ "network-online.target" "podman.service" ];
+       after = [ "network-online.target" "podman.service" "sops-nix.service" ];
+       requires = [ "sops-nix.service" ];
+       wants = [ "network-online.target" "podman.service" ];
       wantedBy = [ "multi-user.target" ];
       path = [ pkgs.podman pkgs.podman-compose pkgs.coreutils pkgs.bash ];
 
