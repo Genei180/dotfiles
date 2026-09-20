@@ -9,9 +9,9 @@
       8980 # OpenThread Border Router
       8981 # OpenThread Border Router
       5580 # Matter server
+      1883 # MQTT
     ];
     allowedUDPPorts = [
-      1883 # MQTT
       5353 # Multicast DNS for Thread
     ];
   };

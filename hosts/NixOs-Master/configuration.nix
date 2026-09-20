@@ -19,7 +19,6 @@
       ./../../services/blog/blog.nix
       ./../../services/home-assistant/home-assistant.nix
       ./../../services/mealie/mealie.nix
-      ./../../services/minecraft-server/configuration.nix
       ./../../services/minecraft-server/minecraft-server.nix
       ./../../services/nextcloud/nextcloud.nix
       ./../../services/pihole/pihole.nix

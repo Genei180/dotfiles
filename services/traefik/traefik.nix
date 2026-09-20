@@ -1,5 +1,13 @@
 { config, ... }:
 {
+  networking.firewall.allowedTCPPorts = [
+    80 # Traefik HTTP
+    81 # Traefik external HTTP
+    443 # Traefik HTTPS
+    444 # Traefik external HTTPS
+    8080 # Traefik dashboard
+  ];
+
   sops.secrets.jwt_secret.sopsFile = ../../secrets/services/traefik.yaml;
   sops.secrets.session_secret.sopsFile = ../../secrets/services/traefik.yaml;
   sops.secrets.storage_encryption_key.sopsFile = ../../secrets/services/traefik.yaml;
