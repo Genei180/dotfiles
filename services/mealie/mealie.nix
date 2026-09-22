@@ -5,7 +5,12 @@
     sopsFile = ../../secrets/services/mealie.yaml;
   };
 
-  sops.templates.mealie_environment.content = ''
+  sops.templates.mealie_environment = {
+    path = "${config.services.rootlessCompose.secretsDir}/mealie_environment";
+    owner = config.services.rootlessCompose.user;
+    mode = "0400";
+    content = ''
     POSTGRES_PASSWORD=${config.sops.placeholder.database_password_mealie}
-  '';
+    '';
+  };
 }

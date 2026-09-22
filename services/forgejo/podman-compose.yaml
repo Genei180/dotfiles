@@ -11,7 +11,7 @@ services:
       - FORGEJO__database__NAME=forgejo
       - FORGEJO__database__USER=forgejo
     env_file:
-      - /run/secrets/rendered/forgejo_environment
+      - /run/podman-compose-secrets/forgejo_environment
     restart: always
     networks:
       - forgejo
@@ -32,13 +32,13 @@ services:
       - "traefik.http.routers.forgejo.tls.certresolver=le"
 
   db:
-    image: postgres:14
+    image: postgres:15
     restart: always
     environment:
       - POSTGRES_USER=forgejo
       - POSTGRES_DB=forgejo
     env_file:
-      - /run/secrets/rendered/forgejo_environment
+      - /run/podman-compose-secrets/forgejo_environment
     networks:
       - forgejo
     volumes:

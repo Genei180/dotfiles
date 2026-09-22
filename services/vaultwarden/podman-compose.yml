@@ -17,7 +17,7 @@ services:
       # SMTP_PASSWORD: "yourpassword"
       # LOG_LEVEL: "info"
     env_file:
-      - /run/secrets/rendered/vaultwarden_environment
+      - /run/podman-compose-secrets/vaultwarden_environment
     volumes:
       - /mnt/disk/vaultwarden:/data
     labels:
@@ -26,3 +26,9 @@ services:
       - "traefik.http.routers.vault.entrypoints=websecure"
       - "traefik.http.routers.vault.tls=true"
       - "traefik.http.routers.vault.tls.certresolver=le"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

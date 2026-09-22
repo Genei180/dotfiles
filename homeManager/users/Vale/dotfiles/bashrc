@@ -22,6 +22,14 @@ if [[ $- == *i* ]]; then # if shell is Interactive
 	eval $(ssh-agent) > /dev/null
 fi
 
+# Host-specific interactive commands managed by Home Manager.
+if [[ $- == *i* ]] && [[ -d "$HOME/.bashrc.d" ]]; then
+	for bashrc_fragment in "$HOME"/.bashrc.d/*.sh; do
+		[[ -r "$bashrc_fragment" ]] && . "$bashrc_fragment"
+	done
+	unset bashrc_fragment
+fi
+
 ##########################
 # Settings
 ##########################

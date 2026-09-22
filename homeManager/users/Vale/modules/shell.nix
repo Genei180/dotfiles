@@ -42,6 +42,7 @@
   # Home Manager is pretty good at managing dotfiles. The primary way to manage plain files is through 'home.file'.
   home.file = {
     ".bashrc".source = ./../dotfiles/bashrc;
+    ".bashrc.d/.keep".text = "";
     ".config/yazi/yazi.toml".source = ./../dotfiles/yazi.toml;
     ".config/zellij/".source = ./../dotfiles/zellij;
     ".config/helix/".source = ./../dotfiles/helix;

@@ -12,8 +12,6 @@ services:
     volumes:
       - /mnt/disk/nextcloud/html:/var/www/html # HTML, Config , Custom Apps Folder etc...
     environment:
-      - PUID=1000
-      - PGID=1000
       - TZ=Europe/Berlin
       - SIDECAR_CRON=1
       - MYSQL_DATABASE=nextcloud
@@ -21,7 +19,7 @@ services:
       - MYSQL_HOST=nextclouddb
       - REDIS_HOST=redis
     env_file:
-      - /run/secrets/rendered/nextcloud_environment
+      - /run/podman-compose-secrets/nextcloud_environment
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.cloud.rule=Host(`cloud.genei180.de`)"
@@ -52,19 +50,17 @@ services:
     volumes:
       - /mnt/disk/nextcloud/nextclouddb:/var/lib/mysql
     environment:
-      - PUID=1000
-      - PGID=1000
       - TZ=Europe/Berlin
       - MYSQL_RANDOM_ROOT_PASSWORD=true
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
     env_file:
-      - /run/secrets/rendered/nextcloud_environment
+      - /run/podman-compose-secrets/nextcloud_environment
   redis:
     image: redis:alpine
     container_name: redis
     volumes:
-      - /mnt/disk/nextcloud/redis:/data  
+      - /mnt/disk/nextcloud/redis:/data
     networks: 
       - cloud
 

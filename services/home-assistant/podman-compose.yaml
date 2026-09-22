@@ -41,7 +41,7 @@ services:
     image: ghcr.io/koenkk/zigbee2mqtt:latest
     restart: unless-stopped
     env_file:
-      - /run/secrets/rendered/zigbee2mqtt_environment
+      - /run/podman-compose-secrets/zigbee2mqtt_environment
     depends_on:
       - mosquitto
     volumes:

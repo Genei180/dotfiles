@@ -18,7 +18,12 @@
 
   sops.secrets.mqtt_password.sopsFile = ../../secrets/services/home-assistant.yaml;
 
-  sops.templates.zigbee2mqtt_environment.content = ''
+  sops.templates.zigbee2mqtt_environment = {
+    path = "${config.services.rootlessCompose.secretsDir}/zigbee2mqtt_environment";
+    owner = config.services.rootlessCompose.user;
+    mode = "0400";
+    content = ''
     ZIGBEE2MQTT_CONFIG_MQTT_PASSWORD=${config.sops.placeholder.mqtt_password}
-  '';
+    '';
+  };
 }

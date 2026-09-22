@@ -14,8 +14,13 @@
     sopsFile = ../../secrets/services/forgejo.yaml;
   };
 
-  sops.templates.forgejo_environment.content = ''
+  sops.templates.forgejo_environment = {
+    path = "${config.services.rootlessCompose.secretsDir}/forgejo_environment";
+    owner = config.services.rootlessCompose.user;
+    mode = "0400";
+    content = ''
     FORGEJO__database__PASSWD=${config.sops.placeholder.database_password_forgejo}
     POSTGRES_PASSWORD=${config.sops.placeholder.database_password_forgejo}
-  '';
+    '';
+  };
 }

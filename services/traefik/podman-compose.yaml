@@ -43,7 +43,7 @@ services:
       - "traefik.http.middlewares.authelia.forwardauth.authResponseHeaders=Remote-User,Remote-Groups"
     volumes:
       # So that Traefik can listen to the Docker events
-      - /var/run/podman/podman.sock:/var/run/docker.sock
+      - ${XDG_RUNTIME_DIR}/podman/podman.sock:/var/run/docker.sock
       - ./traefik-config:/etc/traefik
     networks:
       - proxy
@@ -65,7 +65,8 @@ services:
       - "traefik.http.middlewares.authelia.forwardauth.trustForwardHeader=true"
       - "traefik.http.middlewares.authelia.forwardauth.authResponseHeaders=Remote-User,Remote-Groups"
     volumes:
-      - /run/secrets/authelia-configuration.yml:/config/configuration.yml:ro
+      - /run/podman-compose-secrets/authelia_configuration.yml:/config/configuration.yml:ro
+      - /run/podman-compose-secrets/authelia_users.yml:/config/users.yml:ro
       - ./authelia/theme:/config/themes
     networks:
       - proxy

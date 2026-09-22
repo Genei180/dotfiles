@@ -34,7 +34,7 @@ services:
       POSTGRES_PORT: 5432
       POSTGRES_DB: mealie
     env_file:
-      - /run/secrets/rendered/mealie_environment
+      - /run/podman-compose-secrets/mealie_environment
 
     labels:
       - "traefik.enable=true"
@@ -55,7 +55,7 @@ services:
     environment:
       POSTGRES_USER: mealie
     env_file:
-      - /run/secrets/rendered/mealie_environment
+      - /run/podman-compose-secrets/mealie_environment
 
 volumes:
   mealie-data:

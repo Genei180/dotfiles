@@ -6,7 +6,7 @@ services:
     container_name: personal-website
     restart: unless-stopped
     env_file:
-      - /run/secrets/rendered/blog_environment
+      - /run/podman-compose-secrets/blog_environment
     networks:
       - proxy
     labels:

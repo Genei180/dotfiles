@@ -39,12 +39,34 @@ their scope because the filename provides the context.
 
 `modules/sops.nix` provides only shared Age/SOPS setup. Service secret
 declarations live beside their Compose manifests as `services/<service>/<service>.nix`.
-Service-specific NixOS settings, such as Minecraft's firewall port, live beside
+Service-specific NixOS settings, such as Services's firewall port, live beside
 the same manifest in `services/<service>/configuration.nix`. Encrypted service
 values remain under `secrets/services/`; this keeps the encrypted data separate
 while the NixOS declaration stays with its consumer. Compose files consume
-rendered runtime files below `/run/secrets/rendered/` through `env_file` or a
-read-only bind mount; plaintext credentials are not stored in Compose files.
+rendered runtime files below `/run/podman-compose-secrets/` through `env_file`
+or a read-only bind mount; plaintext credentials are not stored in Compose
+files. These rendered files are owned by `podman-services` with mode `0400`.
+
+### Rootless Compose ownership model
+
+Compose stacks run as the dedicated `podman-services` account.
+
+```bash
+# Run an arbitrary command as podman-services from the services root.
+services-run podman ps
+services-run podman-compose -f nextcloud/podman-compose.yaml logs --follow
+services-run podman-compose -f traefik/podman-compose.yaml up -d
+
+# Manage every stack configured in services.rootlessCompose.managedStacks.
+services-all-status
+services-all-up
+services-all-down
+services-all-update
+```
+
+SOPS prevents secrets from being committed
+to the public repository and limits normal runtime access to `podman-services`,
+but it cannot hide local secrets from a user who can become root.
 
 ### Reading and editing secrets
 

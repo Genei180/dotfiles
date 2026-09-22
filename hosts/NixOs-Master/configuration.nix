@@ -29,7 +29,7 @@
       ./../../modules/ssh-access.nix
       ./../../modules/locales.nix
       ./../../modules/podman.nix
-      ./../../modules/auto-manage-container-services.nix
+      ./../../modules/rootless-podman-compose.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -43,6 +43,24 @@
     address = "192.168.0.180";
     prefixLength = 24;
   } ];
+
+  services.rootlessCompose = {
+    enable = true;
+    serviceRoot = "/home/vale/dotfiles/services";
+    requiredMounts = [ "/mnt/disk" "/mnt/ssd" ];
+    managedStacks = [
+      "traefik"
+      "nextcloud"
+      "mealie"
+      "blog"
+      "forgejo"
+      "wallabag"
+    ];
+  };
+
+  # The rootless service account traverses the checked-in Compose directory
+  # under Vale's home, but cannot list Vale's home directory or write the repo.
+  users.users.vale.homeMode = "0751";
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
