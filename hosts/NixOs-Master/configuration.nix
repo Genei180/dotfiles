@@ -15,6 +15,13 @@
         sha256 = "179gqv45mby7wxdmrjmk8qqfgxh9316x2l9dkcvmmqrp9i4w5qfs";
       })
       ./../../modules/sops.nix
+      ./../../modules/home-network.nix
+      ./../../modules/default-users.nix
+      ./../../modules/ssh-access.nix
+      ./../../modules/locales.nix
+      ./../../modules/podman.nix
+
+      ./../../modules/rootless-podman-compose.nix
       ./../../services/forgejo/forgejo.nix
       ./../../services/blog/blog.nix
       ./../../services/home-assistant/home-assistant.nix
@@ -24,12 +31,6 @@
       ./../../services/pihole/pihole.nix
       ./../../services/traefik/traefik.nix
       ./../../services/vaultwarden/vaultwarden.nix
-      ./../../modules/home-network.nix
-      ./../../modules/default-users.nix
-      ./../../modules/ssh-access.nix
-      ./../../modules/locales.nix
-      ./../../modules/podman.nix
-      ./../../modules/rootless-podman-compose.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

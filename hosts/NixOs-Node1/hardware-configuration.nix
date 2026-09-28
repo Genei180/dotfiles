@@ -26,11 +26,11 @@
    ];
   };
 
-  fileSystems."/mnt/raid1_backup" = {
-    device = "/dev/disk/by-uuid/3284-E8C7";
+  fileSystems."/mnt/disk_backup" = {
+    device = "/dev/disk/by-uuid/6acf2c58-904c-4485-8be8-bc4c15df9d4f";
     fsType = "ext4";
     neededForBoot = false;
-    options = [ "nofail" ];
+    options = [ "nofail" "x-systemd.automount" ];
   };
 
   swapDevices = [ ];

@@ -69,7 +69,6 @@
   # https://github.com/NixOS/nixpkgs/issues/226365
   # networking.firewall.interfaces."podman+".allowedUDPPorts = [ 53 25565 ];  
 
-
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
@@ -89,6 +88,44 @@
     enable = true;
     settings.PermitRootLogin = "yes";
     settings.PasswordAuthentication = false;
+  };
+
+  systemd.services.master-backup-sync = {
+    description = "Mirror NixOs-Master data disk to the local backup disk";
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+    unitConfig.RequiresMountsFor = [ "/mnt/disk_backup" ];
+    path = [ pkgs.openssh pkgs.rsync ];
+
+    serviceConfig = {
+      Type = "oneshot";
+    };
+
+    script = ''
+      rsync \
+        --archive \
+        --hard-links \
+        --acls \
+        --xattrs \
+        --numeric-ids \
+        --delete-delay \
+        --partial \
+        --human-readable \
+        --info=stats2 \
+        --protect-args \
+        -e 'ssh -i /root/.ssh/nixos_id_rsa -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes' \
+      root@192.168.0.180:/mnt/disk/ \
+      /mnt/disk_backup/
+    '';
+  };
+
+  systemd.timers.master-backup-sync = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "Sun *-*-* 03:30:00";
+      Persistent = true;
+      RandomizedDelaySec = "15m";
+    };
   };
 
   # Or disable the firewall altogether.
