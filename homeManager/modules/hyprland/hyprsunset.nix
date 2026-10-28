@@ -5,26 +5,10 @@
     hyprsunset
   ];
 
-  wayland.windowManager.hyprland.settings.exec-once = [ "hyprsunset --temperature 3500" ];
-
+  # Keep exactly one long-running instance. The Home Assistant PC controller
+  # changes its filter at runtime through `hyprctl hyprsunset`.
   services.hyprsunset = {
     enable = true;
     package = pkgs.hyprsunset;
-    settings = {
-      sunrise = {
-        calendar = "*-*-* 05:00:00";
-        requests = [
-          "temperature 6500"
-          # [ "gamma 100" ]
-        ];
-      };
-      sunset = {
-        calendar = "*-*-* 20:00:00";
-        requests = [
-          "temperature 3000"
-          # [ "gamma 50" ]
-        ];
-      };
-    };
   };
 }

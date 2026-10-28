@@ -4,9 +4,10 @@
   ...
 }: let
 in {
-    imports = [ 
+    imports = [
       ./../modules/ui.nix
       ./../modules/shell.nix
+      ./../../../modules/home-assistant-pc-control.nix
     ];
 
     wayland.windowManager.hyprland = {

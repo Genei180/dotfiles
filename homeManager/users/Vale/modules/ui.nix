@@ -16,6 +16,9 @@
 
       # Cline
       saoudrizwan.claude-dev
+
+      # Rust
+      rust-lang.rust-analyzer
     ];
   };
 
