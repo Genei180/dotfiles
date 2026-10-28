@@ -5,6 +5,14 @@
 
 { config, lib, pkgs, ... }:
 
+let
+  rootlessStorageConf = graphroot: pkgs.writeText "storage.conf" ''
+    [storage]
+    driver = "overlay"
+    graphroot = "${graphroot}"
+  '';
+in
+
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -12,7 +20,7 @@
       # inputs.home-manager.nixosModules.default
       (fetchTarball {
         url = "https://github.com/nix-community/nixos-vscode-server/tarball/master";
-        sha256 = "179gqv45mby7wxdmrjmk8qqfgxh9316x2l9dkcvmmqrp9i4w5qfs";
+        sha256 = "1d4gjwr0pr1s91rs9537sjxi8qd4474g0fmq8vsrkpxkpx3mdl6x";
       })
       ./../../modules/sops.nix
       ./../../modules/home-network.nix
@@ -25,6 +33,7 @@
       ./../../services/forgejo/forgejo.nix
       ./../../services/blog/blog.nix
       ./../../services/home-assistant/home-assistant.nix
+       ./../../services/immich/immich.nix
       ./../../services/mealie/mealie.nix
       ./../../services/minecraft-server/minecraft-server.nix
       ./../../services/nextcloud/nextcloud.nix
@@ -52,6 +61,7 @@
     managedStacks = [
       "traefik"
       "nextcloud"
+       "immich"
       "mealie"
       "blog"
       "forgejo"
