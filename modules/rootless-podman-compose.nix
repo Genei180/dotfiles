@@ -124,6 +124,7 @@ in
 
       for secret in \
         ${cfg.secretsDir}/nextcloud_environment \
+         ${cfg.secretsDir}/immich_environment \
         ${cfg.secretsDir}/mealie_environment \
         ${cfg.secretsDir}/zigbee2mqtt_environment \
         ${cfg.secretsDir}/blog_environment \

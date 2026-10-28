@@ -99,7 +99,7 @@ their scope because the filename provides the context.
 | `secrets/wallhaven.yaml` | Wallhaven API key | `homeManager/users/Vale/home.nix` |
 | `secrets/services/blog.yaml` | Blog SMTP configuration | Blog Compose stack |
 | `secrets/services/home-assistant.yaml` | Zigbee2MQTT MQTT password | `services/home-assistant/home-assistant.nix` |
-| `secrets/services/{forgejo,mealie}.yaml` | Service database passwords | Corresponding service `<service>.nix` module |
+| `secrets/services/{forgejo,immich,mealie}.yaml` | Service database passwords | Corresponding service `<service>.nix` module |
 | `secrets/services/nextcloud.yaml` | Nextcloud database and Collabora passwords | `services/nextcloud/nextcloud.nix` |
 | `secrets/services/{pihole,minecraft,vaultwarden}.yaml` | Pi-hole web password, Minecraft RCON password, Vaultwarden admin token | Corresponding service `<service>.nix` module |
 | `secrets/services/traefik.yaml` | Authelia JWT, session, and storage-encryption keys | `services/traefik/traefik.nix` |
