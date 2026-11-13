@@ -1,16 +1,76 @@
 # dotfiles
 
-What are Dotfiles.
+This repository is the source of truth for my NixOS machines, user environment,
+self-hosted services, and encrypted secrets. Nix describes the desired system
+declaratively, while Git records every change. Together, they make the setup
+reproducible: the same pinned configuration can be built, rebuilt, or redeployed
+on another compatible system without manually repeating installation steps.
 
-How i Manage and use them (Central Repo)
+The configuration is split into small, reusable modules instead of being tied to
+one machine. Shared modules can be imported by multiple hosts, swapped between
+systems, or copied and adapted by other users. This makes the repository easier
+to maintain, share, review, recover after a reinstall, and extend as new
+machines or services are added.
 
-What this is for:
-- Hosts
-- Services (Transfearable Seperation)
-- User Managment
+## At a glance
 
+- **Hosts** — machine-specific NixOS configurations in `hosts/`.
+- **User environment** — shared and user-specific Home Manager configuration in
+  `homeManager/`.
+- **Reusable configuration** — NixOS modules shared between machines in
+  `modules/`.
+- **Services** — self-hosted service definitions and Compose-related files in
+  `services/`.
+- **Secrets** — credentials and private configuration encrypted with SOPS and
+  Age in `secrets/`.
 
-- Secrets Managment
+## What are dotfiles?
+
+Dotfiles are configuration files that personalize a system or application. The
+name comes from traditional Unix configuration files whose names begin with a
+dot, such as `.bashrc`, `.gitconfig`, and `.config/`. In practice, “dotfiles”
+often also includes configuration that does not begin with a dot: editor
+settings, shell tools, window-manager settings, system configuration, and
+service definitions.
+
+Keeping these files in version control makes a setup repeatable and easier to
+maintain. Changes have history, can be reviewed before they are applied, and can
+be reused when setting up a new machine or recovering an existing one.
+
+## How this repository manages dotfiles
+
+This is a central configuration repository rather than a collection of manually
+copied files. Nix Flakes describe the available machines, NixOS configures each
+host, and Home Manager configures the user environment. Shared settings live in
+modules and are imported where needed; machine-specific settings stay with the
+relevant host.
+
+The usual workflow is:
+
+1. Edit the configuration in this repository.
+2. Review the change with Git.
+3. Apply the configuration for the current hostname:
+
+   ```bash
+   make switch
+   ```
+
+   This runs `nixos-rebuild switch --flake .#<hostname>`, so the machine's
+   hostname must match a configuration exported by `flake.nix`. A specific host
+   can also be selected directly:
+
+   ```bash
+   sudo nixos-rebuild switch --flake .#dev
+   ```
+
+4. Commit working changes so the same configuration is available on another
+   machine or after a reinstall.
+
+This layout separates host configuration, user configuration, services, and
+secrets while keeping them discoverable in one repository. It is useful for
+reproducing a workstation or server, sharing common configuration across
+machines, deploying consistent user settings, and safely tracking encrypted
+service credentials alongside the configuration that consumes them.
 
 ## Secrets
 
@@ -139,13 +199,3 @@ find secrets -type f -name '*.yaml' -print0 | xargs -0 -n1 sops updatekeys
 Do not remove the current recipient until the new user/machine can decrypt a
 test file. Each deployed NixOS host also needs its configured private identity
 available through `/etc/ssh/SOPS_SSH_SECRET` before it can activate secrets.
-
-
-- Screenshots
-
-
-
-Inspired by:
-https://gitlab.com/Zaney/zaneyos/-/tree/main?ref_type=heads
-
-Got me Started on Seperation
