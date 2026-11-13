@@ -1,16 +1,23 @@
 # dotfiles
 
-This repository is the source of truth for my NixOS machines, user environment,
-self-hosted services, and encrypted secrets. Nix describes the desired system
-declaratively, while Git records every change. Together, they make the setup
-reproducible: the same pinned configuration can be built, rebuilt, or redeployed
-on another compatible system without manually repeating installation steps.
+These are my personal NixOS dotfiles: the configuration I use for my machines,
+user environment, self-hosted services, and encrypted secrets. I keep it all in
+one place so I can rebuild or redeploy my setup without having to remember every
+manual installation step.
 
-The configuration is split into small, reusable modules instead of being tied to
-one machine. Shared modules can be imported by multiple hosts, swapped between
-systems, or copied and adapted by other users. This makes the repository easier
-to maintain, share, review, recover after a reinstall, and extend as new
-machines or services are added.
+Nix describes the desired system declaratively and Git keeps the history. That
+makes the setup reproducible: the same pinned configuration can be rebuilt on a
+fresh or compatible system. The configuration is split into smaller modules, so
+shared pieces can be reused across hosts, exchanged, or copied and adapted for
+another setup.
+
+## A note on contributions
+
+Feel free to look around, borrow ideas, open issues, or send pull requests—tips
+and improvements are always appreciated. That said, this is first and foremost
+my personal configuration, built around my own machines and workflow. I may not
+merge a contribution even when it is good, simply because it does not fit what I
+need here. If it helps you, I encourage you to fork it and make it your own.
 
 ## At a glance
 
