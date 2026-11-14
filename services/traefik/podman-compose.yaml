@@ -45,6 +45,7 @@ services:
       # So that Traefik can listen to the Docker events
       - ${XDG_RUNTIME_DIR}/podman/podman.sock:/var/run/docker.sock
       - ./traefik-config:/etc/traefik
+      - /mnt/disk/traefik/letsencrypt:/etc/traefik/letsencrypt
     networks:
       - proxy
 
@@ -67,7 +68,7 @@ services:
     volumes:
       - /run/podman-compose-secrets/authelia_configuration.yml:/config/configuration.yml:ro
       - /run/podman-compose-secrets/authelia_users.yml:/config/users.yml:ro
-      - ./authelia/theme:/config/themes
+      - /mnt/disk/authelia/config:/config
     networks:
       - proxy
 

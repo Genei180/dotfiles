@@ -16,6 +16,18 @@
     ];
   };
 
+  # Required for Home Assistant to commission Matter-over-Thread devices via hci0.
+  hardware.bluetooth.enable = true;
+
+  # OTBR routes IPv6 traffic between the infrastructure LAN (eth0) and the
+  # Thread interface (wpan0). Keep accepting LAN router advertisements even
+  # though this host also forwards IPv6 packets.
+  boot.kernel.sysctl = {
+    "net.ipv6.conf.all.forwarding" = 1;
+    "net.ipv6.conf.default.forwarding" = 1;
+    "net.ipv6.conf.eth0.accept_ra" = 2;
+  };
+
   sops.secrets.mqtt_password.sopsFile = ../../secrets/services/home-assistant.yaml;
 
   sops.templates.zigbee2mqtt_environment = {

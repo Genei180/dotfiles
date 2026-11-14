@@ -20,7 +20,7 @@ in
       # inputs.home-manager.nixosModules.default
       (fetchTarball {
         url = "https://github.com/nix-community/nixos-vscode-server/tarball/master";
-        sha256 = "1d4gjwr0pr1s91rs9537sjxi8qd4474g0fmq8vsrkpxkpx3mdl6x";
+        sha256 = "1z4ssjbv39pr28qzcy9k6j9ycvgxxzdvd7xvyvcsblz9hnws745w";
       })
       ./../../modules/sops.nix
       ./../../modules/home-network.nix
@@ -44,10 +44,10 @@ in
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  #hardware.bluetooth.enable = false;
-  networking.networkmanager.enable = true;
-
   # Network config
+  networking.networkmanager.enable = true;
+  # Matter commissioning uses the host's hci0 adapter through BlueZ/DBus.
+  hardware.bluetooth.enable = true;
   networking.hostName = "NixOs-Master"; # Define your hostname.
   networking.interfaces.eth0.ipv4.addresses = [ {
     address = "192.168.0.180";
@@ -61,7 +61,7 @@ in
     managedStacks = [
       "traefik"
       "nextcloud"
-       "immich"
+      "immich"
       "mealie"
       "blog"
       "forgejo"

@@ -28,8 +28,8 @@ services:
     image: eclipse-mosquitto:latest
     restart: unless-stopped
     volumes:
-      - ./mosquitto/config:/mosquitto/config
-      - ./mosquitto/data:/mosquitto/data
+      - /mnt/disk/home-assistant/mosquitto/config:/mosquitto/config
+      - /mnt/disk/home-assistant/mosquitto/data:/mosquitto/data
     network_mode: host
     #networks:
     # - home
@@ -45,7 +45,7 @@ services:
     depends_on:
       - mosquitto
     volumes:
-      - ./zigbee2mqtt:/app/data
+      - /mnt/disk/home-assistant/zigbee2mqtt:/app/data
     devices:
       - /dev/serial/by-id/usb-Itead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_V2_74d28225dfc2ef118c7fe6b08048b910-if00-port0:/dev/zigbee
     environment:
@@ -82,7 +82,7 @@ services:
     cap_add:
       - NET_ADMIN
     volumes:
-      - ./Thread:/data
+      - /mnt/disk/home-assistant/thread:/data
       #- ./Thread/otbr-web:/etc/default/otbr-web:ro
       #- ./Thread/thread:/var/lib/thread
     #command: >
@@ -99,7 +99,7 @@ services:
     security_opt:
       - apparmor:unconfined
     volumes:
-      - ./matter:/data
+      - /mnt/disk/home-assistant/matter:/data
       - /run/dbus:/run/dbus:ro
       - /etc/localtime:/etc/localtime:ro
     command: >
