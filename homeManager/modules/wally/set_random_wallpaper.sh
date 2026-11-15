@@ -1,20 +1,53 @@
 #!/usr/bin/env bash
 # Sets a Random Wallpaper and applies the corresponding Wallust theme
-# TODO: Split Logic for Selecting Image and for Setting Imagecls
+# TODO: Split Logic for Selecting Image and for Setting Image
 
 set -euo pipefail
 
 # ===== Configuration via Environment Variables =====
 WALLPAPER_DIR="${WALLPAPER_DIR:-$HOME/Nextcloud/ValesCloud/Wallpapers}"
 ALLOWED_TAGS="${ALLOWED_TAGS:-sfw}"
+NSFW_TAGS="${NSFW_TAGS:-nsfw}"
+SAFE_WIFI_SSIDS_JSON="${SAFE_WIFI_SSIDS_JSON:-[]}"
 
 # ===== Check dependencies =====
-for cmd in tmsu shuf realpath; do
+for cmd in tmsu shuf realpath jq nmcli; do
     if ! command -v "$cmd" &>/dev/null; then
         echo "Error: $cmd is required but not installed."
         exit 1
     fi
 done
+
+# NSFW wallpapers are opt-in: only an explicitly configured, currently active
+# Wi-Fi SSID enables them. NetworkManager marks the active access point with `*`
+# in `nmcli device wifi` output, so Ethernet, VPN-only, disconnected, and unknown
+# network states all stay on the safe query.
+is_safe_wifi() {
+    local access_point ssid
+
+    while IFS= read -r access_point; do
+        [[ "$access_point" == \*:* ]] || continue
+        ssid="${access_point#\*:}"
+
+        if [[ -n "$ssid" ]] && jq -e --arg ssid "$ssid" 'index($ssid) != null' \
+            <<<"$SAFE_WIFI_SSIDS_JSON" >/dev/null; then
+            return 0
+        fi
+    done < <(
+        nmcli --terse --escape no --fields IN-USE,SSID device wifi 2>/dev/null \
+            || true
+    )
+
+    return 1
+}
+
+if is_safe_wifi; then
+    ALLOWED_TAGS="($ALLOWED_TAGS) or ($NSFW_TAGS)"
+    echo "Safe Wi-Fi detected; NSFW wallpapers are eligible."
+else
+    ALLOWED_TAGS="($ALLOWED_TAGS) and not ($NSFW_TAGS)"
+    echo "No safe Wi-Fi detected; NSFW wallpapers are excluded."
+fi
 
 # ===== Pick a Random Wallpaper =====
 cd "$WALLPAPER_DIR" || { echo "Directory $WALLPAPER_DIR does not exist"; exit 1; }

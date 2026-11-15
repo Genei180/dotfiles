@@ -8,6 +8,14 @@
     8080 # Traefik dashboard
   ];
 
+  # Rootless container UID/GID 0 maps to the rootless service account's real
+  # host UID/GID. Keep these existing persistent directories writable without
+  # removing ACME certificates or Authelia's SQLite state.
+  systemd.tmpfiles.rules = [
+    "d /mnt/disk/traefik/letsencrypt 0700 ${config.services.rootlessCompose.user} users -"
+    "d /mnt/disk/authelia/config 0755 ${config.services.rootlessCompose.user} users -"
+  ];
+
   sops.secrets.jwt_secret.sopsFile = ../../secrets/services/traefik.yaml;
   sops.secrets.session_secret.sopsFile = ../../secrets/services/traefik.yaml;
   sops.secrets.storage_encryption_key.sopsFile = ../../secrets/services/traefik.yaml;
@@ -43,7 +51,7 @@
 
       authentication_backend:
         file:
-          path: /config/users.yml
+          path: /secrets/users.yml
 
       access_control:
         default_policy: deny
@@ -75,7 +83,8 @@
     unitConfig.ConditionUser = config.services.rootlessCompose.user;
     after = [ "podman.socket" ];
     requires = [ "podman.socket" ];
-    path = [ pkgs.podman ];
+    # Network creation needs newuidmap/newgidmap for rootless namespaces.
+    path = [ pkgs.podman pkgs.shadow ];
 
     serviceConfig.Type = "oneshot";
     script = ''

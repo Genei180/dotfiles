@@ -103,7 +103,9 @@ in
     wantedBy = [ "default.target" ];
     after = [ "podman.socket" "podman-proxy-network.service" ];
     requires = [ "podman.socket" "podman-proxy-network.service" ];
-    path = [ pkgs.podman pkgs.podman-compose pkgs.coreutils pkgs.bash ];
+    # Podman needs newuidmap/newgidmap from shadow for this rootless service
+    # account's subordinate UID/GID ranges.
+    path = [ pkgs.podman pkgs.podman-compose pkgs.shadow pkgs.coreutils pkgs.bash ];
 
     serviceConfig = {
       Type = "oneshot";
@@ -156,7 +158,7 @@ in
     };
     after = [ "podman-compose-stacks.service" ];
     requires = [ "podman-compose-stacks.service" ];
-    path = [ pkgs.podman pkgs.podman-compose pkgs.coreutils pkgs.bash ];
+    path = [ pkgs.podman pkgs.podman-compose pkgs.shadow pkgs.coreutils pkgs.bash ];
 
     serviceConfig = {
       Type = "oneshot";
@@ -175,7 +177,7 @@ in
       RequiresMountsFor = [ cfg.serviceRoot ] ++ cfg.requiredMounts;
     };
     after = [ "podman-compose-stacks.service" ];
-    path = [ pkgs.podman pkgs.podman-compose pkgs.coreutils pkgs.bash ];
+    path = [ pkgs.podman pkgs.podman-compose pkgs.shadow pkgs.coreutils pkgs.bash ];
 
     serviceConfig = {
       Type = "oneshot";

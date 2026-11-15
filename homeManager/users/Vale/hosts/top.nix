@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   pkgs,
   ...
 }: let
@@ -34,7 +35,9 @@ in {
     };
 
     set_wallpaper = {
-      allowedTags = "sfw or sketchy";
+      allowedTags = "sfw";
+      nsfwTags = "sketchy";
+      safeWifiSsids = [ osConfig.home.network ];
     };
 
 }

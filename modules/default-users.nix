@@ -21,7 +21,7 @@
     isNormalUser = true;
     description = "Vale";
     initialPassword = "0815";
-    extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel" "networkmanager" ];
   };
 
   systemd.services.sops-authorized-keys = {
