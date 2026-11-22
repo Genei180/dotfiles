@@ -14,8 +14,17 @@
 
   boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "usb_storage" "usbhid" "sd_mod" "rtsx_pci_sdmmc" ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-amd" ];
-  boot.extraModulePackages = [ ];
+
+  # RTL8822CE Wi-Fi requires redistributable firmware from linux-firmware.
+  # Load its kernel driver during boot so NetworkManager always sees wlo1.
+  hardware.enableRedistributableFirmware = true;
+  boot.kernelModules = [ "kvm-amd" "rtw88_8822ce" ];
+
+  # Disable Touchpad going into deepsleep and reseting and fall back to basic PS/2 
+  boot.kernelParams = [
+    "i8042.nopnp=1"
+    "pci=nocrs"
+  ];
 
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/1ad29ade-89b2-42b4-9f3e-506b1722d0cb";

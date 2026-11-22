@@ -1,1 +1,16 @@
 services/photo-prism/**/*
+
+# Host-generated service state; it must not be committed with the declarative configuration.
+services/home-assistant/Thread/
+services/home-assistant/matter/
+services/home-assistant/mosquitto/
+services/home-assistant/zigbee2mqtt/
+services/traefik/authelia/
+services/traefik/traefik-config/letsencrypt/
+
+# Forgejo Runner registration and optional environment file contain host-local credentials.
+services/forgejo/runner/.runner
+services/forgejo/runner/.env
+
+# Locally retained snapshots of remote-host differences.
+.remote-review/
