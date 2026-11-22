@@ -22,6 +22,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nixos-raspberrypi = {
+      url = "github:nvmd/nixos-raspberrypi/main";
+    };
+
     # For Jetson
     jetpack.url = "github:anduril/jetpack-nixos/master"; # Add this line
     jetpack.inputs.nixpkgs.follows = "nixpkgs";
@@ -119,8 +123,18 @@
       chongus = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
-	        ./hosts/chongus/configuration.nix
-          inputs.home-manager.nixosModules.default
+          sops-nix.nixosModules.sops
+          ./hosts/chongus/configuration.nix
+          inputs.home-manager.nixosModules.home-manager
+          {
+            home-manager.extraSpecialArgs = {
+              inherit inputs;
+            };
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.vale = import ./homeManager/users/Vale/home.nix;
+            home-manager.backupFileExtension = "backup";
+          }
         ];
       };
 
@@ -138,6 +152,28 @@
         modules = [
           ./hosts/ripper/configuration.nix
           inputs.home-manager.nixosModules.default
+        ];
+      };
+
+      tvos = inputs.nixos-raspberrypi.lib.nixosSystem {
+        system = "aarch64-linux";
+        specialArgs = { inherit inputs; };
+
+        modules = [
+          sops-nix.nixosModules.sops
+          ./hosts/tvos/configuration.nix
+          ./hosts/tvos/hardware-configuration.nix
+
+          inputs.home-manager.nixosModules.home-manager
+          {
+            home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.backupFileExtension = "backup";
+            home-manager.users.vale.imports = [
+              ./homeManager/users/Vale/hosts/tvos.nix
+            ];
+          }
         ];
       };
     };

@@ -1,6 +1,8 @@
 { ... }:
 
 {
+  boot.loader.raspberry-pi.bootloader = "kernel";
+
   fileSystems."/" = {
     device = "/dev/disk/by-label/NIXOS_SD";
     fsType = "ext4";
@@ -16,4 +18,5 @@
       "x-system.idle-timeout=1min"
     ];
   };
+
 }
