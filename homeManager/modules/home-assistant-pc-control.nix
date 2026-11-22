@@ -51,7 +51,7 @@ let
 
       mqtt_publish() {
         mosquitto_pub \
-          --host ${lib.escapeShellArg mqhttps://de.wikipedia.org/wiki/Russells_Teekannehyprc  ttBrokerHost} \
+          --host ${lib.escapeShellArg mqttBrokerHost} \
           --port ${lib.escapeShellArg mqttPort} \
           -o "$mqtt_config" \
           --retain \

@@ -26,6 +26,12 @@
     "net.ipv6.conf.all.forwarding" = 1;
     "net.ipv6.conf.default.forwarding" = 1;
     "net.ipv6.conf.eth0.accept_ra" = 2;
+
+    # Keep UDP conntrack entries alive longer than Matter ICD devices' 15-minute
+    # idle/check-in interval. This applies to the host-networked Matter stack;
+    # it avoids valid Matter-over-Thread UDP flows being pruned between check-ins.
+    # See https://github.com/home-assistant/core/issues/162230
+    "net.netfilter.nf_conntrack_udp_timeout_stream" = 1200;
   };
 
   sops.secrets.mqtt_password.sopsFile = ../../secrets/services/home-assistant.yaml;

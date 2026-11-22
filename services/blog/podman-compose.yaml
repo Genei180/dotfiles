@@ -2,7 +2,7 @@ version: "3.8"
 
 services:
   blog:
-    image: genei180-website
+    image: git.genei180.de/genei180/genei180-website:latest
     container_name: personal-website
     restart: unless-stopped
     env_file:

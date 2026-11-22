@@ -3,6 +3,7 @@
   environment.systemPackages = with pkgs; [
     sops
     age
+    ssh-to-age
   ];
 
   # Each target must have an age identity capable of decrypting its SOPS files.
