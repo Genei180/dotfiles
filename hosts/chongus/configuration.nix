@@ -8,6 +8,13 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./../../modules/sops.nix
+      ./../../modules/default-users.nix
+      ./../../modules/home-network.nix
+      ./../../modules/locales.nix
+      ./../../modules/podman.nix
+      ./../../modules/plasma-display-manager.nix
+      ./../../modules/auto-maintainance.nix
     ];
 
   # Bootloader.
@@ -19,8 +26,6 @@
     address = "192.168.0.182";
     prefixLength = 24;
   } ];
-  networking.nameservers = [ "1.1.1.1" "8.8.8.8" ];
-  networking.defaultGateway = "192.168.0.1";
  
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -34,31 +39,9 @@
   networking.networkmanager.enable = true;
   networking.interfaces.eth0.wakeOnLan.enable = true;
 
-  # Set your time zone.
-  time.timeZone = "Europe/Berlin";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "de_DE.UTF-8";
-    LC_IDENTIFICATION = "de_DE.UTF-8";
-    LC_MEASUREMENT = "de_DE.UTF-8";
-    LC_MONETARY = "de_DE.UTF-8";
-    LC_NAME = "de_DE.UTF-8";
-    LC_NUMERIC = "de_DE.UTF-8";
-    LC_PAPER = "de_DE.UTF-8";
-    LC_TELEPHONE = "de_DE.UTF-8";
-    LC_TIME = "de_DE.UTF-8";
-  };
-
   # Enable the X11 windowing system.
   # You can disable this if you're only using the Wayland session.
   services.xserver.enable = true;
-
-  # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -68,9 +51,6 @@
 
   services.xrdp.enable = true;
   services.xrdp.defaultWindowManager = "plasma";
-
-  # Configure console keymap
-  console.keyMap = "de";
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -94,35 +74,6 @@
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
-  
-  
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.vale = {
-    isNormalUser = true;
-    description = "Vale";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [
-      kdePackages.kate
-    #  thunderbird
-    ];
-  };
-
-  # Enable common container config files in /etc/containers
-  #virtualisation.podman.enable = true
-  virtualisation = {
-    podman = {
-      enable = true;
-      # Create a `docker` alias for podman, to use it as a drop-in replacement
-      dockerCompat = true;
-      # Required for containers under podman-compose to be able to talk to each other.
-      defaultNetwork.settings.dns_enabled = true;      
-    };
-  };
-
-  # Enable container name DNS for non-default Podman networks.
-  # https://github.com/NixOS/nixpkgs/issues/226365
-  networking.firewall.interfaces."podman+".allowedUDPPorts = [ 53 25565 ];
 
   # Enable automatic login for the user.
   services.displayManager.autoLogin.enable = true;
@@ -145,19 +96,8 @@
     rocmPackages.rocm-runtime
     rocmPackages.rocm-smi
     rocmPackages.clr
-    podman
-    podman-compose
+    kdePackages.kate
   ];
-
-  xdg = {
-    portal = {
-      enable = true;
-      extraPortals = with pkgs; [xdg-desktop-portal-gtk];
-      config = {
-        common.default = ["gtk"];
-      };
-    };
-  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
