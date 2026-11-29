@@ -36,6 +36,7 @@ in
        ./../../services/immich/immich.nix
       ./../../services/mealie/mealie.nix
       ./../../services/minecraft-server/minecraft-server.nix
+      ./../../services/matrix/matrix.nix
       ./../../services/nextcloud/nextcloud.nix
       ./../../services/pihole/pihole.nix
       ./../../services/traefik/traefik.nix
@@ -54,6 +55,11 @@ in
     prefixLength = 24;
   } ];
 
+  boot.kernel.sysctl = {
+    # Permit rootless Traefik to publish the standard HTTP and HTTPS ports.
+    "net.ipv4.ip_unprivileged_port_start" = 80;
+  };
+
   services.rootlessCompose = {
     enable = true;
     serviceRoot = "/home/vale/dotfiles/services";
@@ -63,6 +69,7 @@ in
       "nextcloud"
       "immich"
       "mealie"
+      "matrix"
       "blog"
       "forgejo"
       "wallabag"

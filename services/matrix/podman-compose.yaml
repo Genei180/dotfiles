@@ -1,0 +1,56 @@
+services:
+  continuwuity:
+    # Official Continuwuity stable release image; multi-arch manifest includes linux/arm64.
+    image: forgejo.ellis.link/continuwuation/continuwuity:v26.7.2
+    container_name: continuwuity
+    restart: unless-stopped
+    volumes:
+      - /mnt/disk/matrix/continuwuity:/var/lib/continuwuity:U
+      - /run/podman-compose-secrets/continuwuity.toml:/etc/continuwuity.toml:ro
+    environment:
+      CONTINUWUITY_CONFIG: /etc/continuwuity.toml
+    networks:
+      - matrix
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.continuwuity.loadbalancer.server.port=8008"
+      # The base-domain well-known paths delegate short @user:genei180.de IDs
+      # to matrix.genei180.de; federation and clients both use HTTPS/443.
+      - "traefik.http.routers.continuwuity.rule=Host(`matrix.genei180.de`) || (Host(`genei180.de`) && PathPrefix(`/.well-known/matrix`))"
+      - "traefik.http.routers.continuwuity.entrypoints=websecure"
+      - "traefik.http.routers.continuwuity.tls=true"
+      - "traefik.http.routers.continuwuity.tls.certresolver=le"
+
+  mautrix-whatsapp:
+    # Official Mautrix WhatsApp stable release image; multi-arch manifest includes linux/arm64.
+    image: dock.mau.dev/mautrix/whatsapp:v0.2611.0
+    container_name: mautrix-whatsapp
+    restart: unless-stopped
+    depends_on:
+      - continuwuity
+    volumes:
+      - /mnt/disk/matrix/mautrix-whatsapp:/data:U
+      # mautrix-whatsapp replaces config.yaml atomically when it generates its
+      # encryption pickle key. Keep the SOPS-rendered file immutable and seed
+      # a writable, persistent /data/config.yaml from it on first startup.
+      - /run/podman-compose-secrets/mautrix-whatsapp-config.yaml:/config-template.yaml:ro
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        if [ ! -f /data/config.yaml ]; then
+          cp /config-template.yaml /data/config.yaml
+          chmod 0600 /data/config.yaml
+        fi
+        exec /docker-run.sh
+    environment:
+      UID: "0"
+      GID: "0"
+    networks:
+      - matrix
+
+networks:
+  matrix:
+    name: matrix
+  proxy:
+    external: true
