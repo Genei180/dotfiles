@@ -111,6 +111,9 @@ in
       Type = "oneshot";
       RemainAfterExit = true;
       WorkingDirectory = cfg.serviceRoot;
+      # A bad image pull or Compose dependency must fail visibly rather than
+      # blocking every NixOS activation indefinitely.
+      TimeoutStartSec = "5min";
     };
 
     script = ''
@@ -128,6 +131,8 @@ in
         ${cfg.secretsDir}/nextcloud_environment \
          ${cfg.secretsDir}/immich_environment \
         ${cfg.secretsDir}/mealie_environment \
+         ${cfg.secretsDir}/continuwuity.toml \
+         ${cfg.secretsDir}/mautrix-whatsapp-config.yaml \
         ${cfg.secretsDir}/zigbee2mqtt_environment \
         ${cfg.secretsDir}/blog_environment \
         ${cfg.secretsDir}/forgejo_environment \
