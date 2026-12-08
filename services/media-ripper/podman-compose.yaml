@@ -1,0 +1,35 @@
+name: media-ripper
+
+services:
+  jellyfin:
+    image: docker.io/jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    ports:
+      - "8096:8096"
+    environment:
+      TZ: Europe/Berlin
+    volumes:
+      - ${MEDIA_ROOT}/jellyfin/config:/config
+      - ${MEDIA_ROOT}/jellyfin/cache:/cache
+      - ${MEDIA_ROOT}/movies:/media/movies:ro
+      - ${MEDIA_ROOT}/tv:/media/tv:ro
+
+  arm:
+    image: docker.io/automaticrippingmachine/automatic-ripping-machine:latest
+    container_name: automatic-ripping-machine
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: Europe/Berlin
+      ARM_UID: ${ARM_UID}
+      ARM_GID: ${ARM_GID}
+    devices:
+      - ${OPTICAL_DRIVE}:/dev/sr0
+    volumes:
+      - ${MEDIA_ROOT}/arm/home:/home/arm
+      - ${MEDIA_ROOT}:/home/arm/media
+      - ${MEDIA_ROOT}/arm/config:/etc/arm/config
+      - /etc/localtime:/etc/localtime:ro
