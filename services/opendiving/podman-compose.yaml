@@ -1,0 +1,137 @@
+name: opendiving
+
+x-api-environment: &api-environment
+  POSTGRES_SERVER: db
+  POSTGRES_PORT: 5432
+  POSTGRES_USER: opendiving
+  POSTGRES_DB: opendiving
+  REDIS_CACHE_HOST: redis
+  REDIS_CACHE_PORT: 6379
+  REDIS_QUEUE_HOST: redis
+  REDIS_QUEUE_PORT: 6379
+  FRONTEND_URL: https://diving.genei180.de
+  # The API receives forwarded headers from OpenDive's web container. Keep this
+  # private network deterministic and trust only its address range.
+  FORWARDED_ALLOW_IPS: 10.90.0.0/24
+
+x-web-environment: &web-environment
+  SITE_URL: https://diving.genei180.de
+
+services:
+  web:
+    image: ghcr.io/opendiving/opendiving-web:latest
+    container_name: opendiving-web
+    restart: unless-stopped
+    environment:
+      <<: *web-environment
+      WEB_HSTS: ""
+      WEB_NOINDEX: ""
+    networks:
+      - opendiving
+      - proxy
+    depends_on:
+      api:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.opendiving.loadbalancer.server.port=3000"
+      - "traefik.http.routers.opendiving.rule=Host(`diving.genei180.de`)"
+      - "traefik.http.routers.opendiving.entrypoints=websecure"
+      - "traefik.http.routers.opendiving.tls=true"
+      - "traefik.http.routers.opendiving.tls.certresolver=le"
+
+  api:
+    image: ghcr.io/opendiving/opendiving-api:latest
+    container_name: opendiving-api
+    restart: unless-stopped
+    env_file:
+      - /run/podman-compose-secrets/opendiving_environment
+    environment: *api-environment
+    volumes:
+      - /mnt/disk/opendiving/files:/data/files:U
+    networks:
+      - opendiving
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      admin-init:
+        condition: service_completed_successfully
+
+  worker:
+    image: ghcr.io/opendiving/opendiving-api:latest
+    container_name: opendiving-worker
+    command: python -m app.worker
+    restart: unless-stopped
+    env_file:
+      - /run/podman-compose-secrets/opendiving_environment
+    environment: *api-environment
+    volumes:
+      - /mnt/disk/opendiving/files:/data/files:U
+    networks:
+      - opendiving
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  admin-init:
+    image: ghcr.io/opendiving/opendiving-api:latest
+    container_name: opendiving-admin-init
+    command: python -m app.admin.initialize
+    restart: "no"
+    env_file:
+      - /run/podman-compose-secrets/opendiving_environment
+    environment: *api-environment
+    healthcheck:
+      disable: true
+    networks:
+      - opendiving
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18@sha256:b9f6b8ff03b62f3cfd9d9ba3fe56226a9991c79d3fb46fd46536263bf02be553
+    container_name: opendiving-postgres
+    restart: unless-stopped
+    env_file:
+      - /run/podman-compose-secrets/opendiving_environment
+    environment:
+      POSTGRES_USER: opendiving
+      POSTGRES_DB: opendiving
+    volumes:
+      - /mnt/disk/opendiving/postgres:/var/lib/postgresql:U
+    networks:
+      - opendiving
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:8-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3
+    container_name: opendiving-redis
+    restart: unless-stopped
+    volumes:
+      - /mnt/disk/opendiving/redis:/data:U
+    networks:
+      - opendiving
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  opendiving:
+    name: opendiving
+    ipam:
+      config:
+        - subnet: 10.90.0.0/24
+  proxy:
+    external: true

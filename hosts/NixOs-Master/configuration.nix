@@ -38,6 +38,7 @@ in
       ./../../services/minecraft-server/minecraft-server.nix
       ./../../services/matrix/matrix.nix
       ./../../services/nextcloud/nextcloud.nix
+       ./../../services/opendiving/opendiving.nix
       ./../../services/pihole/pihole.nix
       ./../../services/traefik/traefik.nix
       ./../../services/vaultwarden/vaultwarden.nix
