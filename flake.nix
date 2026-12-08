@@ -23,7 +23,22 @@
     };
 
     nixos-raspberrypi = {
-      url = "github:nvmd/nixos-raspberrypi/main";
+      # Upstream's NixOS 26.11 compatibility branch. Keep this explicit until
+      # https://github.com/nvmd/nixos-raspberrypi/pull/305 lands on main.
+      url = "github:paolobarbolini/nixos-raspberrypi/nixos-26.11-upgrade";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Kernel-only compatibility source. Keep TVOS userspace on 26.11 while
+    # selecting the matching Raspberry Pi vendor kernel/firmware bundle from
+    # this 26.05-compatible source. This pin supplies 6.18.64 and its
+    # post-6.18.59 rpi-hevc-dec fixes without changing TVOS userspace.
+    nixos-raspberrypi-kernel.url =
+      "github:nvmd/nixos-raspberrypi/82f80ecc62a8ada7b1e4b3f9f9de38e79b2b9523";
+
+    nixos-aarch64-widevine = {
+      url = "github:epetousis/nixos-aarch64-widevine";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # For Jetson
@@ -160,6 +175,19 @@
         specialArgs = { inherit inputs; };
 
         modules = [
+          ({ ... }:
+            let
+              legacyRpiSystem = inputs.nixos-raspberrypi-kernel.lib.nixosSystem {
+                system = "aarch64-linux";
+                modules = [
+                  inputs.nixos-raspberrypi-kernel.nixosModules.raspberry-pi-5.base
+                ];
+              };
+            in
+            {
+              boot.kernelPackages = legacyRpiSystem.config.boot.kernelPackages;
+            }
+          )
           sops-nix.nixosModules.sops
           ./hosts/tvos/configuration.nix
           ./hosts/tvos/hardware-configuration.nix
@@ -169,10 +197,19 @@
             home-manager.extraSpecialArgs = { inherit inputs; };
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.backupFileExtension = "backup";
-            home-manager.users.vale.imports = [
-              ./homeManager/users/Vale/hosts/tvos.nix
-            ];
+            # Avoid colliding with VacuumTube's pre-existing .backup file when
+            # Home Manager replaces its declarative configuration on TVOS.
+            home-manager.backupFileExtension = "hm-backup";
+            # TVOS keeps its own Home Manager state version, so import only
+            # the TVOS profile rather than Vale's shared Home Manager entry
+            # point. Its pairing recovery snapshot is decrypted by the NixOS
+            # Sops module as root, because the user service cannot read the
+            # root-only age key under /etc/ssh.
+            home-manager.users.vale = {
+              imports = [
+                ./homeManager/users/Vale/hosts/tvos.nix
+              ];
+            };
           }
         ];
       };

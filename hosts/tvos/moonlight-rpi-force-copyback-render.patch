@@ -1,0 +1,37 @@
+diff --git a/app/streaming/video/ffmpeg-renderers/sdlvid.cpp b/app/streaming/video/ffmpeg-renderers/sdlvid.cpp
+index aa55a8c..831b416 100644
+--- a/app/streaming/video/ffmpeg-renderers/sdlvid.cpp
++++ b/app/streaming/video/ffmpeg-renderers/sdlvid.cpp
+@@ -139,4 +139,11 @@ bool SdlRenderer::initialize(PDECODER_PARAMETERS params)
+ {
+     Uint32 rendererFlags = SDL_RENDERER_ACCELERATED;
+ 
++    // Keep the SAND copyback path entirely out of the client-side GLES
++    // renderer when V3D/EGL presentation destabilizes a Wayland compositor.
++    // SDL's software renderer uploads a linear CPU surface to Wayland instead.
++    if (qgetenv("RPI_COPYBACK_SOFTWARE_RENDER") == "1") {
++        rendererFlags = SDL_RENDERER_SOFTWARE;
++    }
++
+     m_VideoFormat = params->videoFormat;
+     m_SwFrameMapper.setVideoFormat(m_VideoFormat);
+diff --git a/app/streaming/video/ffmpeg.cpp b/app/streaming/video/ffmpeg.cpp
+index 2fd7824..17bd272 100644
+--- a/app/streaming/video/ffmpeg.cpp
++++ b/app/streaming/video/ffmpeg.cpp
+@@ -338,2 +338,13 @@ bool FFmpegVideoDecoder::createFrontendRenderer(PDECODER_PARAMETERS params, bool useAlternateFrontend)
+ bool FFmpegVideoDecoder::createFrontendRenderer(PDECODER_PARAMETERS params, bool useAlternateFrontend)
+ {
++    // Raspberry Pi's Request API HEVC decoder exports Broadcom SAND/Nc12
++    // DRM PRIME frames. V3D accepts these DMA-BUFs as EGLImages but samples
++    // them as black, including when their Y and UV planes are imported
++    // separately. Force the existing SDL readback path when requested: the
++    // RPi FFmpeg fork detiles SAND frames through av_hwframe_transfer_data()
++    // before SDL uploads the resulting standard linear YUV frame.
++    if (qgetenv("RPI_FORCE_COPYBACK_RENDER") == "1") {
++        m_FrontendRenderer = new SdlRenderer();
++        return initializeRendererInternal(m_FrontendRenderer, params);
++    }
++
+    bool glIsSlow;
+    bool vulkanIsSlow;
