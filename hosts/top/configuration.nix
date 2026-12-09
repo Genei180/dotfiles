@@ -12,6 +12,7 @@
       ./../../modules/default-users.nix
       ./../../modules/home-network.nix
       ./../../modules/locales.nix
+      ./../../modules/printers.nix
       ./../../modules/podman.nix
       ./../../modules/display-manager.nix
       ./../../modules/auto-maintainance.nix
@@ -22,20 +23,7 @@
   networking.hostName = "top"; # Define your hostname.
   networking.networkmanager.enable = true;
 
-  # Enable CUPS to print documents.
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    openFirewall = true;
-  };
   programs.system-config-printer.enable = true;
-  services.printing = {
-    enable = true;
-    drivers = with pkgs; [
-      cups-filters
-      cups-browsed
-    ];
-  };
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
