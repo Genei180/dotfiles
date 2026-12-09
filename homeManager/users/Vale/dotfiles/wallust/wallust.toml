@@ -39,7 +39,7 @@ saturation = 40
 #alpha = 100
 
 [templates]
-zellij = { template = 'zellij.kdl', target = "~/.config/zellij/themes/wallust.kdl"}
+zellij = { template = 'zellij.kdl', target = "~/.cache/wallust/zellij/wallust.kdl" }
 
 vscode = { src = 'vscode.json', dst = '~/.cache/wallust/colors.json' }
 vscode2 = { src = 'vscode', dst = '~/.cache/wallust/colors' }

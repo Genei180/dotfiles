@@ -310,6 +310,7 @@ load_plugins {
 // Default: default
 //
 theme "wallust"
+theme_dir "~/.cache/wallust/zellij"
 
 session_name "DefaultSession"
 attach_to_session true

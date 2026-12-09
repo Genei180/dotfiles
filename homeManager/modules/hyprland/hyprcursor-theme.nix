@@ -34,16 +34,14 @@ in
     x11.enable = true;
   };
 
-  # Hyprland-specific settings
-  wayland.windowManager.hyprland.settings = {
-    env = [
-      "HYPRCURSOR_THEME,${cursorThemeName}"
-      "HYPRCURSOR_SIZE,${toString cursorSize}"
-    ];
+  wayland.windowManager.hyprland.extraLuaFiles."15-cursor" = ''
+    hl.env("HYPRCURSOR_THEME", "${cursorThemeName}")
+    hl.env("HYPRCURSOR_SIZE", "${toString cursorSize}")
 
-    exec-once = [
-      "gsettings set org.gnome.desktop.interface cursor-theme '${cursorThemeName}'"
-      "gsettings set org.gnome.desktop.interface cursor-size 24"
-    ];
-  };
+    hl.on("hyprland.start", function()
+      hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme '${cursorThemeName}'")
+      hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size 24")
+    end)
+  '';
+
 }

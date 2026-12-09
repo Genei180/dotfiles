@@ -72,7 +72,8 @@
   systemd.user.services.wallpaper-timer = {
     Unit = {
       Description = "Set a random wallpaper";
-      WantedBy = [ "default.target" ];
+      After = [ "awww.service" ];
+      Wants = [ "awww.service" ];
     };
 
     Service = {
@@ -81,6 +82,8 @@
       StandardOutput = "journal";
       StandardError = "journal";
     };
+
+    Install.WantedBy = [ "graphical-session.target" ];
   };
 
   systemd.user.timers.wallpaper-timer = {

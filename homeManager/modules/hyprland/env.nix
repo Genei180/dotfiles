@@ -1,28 +1,16 @@
-{...}: {
-  wayland.windowManager.hyprland = {
-    settings = {
-      env = [
-        "NIXOS_OZONE_WL, 1"
-        "NIXPKGS_ALLOW_UNFREE, 1"
-        "XDG_CURRENT_DESKTOP, Hyprland"
-        "XDG_SESSION_TYPE, wayland"
-        "XDG_SESSION_DESKTOP, Hyprland"
-        "GDK_BACKEND, wayland, x11"
-        "CLUTTER_BACKEND, wayland"
-        "QT_QPA_PLATFORM=wayland;xcb"
-        "QT_WAYLAND_DISABLE_WINDOWDECORATION, 1"
-        # "QT_AUTO_SCREEN_SCALE_FACTOR, 1"
-        "SDL_VIDEODRIVER, x11"
-        "MOZ_ENABLE_WAYLAND, 1"
-        # Disabling this by default as it can result in inop cfg
-        # Added card2 in case this gets enabled. For better coverage
-        # This is mostly needed by Hybrid laptops.
-        #"AQ_DRM_DEVICES,/dev/dri/card0:/dev/dri/card1:/dev/card2"
-        # "GDK_SCALE,1"
-        # "QT_SCALE_FACTOR,1"
-        # "EDITOR,nvim"
-      ];
-    };
-  };
+{ ... }: {
+  wayland.windowManager.hyprland.extraLuaFiles."10-environment" = ''
+    hl.env("NIXOS_OZONE_WL", "1")
+    hl.env("NIXPKGS_ALLOW_UNFREE", "1")
+    hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+    hl.env("XDG_SESSION_TYPE", "wayland")
+    hl.env("XDG_SESSION_DESKTOP", "Hyprland")
+    hl.env("GDK_BACKEND", "wayland,x11")
+    hl.env("CLUTTER_BACKEND", "wayland")
+    hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+    hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
+    hl.env("SDL_VIDEODRIVER", "x11")
+    hl.env("MOZ_ENABLE_WAYLAND", "1")
+  '';
 }
 

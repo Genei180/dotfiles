@@ -1,24 +1,14 @@
-{...}: {
-  wayland.windowManager.hyprland.settings = {
-    animations = {
-      enabled = true;
-      bezier = [
-        "wind, -1.05, 0.9, 0.1, 1.05"
-        "winIn, -1.1, 1.1, 0.1, 1.1"
-        "winOut, -1.3, -0.3, 0, 1"
-        "liner, 0, 1, 1, 1"
-      ];
-      animation = [
-        "windows, 0, 6, wind, slide"
-        "windowsIn, 0, 6, winIn, slide"
-        "windowsOut, 0, 5, winOut, slide"
-        "windowsMove, 0, 5, wind, slide"
-        "border, 0, 1, liner"
-        "fade, 0, 10, default"
-        "workspaces, 0, 5, wind"
-      ];
-    };
-  };
+{ ... }: {
+  wayland.windowManager.hyprland.extraLuaFiles."20-animations" = ''
+    hl.animation({ leaf = "windows", enabled = true, speed = 6, bezier = "default", style = "slide" })
+    hl.animation({ leaf = "windowsIn", enabled = true, speed = 6, bezier = "default", style = "slide" })
+    hl.animation({ leaf = "windowsOut", enabled = true, speed = 5, bezier = "default", style = "slide" })
+    hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, bezier = "default", style = "slide" })
+    hl.animation({ leaf = "border", enabled = true, speed = 1, bezier = "linear" })
+    hl.animation({ leaf = "fade", enabled = true, speed = 10, bezier = "default" })
+    hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "default" })
+    hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 5, bezier = "default", style = "slidevert" })
+  '';
 }
 
 

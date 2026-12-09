@@ -1,91 +1,60 @@
-{...}: let
-  inherit
-    # (import ../../../hosts/${host}/variables.nix)
-    # browser
-    # terminal
-    ;
-in {
-  wayland.windowManager.hyprland.settings = {
-    bind = [
-      "Super,Q,exec,alacritty"
-      "Super,Return,exec,set_wallpaper"
-      "Super,W,exec,firefox"
-      "Super,E,exec,dolphin"
-      "Super,D,exec,codium"
-      "Super,L,exec,hyprlock"
-      "Super,SPACE,togglespecialworkspace"
+{ ... }: {
+  wayland.windowManager.hyprland.extraLuaFiles."40-binds" = ''
+    local mainMod = "SUPER"
+    local function bind(key, dispatcher, options)
+      hl.bind(key, dispatcher, options)
+    end
+    local function cmd(command)
+      return hl.dsp.exec_cmd(command)
+    end
 
-      "Super,C,killactive"
-      "Super,F,fullscreen"
-      "Super SHIFT,I, layoutmsg, togglesplit"
-      "Super SHIFT,F,togglefloating"
-      "Super SHIFT,C,exit"
-      "Super SHIFT,left,movewindow,l"
-      "Super SHIFT,right,movewindow,r"
-      "Super SHIFT,up,movewindow,u"
-      "Super SHIFT,down,movewindow,d"
-      "Super SHIFT,h,movewindow,l"
-      "Super SHIFT,l,movewindow,r"
-      "Super SHIFT,k,movewindow,u"
-      "Super SHIFT,j,movewindow,d"
-      "Super ALT,F,workspaceopt, allfloat"
-      "Super ALT, left, swapwindow,l"
-      "Super ALT, right, swapwindow,r"
-      "Super ALT, up, swapwindow,u"
-      "Super ALT, down, swapwindow,d"
-      "Super ALT, 43, swapwindow,l"
-      "Super ALT, 46, swapwindow,r"
-      "Super ALT, 45, swapwindow,u"
-      "Super ALT, 44, swapwindow,d"
-      "Super,left,movefocus,l"
-      "Super,right,movefocus,r"
-      "Super,up,movefocus,u"
-      "Super,down,movefocus,d"
-      "Super,h,movefocus,l"
-      "Super,l,movefocus,r"
-      "Super,k,movefocus,u"
-      "Super,j,movefocus,d"
-      "Super,1,workspace,1"
-      "Super,2,workspace,2"
-      "Super,3,workspace,3"
-      "Super,4,workspace,4"
-      "Super,5,workspace,5"
-      "Super,6,workspace,6"
-      "Super,7,workspace,7"
-      "Super,8,workspace,8"
-      "Super,9,workspace,9"
-      "Super,0,workspace,10"
-      "Super SHIFT,SPACE,movetoworkspace,special"
-      "Super SHIFT,1,movetoworkspace,1"
-      "Super SHIFT,2,movetoworkspace,2"
-      "Super SHIFT,3,movetoworkspace,3"
-      "Super SHIFT,4,movetoworkspace,4"
-      "Super SHIFT,5,movetoworkspace,5"
-      "Super SHIFT,6,movetoworkspace,6"
-      "Super SHIFT,7,movetoworkspace,7"
-      "Super SHIFT,8,movetoworkspace,8"
-      "Super SHIFT,9,movetoworkspace,9"
-      "Super SHIFT,0,movetoworkspace,10"
-      "Super CONTROL,right,workspace,e+1"
-      "Super CONTROL,left,workspace,e-1"
-      "Super,mouse_down,workspace, e+1"
-      "Super,mouse_up,workspace, e-1"
-      "ALT, Tab,cyclenext"
-      "ALT Shift, Tab,bringactivetotop"
-      ",XF86AudioRaiseVolume,exec,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
-      ",XF86AudioLowerVolume,exec,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-      ",XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-      ",XF86AudioPlay, exec, playerctl play-pause"
-      ",XF86AudioPause, exec, playerctl play-pause"
-      ",XF86AudioNext, exec, playerctl next"
-      ",XF86AudioPrev, exec, playerctl previous"
-      ",XF86MonBrightnessDown,exec,brightnessctl set 5%-"
-      ",XF86MonBrightnessUp,exec,brightnessctl set +5%"
-    ];
+    bind(mainMod .. " + Q", cmd("alacritty"))
+    bind(mainMod .. " + RETURN", cmd("set_wallpaper"))
+    bind(mainMod .. " + W", cmd("firefox"))
+    bind(mainMod .. " + E", cmd("dolphin"))
+    bind(mainMod .. " + D", cmd("codium"))
+    bind(mainMod .. " + L", cmd("hyprlock"))
+    bind(mainMod .. " + SPACE", hl.dsp.workspace.toggle_special())
+    bind(mainMod .. " + C", hl.dsp.window.close())
+    bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+    bind(mainMod .. " + SHIFT + I", hl.dsp.layout("togglesplit"))
+    bind(mainMod .. " + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
+    bind(mainMod .. " + SHIFT + C", hl.dsp.exit())
 
-    bindm = [
-      "Super, mouse:272, movewindow"
-      "Super, mouse:273, resizewindow"
-    ];
-  };
+    for _, direction in ipairs({ "left", "right", "up", "down", "h", "l", "k", "j" }) do
+      local mapped = ({ left = "left", right = "right", up = "up", down = "down", h = "left", l = "right", k = "up", j = "down" })[direction]
+      bind(mainMod .. " + " .. direction, hl.dsp.focus({ direction = mapped }))
+      bind(mainMod .. " + SHIFT + " .. direction, hl.dsp.window.move({ direction = mapped }))
+    end
+
+    bind(mainMod .. " + ALT + F", hl.dsp.exec_raw("workspaceopt allfloat"))
+    for _, direction in ipairs({ "left", "right", "up", "down" }) do
+      bind(mainMod .. " + ALT + " .. direction, hl.dsp.exec_raw("swapwindow " .. direction))
+    end
+
+    for i = 1, 10 do
+      local key = tostring(i % 10)
+      bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+      bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    end
+    bind(mainMod .. " + SHIFT + SPACE", hl.dsp.window.move({ workspace = "special" }))
+    bind(mainMod .. " + CONTROL + right", hl.dsp.focus({ workspace = "e+1" }))
+    bind(mainMod .. " + CONTROL + left", hl.dsp.focus({ workspace = "e-1" }))
+    bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+    bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+    bind("ALT + TAB", hl.dsp.exec_raw("cyclenext"))
+    bind("ALT + SHIFT + TAB", hl.dsp.exec_raw("bringactivetotop"))
+
+    bind("XF86AudioRaiseVolume", cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+    bind("XF86AudioLowerVolume", cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
+    bind("XF86AudioMute", cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
+    bind("XF86AudioPlay", cmd("playerctl play-pause"), { locked = true })
+    bind("XF86AudioPause", cmd("playerctl play-pause"), { locked = true })
+    bind("XF86AudioNext", cmd("playerctl next"), { locked = true })
+    bind("XF86AudioPrev", cmd("playerctl previous"), { locked = true })
+    bind("XF86MonBrightnessDown", cmd("brightnessctl set 5%-"), { locked = true, repeating = true })
+    bind("XF86MonBrightnessUp", cmd("brightnessctl set +5%"), { locked = true, repeating = true })
+    bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+    bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+  '';
 }

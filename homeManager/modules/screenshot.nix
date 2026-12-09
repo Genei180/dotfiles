@@ -6,10 +6,8 @@
     wl-clipboard
   ];
 
-  wayland.windowManager.hyprland.settings = {
-    bind = [
-      ''Super, Print, exec, grim -g "$(slurp -d)" - | wl-copy''
-    ];
-  };
+  wayland.windowManager.hyprland.extraLuaFiles."45-screenshot" = ''
+    hl.bind("SUPER + PRINT", hl.dsp.exec_cmd("grim -g '$(slurp -d)' - | wl-copy"))
+  '';
 
 }

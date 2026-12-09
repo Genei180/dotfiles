@@ -10,6 +10,6 @@ themes {
 		magenta "{{color5}}"
 		cyan "{{color6}}"
 		white "{{color7}}"
-		orange "{{colot8}}"
+		orange "{{color8}}"
 	}
 }

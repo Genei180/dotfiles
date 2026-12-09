@@ -2,7 +2,7 @@
 {
   home.packages = with pkgs; [
     nextcloud-client
-    gcr
+    gcr_4
   ];
 
   # Enable Nextcloud Sync Service

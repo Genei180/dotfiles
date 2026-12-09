@@ -10,35 +10,38 @@ in {
       ./../modules/shell.nix
     ];
 
-    wayland.windowManager.hyprland = {
-      settings = {
-        exec-once = [
-          "[workspace 1 silent] alacritty"
-          "[workspace 2 silent] firefox --new-instance -P \"Vale\""
-          "[workspace 2 silent] firefox --new-instance -P \"Work\""
-          "[workspace 3 silent] && codium --new-window ~/Nextcloud/SeiltechnikUlm/KONTUR/KONTUR/"
-          "[workspace 10 silent] codium --new-window ~/dotfiles"
-          "[workspace special silent] obsidian"
-        ];
-
-        monitor = [
-          # Main Monitor
-          "eDP-1, preferred, 0x0, 1.3"
-
-          # Curved Work Monitor
-          "HDMI-A-1, preferred, auto-center-up, 1"
-
-          # Mirror to Präsentation Monitor
-          #"HDMI-A-1, preferred, auto, 1, mirror, eDP-1"
-        ];
-      };
-    };
-
     home.packages = with pkgs; [
       rustdesk
     ];
 
     set_wallpaper = {
       allowedTags = "sfw";
+    };
+
+    # Host-specific monitor configuration.
+    wayland.windowManager.hyprland.extraLuaFiles."60-host" = ''
+      hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = 1.3 })
+      hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto-center-up", scale = 1 })
+    '';
+
+    systemd.user.services.hyprland-host-autostart = {
+      Unit = {
+        Description = "Start dev desktop applications in Hyprland";
+        PartOf = [ "hyprland-session.target" ];
+      };
+
+      Service = {
+        Type = "oneshot";
+        ExecStart = pkgs.writeShellScript "hyprland-dev-autostart" ''
+          ${pkgs.hyprland}/bin/hyprctl dispatch exec '[workspace 1 silent] alacritty'
+          ${pkgs.hyprland}/bin/hyprctl dispatch exec '[workspace 2 silent] firefox --new-instance -P "Vale"'
+          ${pkgs.hyprland}/bin/hyprctl dispatch exec '[workspace 2 silent] firefox --new-instance -P "Work"'
+          ${pkgs.hyprland}/bin/hyprctl dispatch exec '[workspace 3 silent] codium --new-window ~/Nextcloud/SeiltechnikUlm/KONTUR/KONTUR/'
+          ${pkgs.hyprland}/bin/hyprctl dispatch exec '[workspace 10 silent] codium --new-window ~/dotfiles'
+          ${pkgs.hyprland}/bin/hyprctl dispatch exec '[workspace special silent] obsidian'
+        '';
+      };
+
+      Install.WantedBy = [ "hyprland-session.target" ];
     };
 }
