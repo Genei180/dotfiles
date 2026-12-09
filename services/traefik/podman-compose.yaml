@@ -43,7 +43,10 @@ services:
       - "traefik.http.middlewares.authelia.forwardauth.authResponseHeaders=Remote-User,Remote-Groups"
     volumes:
       # So that Traefik can listen to the Docker events
-      - ${XDG_RUNTIME_DIR}/podman/podman.sock:/var/run/docker.sock
+      # Traefik is itself owned by the dedicated rootless service account, so
+      # it must watch that account's Podman API socket—not Vale's interactive
+      # user socket. This account currently has the stable UID 1003.
+      - /run/user/1003/podman/podman.sock:/var/run/docker.sock
       - /mnt/disk/traefik/letsencrypt:/etc/traefik/letsencrypt
     networks:
       - proxy
