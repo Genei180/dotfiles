@@ -12,7 +12,6 @@
     isNormalUser = false;
     shell = pkgs.bash;
     home = lib.mkDefault "/home/root";
-    initialPassword = "0815";
     hashedPasswordFile = config.sops.secrets.root_password_hash.path;
     extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
   };
@@ -28,7 +27,7 @@
     description = "Install SOPS-managed SSH authorized keys";
     after = [ "sops-nix.service" ];
     before = [ "sshd.service" ];
-    requiredBy = [ "sshd.service" ];
+    wantedBy = [ "multi-user.target" ];
 
     serviceConfig = {
       Type = "oneshot";
@@ -42,6 +41,15 @@
       chown -R root:root ${config.users.users.root.home}/.ssh
       chown -R vale:users /home/vale/.ssh
     '';
+  };
+
+  # Start SSH only after the SOPS secret has been copied to the homes that
+  # OpenSSH checks. Keep this dependency explicit: requiredBy on the helper
+  # service alone did not produce an sshd Requires= dependency in the built
+  # system closure.
+  systemd.services.sshd = {
+    requires = [ "sops-authorized-keys.service" ];
+    after = [ "sops-authorized-keys.service" ];
   };
 
 }
