@@ -256,3 +256,7 @@ server:
   # `runner.fetch_interval` is used. Note that Forgejo Runner might enforce a
   # minimum value for certain instances like Codeberg.
   connections:
+    forgejo:
+      url: https://git.genei180.de/
+      uuid: 554be6e5-de7b-461d-8682-c61597083d91
+      token_url: file:/home/vale/dotfiles/services/forgejo/runner/.runner-token

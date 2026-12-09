@@ -2,6 +2,7 @@
 let
   runnerDirectory = "/home/vale/dotfiles/services/forgejo/runner";
   runnerBuildDirectory = "/mnt/ssd/forgejo-runner-build";
+  runnerTokenFile = "${runnerDirectory}/.runner-token";
 in
 {
   networking.firewall.allowedTCPPorts = [
@@ -74,25 +75,12 @@ in
       LoadCredential = [
         "runner_token:${config.sops.secrets.forgejo_runner_token.path}"
       ];
-      ExecStartPre = pkgs.writeShellScript "forgejo-runner-register" ''
+      ExecStartPre = pkgs.writeShellScript "forgejo-runner-token" ''
         set -eu
-
-        # Registration persists in runner/.runner. Keep it host-local so the
-        # token is only needed for initial registration or deliberate renewal.
-        if [ -s ${runnerDirectory}/.runner ]; then
-          exit 0
-        fi
-
+        umask 077
         token="$(cat "$CREDENTIALS_DIRECTORY/runner_token")"
         test -n "$token"
-
-        ${pkgs.forgejo-runner}/bin/forgejo-runner register \
-          --config ${runnerDirectory}/config.yaml \
-          --no-interactive \
-          --instance https://git.genei180.de/ \
-          --token "$token" \
-          --name nixos-master-rpi4 \
-          --labels rpi4:host
+        printf '%s' "$token" > ${runnerTokenFile}
       '';
       ExecStart = "${pkgs.forgejo-runner}/bin/forgejo-runner daemon --config ${runnerDirectory}/config.yaml";
       Restart = "always";

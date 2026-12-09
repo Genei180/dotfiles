@@ -10,6 +10,7 @@ services/traefik/traefik-config/letsencrypt/
 
 # Forgejo Runner registration and optional environment file contain host-local credentials.
 services/forgejo/runner/.runner
+services/forgejo/runner/.runner-token
 services/forgejo/runner/.env
 
 # Locally retained snapshots of remote-host differences.
