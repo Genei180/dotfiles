@@ -165,6 +165,7 @@
       ripper = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
+          sops-nix.nixosModules.sops
           ./hosts/ripper/configuration.nix
           inputs.home-manager.nixosModules.default
         ];
