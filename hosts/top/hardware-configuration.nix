@@ -20,11 +20,9 @@
   hardware.enableRedistributableFirmware = true;
   boot.kernelModules = [ "kvm-amd" "rtw88_8822ce" ];
 
-  # Disable Touchpad going into deepsleep and reseting and fall back to basic PS/2 
-  boot.kernelParams = [
-    "i8042.nopnp=1"
-    "pci=nocrs"
-  ];
+  # Keep the touchpad on the basic PS/2 path. Do not use pci=nocrs: it prevents
+  # the RTL8822CE Wi-Fi adapter from allocating its PCI resources.
+  boot.kernelParams = [ "i8042.nopnp=1" ];
 
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/1ad29ade-89b2-42b4-9f3e-506b1722d0cb";
