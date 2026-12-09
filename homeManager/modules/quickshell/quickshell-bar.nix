@@ -21,7 +21,7 @@ in
   fonts.fontconfig.enable = true;
 
   home.packages = with pkgs; [
-    inputs.quickshell.packages.${pkgs.system}.default
+    inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default
     qt6.qtbase
     qt6.qtdeclarative
     qt6.qtmultimedia
