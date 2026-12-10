@@ -141,7 +141,6 @@
       Brain = nixpkgs.lib.nixosSystem {
         modules = [
           sops-nix.nixosModules.sops
-	        sops-nix.nixosModules.sops
           ./hosts/brain/configuration.nix 
           jetpack.nixosModules.default
         ];
