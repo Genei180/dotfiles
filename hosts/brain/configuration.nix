@@ -26,10 +26,10 @@
   hardware.nvidia-jetpack.carrierBoard = "devkit";
   hardware.nvidia-jetpack.super = true;
 
-  # NVIDIA changed two files in the mutable GitLab branch backing this
-  # JetPack 6.2.3/L4T r36.5.2 source revision. Keep fixed-output integrity
-  # checking enabled, but use the hash Nix verified for the currently served
-  # nvdisplay source until jetpack-nixos refreshes its generated manifest.
+  # NVIDIA has replaced files at two JetPack 6.2.3/L4T r36.5.2 download
+  # locations without changing their versioned URLs/revisions. Keep
+  # fixed-output integrity checking enabled, but use the hashes Nix verified
+  # for the currently served files until jetpack-nixos refreshes its sources.
   nixpkgs.overlays = [
     (final: prev: {
       nvidia-jetpack6 = prev.nvidia-jetpack6.overrideScope (_: jetpackPrev: {
@@ -40,6 +40,21 @@
             hash = "sha256-oHUnx4bDyTFb4pI90Psv/KdTxXf/enzCsQEZBw/jxic=";
           };
         };
+
+        # Keep JetPack's existing BSP patches/postPatch (including the Orin
+        # PCIe overlay), replacing only the stale fixed-output archive source.
+        bspSrc = jetpackPrev.bspSrc.overrideAttrs (_: {
+          src = final.runCommand "l4t-unpacked" {
+            src = final.fetchurl {
+              url = "https://developer.download.nvidia.com/embedded/L4T/r36_Release_v5.2/releases/Jetson_Linux_R36.5.2_aarch64.tbz2";
+              hash = "sha256-bBcDyfLNbp+RdkVYbfvEHw08Fpf6RU9y4YtdD51ltGc=";
+            };
+            nativeBuildInputs = [ final.buildPackages.bzip2 ];
+          } ''
+            bzip2 -d -c $src | tar xf -
+            mv Linux_for_Tegra $out
+          '';
+        });
       });
     })
   ];
