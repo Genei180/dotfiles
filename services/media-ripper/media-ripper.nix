@@ -1,10 +1,12 @@
 { config, lib, pkgs, ... }:
 let
   cfg = config.services.mediaRipper;
+  handBrake = "${pkgs.handbrake}/bin/HandBrakeCLI";
+  ffprobe = "${pkgs.ffmpeg}/bin/ffprobe";
 in
 {
   options.services.mediaRipper = {
-    enable = lib.mkEnableOption "Jellyfin and Automatic Ripping Machine";
+    enable = lib.mkEnableOption "Jellyfin and FreeMKV Library";
 
     mediaRoot = lib.mkOption {
       type = lib.types.str;
@@ -12,25 +14,23 @@ in
       example = "/mnt/media";
       description = ''
         Absolute mount point of the media disk. The service creates movies, tv,
-        unidentified, incoming, jellyfin, and arm directories below it. Leave
-        empty to keep the media stack disabled until the disk is installed and
-        mounted.
+        incoming, Jellyfin, and FreeMKV state directories below it. Leave empty
+        to keep the media stack disabled until the disk is installed and mounted.
       '';
     };
 
     opticalDrive = lib.mkOption {
       type = lib.types.str;
       default = "/dev/sr0";
-      description = "Optical drive device passed to Automatic Ripping Machine.";
+      description = "Compatibility default for the first optical drive.";
     };
 
     opticalDrives = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ cfg.opticalDrive ];
       example = [ "/dev/sr0" "/dev/sr1" ];
-      description = "Optical drive device paths passed to Automatic Ripping Machine.";
+      description = "Optical drive paths expected on the host.";
     };
-
   };
 
   config = lib.mkIf cfg.enable {
@@ -54,80 +54,26 @@ in
       isSystemUser = true;
       group = "arm";
       uid = 995;
-      home = "${cfg.mediaRoot}/arm/home";
+      home = "${cfg.mediaRoot}/freemkv";
       createHome = true;
       extraGroups = [ "cdrom" "video" ];
     };
 
     systemd.tmpfiles.rules = [
-      # ARM validates that COMPLETED_PATH itself is writable before it starts
-      # a job. It uses this root to create movies/, tv/, or unidentified/.
       "d ${cfg.mediaRoot} 0775 root arm -"
       "d ${cfg.mediaRoot}/movies 0775 arm arm -"
       "d ${cfg.mediaRoot}/tv 0775 arm arm -"
-      "d ${cfg.mediaRoot}/unidentified 0775 arm arm -"
       "d ${cfg.mediaRoot}/incoming 0775 arm arm -"
-      "d ${cfg.mediaRoot}/incoming/raw 0775 arm arm -"
-      "d ${cfg.mediaRoot}/incoming/transcode 0775 arm arm -"
+      "d ${cfg.mediaRoot}/incoming/freemkv 0775 arm arm -"
+      "d ${cfg.mediaRoot}/incoming/freemkv/output 0775 arm arm -"
+      "d ${cfg.mediaRoot}/incoming/freemkv/staging 0775 arm arm -"
+      "d ${cfg.mediaRoot}/incoming/freemkv/failed 0775 arm arm -"
       "d ${cfg.mediaRoot}/jellyfin/config 0775 root root -"
       "d ${cfg.mediaRoot}/jellyfin/cache 0775 root root -"
-      "d ${cfg.mediaRoot}/arm/config 0775 arm arm -"
-      "d ${cfg.mediaRoot}/arm/home 0775 arm arm -"
+      "d ${cfg.mediaRoot}/freemkv/config 0775 arm arm -"
+      "d ${cfg.mediaRoot}/freemkv/logs 0775 arm arm -"
+      "d ${cfg.mediaRoot}/freemkv/logs/handbrake 0775 arm arm -"
     ];
-
-    # ARM creates final output below COMPLETED_PATH/{movies,tv,unidentified}.
-    # Point that root at the same bind mount that exposes Jellyfin's permanent
-    # libraries, while keeping its raw and transcode work files in incoming.
-    # DELRAWFILES keeps successful jobs from accumulating intermediate files.
-    systemd.services.media-ripper-arm-config = {
-      description = "Configure ARM output paths for Jellyfin libraries";
-      wantedBy = [ "multi-user.target" ];
-      after = [ "systemd-tmpfiles-setup.service" ];
-      before = [ "podman-compose-media-ripper.service" ];
-      unitConfig.RequiresMountsFor = [ cfg.mediaRoot ];
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-      };
-      script = ''
-        config_file=${cfg.mediaRoot}/arm/config/arm.yaml
-
-        # ARM creates arm.yaml on its first start. Preserve that first-run
-        # behavior, then enforce the paths before every later stack start.
-        if [ ! -f "$config_file" ]; then
-          exit 0
-        fi
-
-        # ARM's web UI saves metadata-provider settings, including
-        # OMDB_API_KEY, directly to this persistent file.  The container runs
-        # as the dedicated arm user, so it must own the file rather than only
-        # the containing directory.
-        chown arm:arm "$config_file"
-        chmod 0644 "$config_file"
-
-        # DVDs are low-resolution, often interlaced sources. Do not inherit
-        # ARM's HQ 720p30 preset: its hidden 30 fps ceiling duplicates frames
-        # on 25 fps PAL discs. The direct x265 profile instead preserves source
-        # timing and automatic anamorphic geometry, at RF 18 with the slow
-        # film frames are not needlessly deinterlaced. Select every source
-        # audio track and encode it as AAC for reliable HTML/HLS playback;
-        # HandBrake's automatic mixdown retains a source 5.1 layout instead of
-        # reducing it to stereo. These values apply to future DVD jobs; an
-        # already-running HandBrake process keeps the arguments it was started
-        # with.
-        # arguments it was started with.
-        ${lib.getExe pkgs.gnused} -i \
-          -e 's|^RAW_PATH:.*|RAW_PATH: "/home/arm/media/incoming/raw/"|' \
-          -e 's|^TRANSCODE_PATH:.*|TRANSCODE_PATH: "/home/arm/media/incoming/transcode/"|' \
-          -e 's|^COMPLETED_PATH:.*|COMPLETED_PATH: "/home/arm/media/"|' \
-          -e 's|^DELRAWFILES:.*|DELRAWFILES: true|' \
-          -e 's|^HB_PRESET_DVD:.*|HB_PRESET_DVD: ""|' \
-          -e 's|^HB_ARGS_DVD:.*|HB_ARGS_DVD: "--subtitle scan -F --encoder x265 --quality 18 --encoder-preset slow --encoder-profile main --encoder-level 4.1 --vfr --comb-detect --decomb --all-audio --aencoder av_aac -B 384"|' \
-          -e 's|^HB_PRESET_BD:.*|HB_PRESET_BD: ""|' \
-          -e 's|^HB_ARGS_BD:.*|HB_ARGS_BD: "--subtitle scan -F --encoder x265_10bit --quality 17 --encoder-preset slow --encoder-profile main10 --encoder-level 5.1 --vfr --all-audio --aencoder av_aac -B 512"|' \
-          "$config_file"
-      '';
-    };
 
     services.podmanCompose = {
       enable = true;
@@ -135,22 +81,103 @@ in
       composeFile = ./podman-compose.yaml;
       requiredMounts = [ cfg.mediaRoot ];
       updateOnCalendar = "*-*-* 03:45:00";
-      environment = {
-        MEDIA_ROOT = cfg.mediaRoot;
-        OPTICAL_DRIVE_0 = builtins.elemAt cfg.opticalDrives 0;
-        OPTICAL_DRIVE_1 = if builtins.length cfg.opticalDrives > 1 then builtins.elemAt cfg.opticalDrives 1 else "/dev/null";
-        ARM_UID = toString config.users.users.arm.uid;
-        ARM_GID = toString config.users.groups.arm.gid;
-      };
+      environment.MEDIA_ROOT = cfg.mediaRoot;
     };
 
-    systemd.services.podman-compose-media-ripper = {
-      requires = [ "media-ripper-arm-config.service" ];
-      after = [ "media-ripper-arm-config.service" ];
+    # FreeMKV Library owns disc detection, rip state, and its web dashboard.
+    # It writes completed MKVs below incoming/freemkv/output. This independent
+    # hand-off retains failed source files and deletes a source only after a
+    # completed HandBrake transcode reaches Jellyfin's movie library.
+    systemd.services.media-ripper-handbrake = {
+      description = "Transcode FreeMKV output for Jellyfin";
+      wantedBy = [ "multi-user.target" ];
+      requires = [ "podman-compose-media-ripper.service" ];
+      after = [ "podman-compose-media-ripper.service" "systemd-tmpfiles-setup.service" ];
+      unitConfig.RequiresMountsFor = [ cfg.mediaRoot ];
+      path = with pkgs; [ bash coreutils findutils gnugrep ];
+      serviceConfig = {
+        Type = "simple";
+        User = "arm";
+        Group = "arm";
+        Restart = "always";
+        RestartSec = "30s";
+        UMask = "0002";
+      };
+      script = ''
+        set -u
+
+        input_root=${cfg.mediaRoot}/incoming/freemkv/output
+        failed_root=${cfg.mediaRoot}/incoming/freemkv/failed
+        movie_root=${cfg.mediaRoot}/movies
+        log_root=${cfg.mediaRoot}/freemkv/logs/handbrake
+
+        mkdir -p "$input_root" "$failed_root" "$movie_root" "$log_root"
+
+        while true; do
+          # FreeMKV publishes finished source MKVs here. Ignore this worker's
+          # own in-progress encode files: they are valid Matroska only after
+          # HandBrake closes them, and must never be queued as new sources.
+          find "$input_root" -type f -iname '*.mkv' ! -name '*.handbrake.mkv' -mmin +2 -print0 2>/dev/null |
+            while IFS= read -r -d "" source; do
+              lock="$source.handbrake.lock"
+              [ -e "$lock" ] && continue
+              : > "$lock" || continue
+
+              base=$(basename "$source")
+              stem=''${base%.*}
+              stamp=$(date -u +%Y%m%dT%H%M%SZ)
+              safe_stem=$(printf '%s' "$stem" | tr '/[:space:]' '__' | tr -cd '[:alnum:]_.-')
+              log="$log_root/''${stamp}_''${safe_stem}.log"
+              tmp="$source.handbrake.mkv"
+
+              {
+                echo "[$(date -Is)] source=$source"
+                height=$(${ffprobe} -v error -select_streams v:0 -show_entries stream=height \
+                  -of default=nokey=1:noprint_wrappers=1 "$source" 2>/dev/null || true)
+
+                # Existing ARM profiles are preserved. SD sources are DVD;
+                # HD/UHD sources use the Blu-ray profile.
+                if [ -n "$height" ] && [ "$height" -le 576 ]; then
+                  echo "[$(date -Is)] profile=dvd height=$height"
+                  ${handBrake} --input "$source" --output "$tmp" \
+                    --subtitle scan -F --encoder x265 --quality 18 --encoder-preset slow \
+                    --encoder-profile main --encoder-level 4.1 --vfr --comb-detect --decomb \
+                    --all-audio --aencoder av_aac -B 384
+                else
+                  echo "[$(date -Is)] profile=bluray height=''${height:-unknown}"
+                  ${handBrake} --input "$source" --output "$tmp" \
+                    --subtitle scan -F --encoder x265_10bit --quality 17 --encoder-preset slow \
+                    --encoder-profile main10 --encoder-level 5.1 --vfr \
+                    --all-audio --aencoder av_aac -B 512
+                fi
+              } >> "$log" 2>&1
+              result=$?
+
+              if [ "$result" -eq 0 ] && [ -s "$tmp" ]; then
+                destination="$movie_root/$base"
+                number=1
+                while [ -e "$destination" ]; do
+                  destination="$movie_root/$''${stem} ($number).mkv"
+                  number=$((number + 1))
+                done
+                mv "$tmp" "$destination"
+                rm -f "$source" "$lock"
+                echo "[$(date -Is)] success destination=$destination" >> "$log"
+              else
+                rm -f "$tmp"
+                failed="$failed_root/$''${stamp}_$base"
+                mv "$source" "$failed"
+                rm -f "$lock"
+                echo "[$(date -Is)] failed exit_code=$result source_moved=$failed" >> "$log"
+              fi
+            done
+          sleep 60
+        done
+      '';
     };
 
     networking.firewall.allowedTCPPorts = [
-      8080 # Automatic Ripping Machine UI
+      8080 # FreeMKV Library dashboard and logs
       8096 # Jellyfin HTTP
     ];
   };

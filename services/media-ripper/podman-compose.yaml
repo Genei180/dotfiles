@@ -15,22 +15,23 @@ services:
       - ${MEDIA_ROOT}/movies:/media/movies:ro
       - ${MEDIA_ROOT}/tv:/media/tv:ro
 
-  arm:
-    image: docker.io/automaticrippingmachine/automatic-ripping-machine:latest
-    container_name: automatic-ripping-machine
+  freemkv-library:
+    image: ghcr.io/freemkv/freemkv-library:latest
+    container_name: freemkv-library
     restart: unless-stopped
     privileged: true
+    stop_grace_period: 130s
     ports:
       - "8080:8080"
     environment:
-      TZ: Europe/Berlin
-      ARM_UID: ${ARM_UID}
-      ARM_GID: ${ARM_GID}
-    devices:
-      - ${OPTICAL_DRIVE_0}:/dev/sr0
-      - ${OPTICAL_DRIVE_1}:/dev/sr1
+      AUTORIP_DIR: /config
+      PORT: "8080"
+      AUTORIP_LOG_LEVEL: autorip=info,libfreemkv=warn
     volumes:
-      - ${MEDIA_ROOT}/arm/home:/home/arm
-      - ${MEDIA_ROOT}:/home/arm/media
-      - ${MEDIA_ROOT}/arm/config:/etc/arm/config
-      - /etc/localtime:/etc/localtime:ro
+      # FreeMKV follows the live host device tree so a USB optical drive may
+      # re-enumerate without requiring a compose edit or container rebuild.
+      - /dev:/dev
+      - /sys:/sys:ro
+      - ${MEDIA_ROOT}/freemkv/config:/config
+      - ${MEDIA_ROOT}/incoming/freemkv/output:/output
+      - ${MEDIA_ROOT}/incoming/freemkv/staging:/staging

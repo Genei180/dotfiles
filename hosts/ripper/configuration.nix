@@ -62,8 +62,8 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # MakeMKV needs the SCSI generic interface in addition to /dev/sr0 to
-  # interrogate and decrypt optical discs. The sg module creates /dev/sg*.
+  # FreeMKV accesses optical media through the SCSI generic interface in
+  # addition to /dev/sr*. The sg module creates /dev/sg*.
   boot.kernelModules = [ "sg" ];
 
   # List packages installed in system profile. To search, run:
@@ -73,9 +73,7 @@
     wget
     git
     ethtool
-    makemkv
     handbrake
-    libdvdcss
     udiskie
   ];
 
