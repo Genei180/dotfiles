@@ -26,6 +26,24 @@
   hardware.nvidia-jetpack.carrierBoard = "devkit";
   hardware.nvidia-jetpack.super = true;
 
+  # NVIDIA changed two files in the mutable GitLab branch backing this
+  # JetPack 6.2.3/L4T r36.5.2 source revision. Keep fixed-output integrity
+  # checking enabled, but use the hash Nix verified for the currently served
+  # nvdisplay source until jetpack-nixos refreshes its generated manifest.
+  nixpkgs.overlays = [
+    (final: prev: {
+      nvidia-jetpack6 = prev.nvidia-jetpack6.overrideScope (_: jetpackPrev: {
+        gitRepos = jetpackPrev.gitRepos // {
+          nvdisplay = final.fetchgit {
+            url = "https://gitlab.com/nvidia/nv-tegra/tegra/kernel-src/nv-kernel-display-driver.git";
+            rev = "8e7950e96fc392bedfb3645b39e0598bd5dae232";
+            hash = "sha256-oHUnx4bDyTFb4pI90Psv/KdTxXf/enzCsQEZBw/jxic=";
+          };
+        };
+      });
+    })
+  ];
+
   environment.systemPackages = with pkgs; [
     docker
     docker-compose
