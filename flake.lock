@@ -80,16 +80,14 @@
     "jetpack": {
       "inputs": {
         "cuda-legacy": "cuda-legacy",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796780026,
-        "narHash": "sha256-C7RuNLlKBL4S3TjF1EGX/jt5eXFoF5mmbJceEL5KTC8=",
+        "lastModified": 1796853088,
+        "narHash": "sha256-M/XLaotK4Z7EqId959nH909JD0RARk6ELauWoC7z3Bg=",
         "owner": "anduril",
         "repo": "jetpack-nixos",
-        "rev": "f59e3079fe2224f90dbb02e73e1a1569548e88b4",
+        "rev": "3011dff72e1249698a2d76259daf065bcf5fd5b7",
         "type": "github"
       },
       "original": {
@@ -130,7 +128,7 @@
         "argononed": "argononed",
         "flake-compat": "flake-compat",
         "nixos-images": "nixos-images",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
         "lastModified": 1795132576,
@@ -149,6 +147,22 @@
     },
     "nixpkgs": {
       "locked": {
+        "lastModified": 1782535326,
+        "narHash": "sha256-ZeRxu4yn6shd3SNF5ZUQb4r7BaVo1zBKMjRhfoNSBmw=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "714a5f8c4ead6b31148d829288440ed033ccc041",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
         "lastModified": 1795031880,
         "narHash": "sha256-Obi0Kr71SBfU9aaDxSncVRT4wYTjLzjMyCmmuC2XGd0=",
         "owner": "NixOS",
@@ -163,7 +177,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
+    "nixpkgs_3": {
       "locked": {
         "lastModified": 1795747814,
         "narHash": "sha256-T3EcbbtG9rUZcTf6d8CbZzS0kgDTVy4M5uVd2Hx08gg=",
@@ -204,7 +218,7 @@
         "home-manager": "home-manager",
         "jetpack": "jetpack",
         "nixos-raspberrypi": "nixos-raspberrypi",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs_3",
         "quickshell": "quickshell",
         "sops-nix": "sops-nix"
       }

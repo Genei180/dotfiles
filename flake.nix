@@ -28,7 +28,6 @@
 
     # For Jetson
     jetpack.url = "github:anduril/jetpack-nixos/master"; # Add this line
-    jetpack.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = { 

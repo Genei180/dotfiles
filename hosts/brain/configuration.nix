@@ -35,6 +35,7 @@
   hardware.graphics.enable = true;
 
   virtualisation.docker.enable = true;
+  # Ollama runs in a Jetson CUDA container through the NVIDIA Container Toolkit.  # Keep Docker enabled here; the obsolete Docker enableNvidia option is not used.
 
   # Jetson Docker image extraction can fail with "archive/tar: invalid tar
   # header" unless pigz is disabled in the daemon environment.
