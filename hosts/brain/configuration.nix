@@ -26,10 +26,10 @@
   hardware.nvidia-jetpack.carrierBoard = "devkit";
   hardware.nvidia-jetpack.super = true;
 
-  # NVIDIA has replaced files at two JetPack 6.2.3/L4T r36.5.2 download
-  # locations without changing their versioned URLs/revisions. Keep
-  # fixed-output integrity checking enabled, but use the hashes Nix verified
-  # for the currently served files until jetpack-nixos refreshes its sources.
+  # NVIDIA changed the mutable nvdisplay GitLab content without moving its
+  # revision. Their R36.5.2 BSP URL also intermittently returns a corrupt CDN
+  # response, so fetch the officially checksummed archive through a separate
+  # cache key. Fixed-output integrity checking remains enabled for both.
   nixpkgs.overlays = [
     (final: prev: {
       nvidia-jetpack6 = prev.nvidia-jetpack6.overrideScope (_: jetpackPrev: {
@@ -42,12 +42,14 @@
         };
 
         # Keep JetPack's existing BSP patches/postPatch (including the Orin
-        # PCIe overlay), replacing only the stale fixed-output archive source.
+        # PCIe overlay), replacing only the archive URL cache key. The hash is
+        # NVIDIA's official R36.5.2 archive hash, verified against its release
+        # SHA-1 manifest and with bzip2's integrity test.
         bspSrc = jetpackPrev.bspSrc.overrideAttrs (_: {
           src = final.runCommand "l4t-unpacked" {
             src = final.fetchurl {
-              url = "https://developer.download.nvidia.com/embedded/L4T/r36_Release_v5.2/releases/Jetson_Linux_R36.5.2_aarch64.tbz2";
-              hash = "sha256-bBcDyfLNbp+RdkVYbfvEHw08Fpf6RU9y4YtdD51ltGc=";
+              url = "https://developer.download.nvidia.com/embedded/L4T/r36_Release_v5.2/releases/Jetson_Linux_R36.5.2_aarch64.tbz2?jetpack-nixos-cache-bypass=1";
+              hash = "sha256-dSMmJkxeFoJtMESnjlmuBhCUZ9N3BRQ7lOZkyRpHH0c=";
             };
             nativeBuildInputs = [ final.buildPackages.bzip2 ];
           } ''
