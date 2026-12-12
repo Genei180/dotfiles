@@ -138,8 +138,8 @@
       };
 
       Brain = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
         modules = [
-          sops-nix.nixosModules.sops
           ./hosts/brain/configuration.nix 
           jetpack.nixosModules.default
         ];
