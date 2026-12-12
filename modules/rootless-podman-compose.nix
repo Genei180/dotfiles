@@ -129,6 +129,7 @@ in
 
       for secret in \
         ${cfg.secretsDir}/nextcloud_environment \
+         ${cfg.secretsDir}/opendiving_environment \
          ${cfg.secretsDir}/immich_environment \
         ${cfg.secretsDir}/mealie_environment \
          ${cfg.secretsDir}/continuwuity.toml \
