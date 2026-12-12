@@ -14,7 +14,7 @@
   boot.kernelModules = [ "kvm-amd" "amdgpu" ];
   boot.extraModulePackages = [ ];
 
-  hardware.opengl.extraPackages = with pkgs; [
+  hardware.graphics.extraPackages = with pkgs; [
     rocmPackages.clr.icd
   ];
 
@@ -34,6 +34,16 @@
 
   fileSystems."/mnt/Games" =
     { device = "/dev/disk/by-uuid/ec28b14c-4b4f-4797-b5e7-dcc8708b47be";
+      fsType = "ext4";
+    };
+
+  fileSystems."/mnt/Work" =
+    { device = "/dev/disk/by-uuid/6e971e3d-13ab-4abe-8363-e6455344ecee";
+      fsType = "ext4";
+    };
+
+  fileSystems."/mnt/VideoProjectsSSD" =
+    { device = "/dev/disk/by-uuid/ae48233d-11f0-4c02-806a-485e48309714";
       fsType = "ext4";
     };
 

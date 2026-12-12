@@ -15,6 +15,7 @@
       ./../../modules/podman.nix
       ./../../modules/plasma-display-manager.nix
       ./../../modules/auto-maintainance.nix
+      ./../../modules/ssh-access.nix
     ];
 
   # Bootloader.
@@ -56,7 +57,7 @@
   services.printing.enable = true;
 
   # Enable sound with pipewire.
-  hardware.pulseaudio.enable = false;
+  services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
@@ -85,18 +86,42 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # Steam service account for dedicated game servers.
+  users.users.steam = {
+    isNormalUser = true;
+    description = "steam";
+    packages = with pkgs; [
+      steamcmd
+      steam-run
+    ];
+  };
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
-    xdg-desktop-portal-gtk
+    xdg-desktop-portal-gtk # Required by Steam
     git
+    gnumake
+    tmux
     # k3s # Disable because of Port 80 Clash with Traefik
+    # Local AI
     rocmPackages.rocm-runtime
     rocmPackages.rocm-smi
     rocmPackages.clr
+
+    # Video editing
+    vlc
+    losslesscut-bin
+    davinci-resolve
     kdePackages.kate
+    kdePackages.kdenlive
+  ];
+
+  fonts.packages = with pkgs; [
+    noto-fonts
+    open-sans
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -112,6 +137,8 @@
     #remotePlay.openFirewall = true; # Optional: Allows Steam Remote Play
     #dedicatedServer.openFirewall = true; # Optional: Allows game servers
   };
+
+  services.udisks2.enable = true;
 
   # List services that you want to enable:
 
@@ -131,6 +158,14 @@
     openFirewall = true;
     settings = {
       sunshine_name = "Chongus Maximus";
+      # Auto-detection selects KMS capture on this dual-AMD-GPU Plasma Wayland
+      # session. That path sends cursor-only/black frames to Moonlight, while
+      # Sunshine already detects KDE's working XDG Portal stream for HDMI-A-1.
+      capture = "portal";
+      # The RADV Vulkan encoder initializes but produces black H.264 and HEVC
+      # streams. VA-API on the same RX 7900 XTX has been verified with a
+      # software-decoded H.264 Moonlight session from Top.
+      encoder = "vaapi";
     };
     applications = {
       env= {
@@ -146,16 +181,44 @@
           image-path= "steam.png";
           output= "~\/SteamBigPicture.log";
           detached= [
-            "sudo -u vale setsid steam steam://open/bigpicture"
+            # Sunshine already runs in Vale's graphical user manager. Running
+            # this through sudo drops the session D-Bus/Wayland environment,
+            # leaving Moonlight at "Starting Stream Big Picture".
+            "setsid steam steam://open/bigpicture"
           ];
         }
       ];
     };
   };
 
+  # Keep the server-side pairing certificate database encrypted in Git. The
+  # state file itself stays writable for Sunshine: it is restored only after a
+  # missing-file recovery, never replaced on a normal rebuild. Refresh the
+  # encrypted snapshot after intentionally pairing or revoking a client.
+  sops.secrets.sunshine_pairing_state = {
+    sopsFile = ../../secrets/streaming/pairings.yaml;
+    key = "sunshine_state_json";
+    owner = "vale";
+    group = "users";
+    mode = "0600";
+  };
+
+  system.activationScripts.restoreSunshinePairingState = {
+    deps = [ "setupSecrets" ];
+    text = ''
+      sunshine_state=/home/vale/.config/sunshine/sunshine_state.json
+      if [ ! -e "$sunshine_state" ]; then
+        install -d -m 0700 -o vale -g users /home/vale/.config/sunshine
+        install -m 0600 -o vale -g users \
+          ${config.sops.secrets.sunshine_pairing_state.path} "$sunshine_state"
+      fi
+    '';
+  };
+
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 22 3000 11434 47984 47989 47990 48010 ];
+  networking.firewall.allowedTCPPorts = [ 3000 11434 47984 47989 47990 48010 ];
   networking.firewall.allowedUDPPortRanges = [ 
+    { from = 2302; to = 2306; }
     { from = 47998; to = 48000; }
     { from = 8000; to = 8010; }	
   ];
