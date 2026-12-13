@@ -14,7 +14,7 @@
       ./../../modules/locales.nix
       ./../../modules/podman.nix
       ./../../modules/podman-compose.nix
-      ./../../modules/auto-maintainance.nix
+      # Automatic upgrades can interrupt long-running media encodes.
       ./../../modules/ssh-access.nix
       ./../../services/media-ripper/media-ripper.nix
     ];
