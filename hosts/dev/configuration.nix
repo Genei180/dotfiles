@@ -59,11 +59,29 @@
     android-studio
     jdk21
 
+    libreoffice
 
     obsidian
     spotify
-    # k3s # Disable because of Port 80 Clash with Traefik
+
+    displaylink
   ];
+
+  # For Display Link
+  # Ensure EVDI kernel modules load (usually triggered automatically by the videoDriver, but helpful for stability)
+  boot.extraModulePackages = [ config.boot.kernelPackages.evdi ];
+  boot.kernelModules = [ "evdi" ];
+
+  # Ensure the DisplayLink Manager daemon runs in the background
+  systemd.services.dlm = {
+    description = "DisplayLink Manager Service";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "systemd-udevd.service" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.displaylink}/bin/DisplayLinkManager";
+      Restart = "always";
+    };
+  };
   
   # Secret Provider (for Nextcloud)
   services.gnome.gnome-keyring.enable = true;

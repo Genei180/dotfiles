@@ -17,7 +17,7 @@
       # Cline
       saoudrizwan.claude-dev
 
-      # Rust
+      # Rust Language Server
       rust-lang.rust-analyzer
     ];
   };
