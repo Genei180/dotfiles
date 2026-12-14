@@ -4,6 +4,14 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
+    # Mobile NixOS tracks unstable separately from the other hosts.
+    pocket-nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    mobile-nixos = {
+      url = "github:mobile-nixos/mobile-nixos";
+      flake = false;
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -39,6 +47,8 @@
     ... 
   }@inputs: {
     nixosConfigurations= { 
+      pocket = import ./hosts/pocket { inherit inputs; };
+
       mvp = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
